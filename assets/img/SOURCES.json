@@ -348,6 +348,14 @@
   {
    "file": "assets/video/psi-light.mp4",
    "original": "PSI_social_white.mp4, supplied by the lab (re-encoded 720p)"
+  },
+  {
+   "file": "assets/img/papers/benquet2026-biorxiv.webp",
+   "original": "frame from the Unified CEBRA hippocampus video supplied by the lab (Nov 2026)"
+  },
+  {
+   "file": "assets/video/unified-cebra.mp4",
+   "original": "unifiedCEBRA-hippocampus.mp4, supplied by the lab (audio removed)"
   }
  ]
 }
