@@ -28,6 +28,23 @@
      first tap opens the menu, a second tap on "Software" follows the link. */
   document.querySelectorAll(".has-sub").forEach(function (sub) {
     var subLink = sub.querySelector(":scope > a");
+    /* phone menu: a chevron button opens or closes this group; the parent link still navigates */
+    var label = subLink.textContent.trim();
+    var st = document.createElement("button");
+    st.type = "button"; st.className = "sub-toggle";
+    st.setAttribute("aria-expanded", "false");
+    st.setAttribute("aria-label", "Show " + label + " pages");
+    st.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    subLink.insertAdjacentElement("afterend", st);
+    st.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = !sub.classList.contains("m-open");
+      document.querySelectorAll(".has-sub.m-open").forEach(function (o) {
+        o.classList.remove("m-open");
+        var b = o.querySelector(".sub-toggle"); if (b) { b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-label", "Show " + o.querySelector(":scope > a").textContent.trim() + " pages"); }
+      });
+      if (open) { sub.classList.add("m-open"); st.setAttribute("aria-expanded", "true"); st.setAttribute("aria-label", "Hide " + label + " pages"); }
+    });
     subLink.addEventListener("click", function (e) {
       var desktopNav = window.matchMedia("(min-width: 901px)").matches;
       var noHover = window.matchMedia("(hover: none)").matches;

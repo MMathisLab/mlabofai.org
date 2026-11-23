@@ -912,7 +912,18 @@ a.card:hover .go { transform: translate(3px, -3px); }
   .nav-links .sub::before { display: none; }
   .nav-links .sub a { padding: 12px 4px; border-radius: 0; }
   .nav-links .sub span { display: none; }
+  /* phone menu: groups start collapsed; the chevron opens one at a time */
+  .nav-links { max-height: calc(100svh - 68px); overflow-y: auto; overscroll-behavior: contain; }
+  .has-sub { display: grid; grid-template-columns: 1fr auto; align-items: stretch; }
+  .has-sub > a { grid-column: 1; }
+  .sub-toggle { grid-column: 2; display: inline-flex; align-items: center; justify-content: center; width: 52px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; }
+  .sub-toggle svg { width: 14px; height: 14px; transition: transform .2s; }
+  .has-sub.m-open .sub-toggle { color: var(--text); }
+  .has-sub.m-open .sub-toggle svg { transform: rotate(180deg); }
+  .has-sub > .sub { grid-column: 1 / -1; display: none; }
+  .has-sub.m-open > .sub { display: block; }
 }
+@media (min-width: 901px) { .sub-toggle { display: none; } }
 
 /* PI bio: collapsed by default, expands in place */
 .bio { position: relative; margin-top: 4px; }
