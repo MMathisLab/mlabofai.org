@@ -125,7 +125,7 @@ MLAB.news = [
     { type: "paper", text: "New preprint: Unified CEBRA combines many recordings, each sampling different neurons, into one model of all recorded neurons, placing every neuron's contribution to the population code on a common scale (Célia Benquet, Hossein Mirzaei, Steffen Schneider, Mackenzie Weygandt Mathis).", links: [["Preprint", "https://www.biorxiv.org/content/10.64898/2026.11.18.767506v1"]] },
     { type: "award", text: "Mackenzie Weygandt Mathis is named one of the Swiss Top 100 Women in Data & AI." },
     { type: "award", text: "Mackenzie Weygandt Mathis receives the EPFL Neuro-X Teaching Award." },
-    { type: "grant", text: "Our team is awarded CHF 4 million from the Horten Health Foundation for ATHENA-II, a clinical trial of connectivity-guided cerebellar brain stimulation to treat apathy in schizophrenia. Indrit Bègue (UNIGE/HUG) leads the consortium; the M-Lab leads its AI pillar.", links: [["Campus Biotech", "https://campusbiotech.ch/athena-ii-connectivity-guided-brain-stimulation-to-treat-apathy-in-schizophrenia/"]] },
+    { type: "grant", text: "Our team is awarded CHF 4 million from the Horten Health Foundation (CONPRO programme) for ATHENA-II, “Boosting Motivation in Schizophrenia Through Accelerated Cerebellar-guided Neurotherapeutics: A Multicentre Clinical Trial.” Indrit Bègue (UNIGE/HUG) leads the consortium; the M-Lab leads its AI pillar. We thank the Horten Health Foundation.", links: [["Campus Biotech", "https://campusbiotech.ch/athena-ii-connectivity-guided-brain-stimulation-to-treat-apathy-in-schizophrenia/"]] },
     { type: "paper", text: "PRIMA, which uses biological priors and test-time adaptation to recover 3D animal meshes, is accepted to WACV 2027 (Xiaohang Yu, Ti Wang, Mackenzie Weygandt Mathis).", links: [["Project page", "https://lexiyutou.github.io/PRIMA/"], ["Preprint", "https://arxiv.org/abs/2606.02366"]] },
     { type: "paper", text: "New preprint: PSI (Programmable Semantic Interventions) finds the subspace of a frozen language model's activations that carries a named variable, without labels (Paolo Muratore, Mackenzie Weygandt Mathis).", links: [["Preprint", "https://arxiv.org/abs/2611.21307"], ["Project page", "https://adaptivemotorcontrollab.github.io/psi/"]] },
     { type: "paper", text: "Our work showing that mice actively seek better views to make visual decisions is published in Current Biology (Célia Benquet, Thomas Sainsbury, Léo Bruneau, Mariia Popova and collaborators).", links: [["Paper", "https://www.cell.com/current-biology/fulltext/S0960-9822(26)00722-0"], ["EPFL News", "https://actu.epfl.ch/news/mice-actively-seek-better-views-to-make-visual-d-2/"]] },
@@ -136,7 +136,7 @@ MLAB.news = [
     { type: "people", text: "The software team grows: Jaap, Cyril and Leonardo join to support the SCENE collaboration and DeepLabCut.", links: [["SCENE", "https://project-scene.org"]] }
   ]},
   { period: "2025", items: [
-    { type: "grant", text: "The lab joins the Simons Collaboration on Ecological Neuroscience (SCENE) with $8M in funding from the Simons Foundation, kicking off in July 2025. Mackenzie Weygandt Mathis heads the data science core and joins the mouse and theory teams.", links: [["project-scene.org", "https://project-scene.org"]] },
+    { type: "grant", text: "The lab joins the Simons Collaboration on Ecological Neuroscience (SCENE) with $8M in funding from the Simons Foundation, kicking off in July 2025. Mackenzie Weygandt Mathis heads the data science core and joins the mouse and theory teams. We thank the Simons Foundation.", links: [["project-scene.org", "https://project-scene.org"]] },
     { type: "award", text: "Mackenzie Weygandt Mathis receives the 2025 SGV Award for non-invasive animal tracking with DeepLabCut." },
     { type: "people", text: "Ti Wang and Xiaohang Yu pass their candidacy exams; Ananda Wolz and Sander Miesen complete their master's theses." },
     { type: "paper", text: "DISTIL is accepted to ICCV 2025 (Hossein Mirzaei, with interns Zeinab Taghavi, Sepehr Rezaee, Masoud Hadi and Moein Madadi).", links: [["Paper", "https://arxiv.org/abs/2507.22813"]] },
@@ -149,7 +149,7 @@ MLAB.news = [
     { type: "paper", text: "AROS is accepted to ICLR 2025 (Hossein Mirzaei, Mackenzie Weygandt Mathis).", links: [["Paper", "https://arxiv.org/abs/2410.10744"]] },
     { type: "paper", text: "COBRA is accepted to ICLR 2025 (Hossein Mirzaei).", links: [["Paper", "https://arxiv.org/pdf/2501.15434"]] },
     { type: "paper", text: "Time-series attribution maps are accepted to AISTATS 2025 (Steffen, Rodrigo, Anastasiia, Markus, Mackenzie Weygandt Mathis).", links: [["Paper", "https://arxiv.org/abs/2502.12977"]] },
-    { type: "grant", text: "The lab receives an SNSF Starting Grant (CHF 1.5M) to study the neural dynamics of visuomotor learning." },
+    { type: "grant", text: "The lab receives an SNSF ERC Transitional Measure Starting Grant (CHF 1.55M), “Neural latent dynamics underlying visuomotor learning.” We thank the Swiss National Science Foundation." },
     { type: "people", text: "Sebastien Hausmann earns his PhD." },
     { type: "paper", text: "Hossein Mirzaei's contrastive teacher–student framework for novelty detection is preprinted.", links: [["Preprint", "https://arxiv.org/abs/2501.17289"]] },
     { type: "people", text: "Paolo Muratore joins as a postdoc." },
@@ -159,8 +159,8 @@ MLAB.news = [
     { type: "award", text: "Mackenzie Weygandt Mathis is awarded the Swiss Science Prize Latsis 2024.", links: [["Swiss Science Prize Latsis", "https://www.snf.ch/en/ZsCZuO5EfyWR8yIy/page/swiss-science-prize-latsis"]] },
     { type: "award", text: "Mackenzie Weygandt Mathis is co-awarded the 2024 Robert Bing Prize from the Swiss Academy of Medical Sciences, with Alexander Mathis and Susanne Wegener.", links: [["Swiss Academy of Medical Sciences", "https://www.samw.ch/en.html"]] },
     { type: "people", text: "Hossein Mirzaei, Ti Wang and Xiaohang Yu join as PhD students." },
-    { type: "grant", text: "The Kavli Foundation supports DeepLabCut and AmadeusGPT through the CZI EOSS Program.", links: [["Kavli Foundation", "https://www.kavlifoundation.org/news/empowering-neuroscience-through-open-source-software"]] },
-    { type: "grant", text: "Alexander Mathis and Mackenzie Weygandt Mathis are awarded an SNSF Project Grant (CHF 1.2M)." },
+    { type: "grant", text: "The Kavli Foundation supports DeepLabCut and AmadeusGPT with a NOSS Research Award. We thank the Kavli Foundation.", links: [["Kavli Foundation", "https://www.kavlifoundation.org/news/empowering-neuroscience-through-open-source-software"]] },
+    { type: "grant", text: "Alexander Mathis and Mackenzie Weygandt Mathis are awarded an SNSF Project Grant (CHF 1.3M), “Joint behavior and neural data modeling for naturalistic behavior.” We thank the Swiss National Science Foundation." },
     { type: "paper", text: "CellSeg3D is preprinted and reviewed at eLife (Cyril).", links: [["EPFL News", "https://actu.epfl.ch/news/self-supervised-label-free-3d-cell-imaging-is-here/"], ["CellSeg3D", "https://github.com/AdaptiveMotorControlLab/CellSeg3d"]] },
     { type: "award", text: "Mackenzie Weygandt Mathis and Alexander Mathis give the FENS 2024 Kandel Prize Lecture in Vienna." },
     { type: "paper", text: "SuperAnimal is accepted in Nature Communications (Shaokai Ye), with a companion paper in Nature Methods.", links: [["Paper", "https://www.nature.com/articles/s41467-024-48792-2"], ["Companion paper", "https://www.nature.com/articles/s41592-024-02318-2"], ["EPFL news", "https://actu.epfl.ch/news/unifying-behavioral-analysis-through-animal-founda/"]] },
@@ -180,30 +180,34 @@ MLAB.news = [
     { type: "paper", text: "SuperAnimal models are released in DeepLabCut, with an arXiv paper led by Shaokai Ye." },
     { type: "paper", text: "A review in Cell (Thomas Sainsbury) and a Dispatch in Current Biology (Markus Frey) are published.", links: [["Cell review", "https://www.sciencedirect.com/science/article/pii/S0092867422015240"], ["Current Biology Dispatch", "https://www.sciencedirect.com/science/article/pii/S0960982223000659"]] },
     { type: "people", text: "The CEBRA dev team runs its first workshops." },
-    { type: "award", text: "Mackenzie Weygandt Mathis gives the honorary Thomas Willis Lecture at the University of Oxford." }
+    { type: "award", text: "Mackenzie Weygandt Mathis gives the honorary Thomas Willis Lecture at the University of Oxford." },
+    { type: "grant", text: "With the Eric Kandel Young Neuroscientists Prize, the Hertie Foundation provides a research award, shared with Alexander Mathis. We thank the Hertie Foundation." }
   ]},
   { period: "2022", items: [
-    { type: "award", text: "Mackenzie Weygandt Mathis is named a Vallee Foundation Scholar." },
+    { type: "award", text: "Mackenzie Weygandt Mathis is named a Vallee Foundation Scholar, with unrestricted support for “Long term monitoring and new algorithms for time-series modeling of animal behavior.” We thank the Vallee Foundation." },
     { type: "paper", text: "Multi-animal DeepLabCut (Jessy Lauer) is featured in Nature.", links: [["Nature", "https://www.nature.com/articles/d41586-022-02964-6"]] },
-    { type: "grant", text: "Radala Foundation funding supports ALS research with the Schneider and Courtine labs." },
+    { type: "grant", text: "Radala Foundation funding supports ALS research with the Schneider and Courtine labs: “Exploring cell-cell interactions in ALS by analyzing single cell transcriptomic and motor behavior responses to SOD1-targeting gene therapy.” We thank the Radala Foundation." },
     { type: "paper", text: "Our call to action on machine learning for wildlife conservation is published in Nature Communications.", links: [["EPFL News", "https://actu.epfl.ch/news/artificial-intelligence-and-big-data-can-help-pres/"], ["Paper", "https://www.nature.com/articles/s41467-022-27980-y"]] },
-    { type: "grant", text: "CZI funds a napari plugin system for DeepLabCut." },
-    { type: "paper", text: "Multi-animal DeepLabCut is published in Nature Methods (Jessy Lauer).", links: [["EPFL News", "https://actu.epfl.ch/news/time-to-get-social-tracking-animals-with-deep-lear/"], ["Paper", "https://www.nature.com/articles/s41592-022-01443-0"]] }
+    { type: "grant", text: "A Chan Zuckerberg Initiative napari plug-in grant supports “A DeepLabCut plugin: labeling keypoints in napari.” We thank CZI." },
+    { type: "paper", text: "Multi-animal DeepLabCut is published in Nature Methods (Jessy Lauer).", links: [["EPFL News", "https://actu.epfl.ch/news/time-to-get-social-tracking-animals-with-deep-lear/"], ["Paper", "https://www.nature.com/articles/s41592-022-01443-0"]] },
+    { type: "grant", text: "An NIH U01 award supports our collaborative work on the “Computational foundations of active visual sensing.” We thank the National Institutes of Health." }
   ]},
   { period: "2021", items: [
-    { type: "award", text: "Steffen Schneider is awarded a 2021 Google PhD Fellowship.", links: [["Google PhD Fellowship", "https://research.google/outreach/phd-fellowship/recipients/"]] },
+    { type: "award", text: "Steffen Schneider is awarded a 2021 Google PhD Fellowship in Computational Neuroscience. We thank Google.", links: [["Google PhD Fellowship", "https://research.google/outreach/phd-fellowship/recipients/"]] },
     { type: "people", text: "Shaokai Ye becomes a PhD candidate." },
     { type: "paper", text: "Two papers are accepted to the CVPR CV4Animals workshop, a new multi-animal DeepLabCut preprint is posted, and Mackenzie Weygandt Mathis gives a keynote.", links: [["Keynote talk", "https://www.youtube.com/watch?v=U39OAOpSraw"]] },
-    { type: "grant", text: "A Novartis grant supports the EPFL MausHaus." },
+    { type: "grant", text: "A Novartis Young Investigator Award supports “24/7 recording of natural behavior of the laboratory mouse” in the EPFL MausHaus. We thank Novartis." },
     { type: "people", text: "Sebastien Hausmann passes his candidacy exam." },
     { type: "award", text: "Mackenzie Weygandt Mathis is awarded the FENS EJN 2022 Young Investigator Prize." },
     { type: "paper", text: "A paper is accepted to the ICML SSL-RL Workshop (Steffen Schneider, Jin Lee)." },
     { type: "paper", text: "A Current Biology Dispatch on motor control is published (Steffen Schneider).", links: [["Dispatch", "https://www.sciencedirect.com/science/article/pii/S0960982221001524"]] },
-    { type: "grant", text: "An SNSF grant supports our work on forelimb motor adaptation." },
+    { type: "grant", text: "An SNSF Project Grant supports our work on “Neural circuit mechanisms for forelimb motor adaptation.” We thank the Swiss National Science Foundation." },
     { type: "paper", text: "Thomas Biasi's first-author WACV 2021 paper, with a benchmark by Steffen Schneider; Thomas interns at Amazon.", links: [["Paper", "https://arxiv.org/abs/1909.11229"]] },
     { type: "people", text: "Mert Yüksekgönül is accepted to several top CS programs and heads to Stanford for his PhD." },
     { type: "people", text: "Valentin Bruttin graduates from EPFL with top marks." },
-    { type: "paper", text: "3D cheetah modeling with Amir Patel's group is accepted to ICRA 2021.", links: [["Paper", "https://ieeexplore.ieee.org/document/9561338"]] }
+    { type: "paper", text: "3D cheetah modeling with Amir Patel's group is accepted to ICRA 2021.", links: [["Paper", "https://ieeexplore.ieee.org/document/9561338"]] },
+    { type: "grant", text: "A Wyss grant supports “3D deep learning tools for cellular biology.” We thank the Wyss Center." },
+    { type: "grant", text: "The Chan Zuckerberg Initiative renews its Essential Open Source Software for Science support for DeepLabCut (cycle 4), and funds “DeepLabCut AI Residents for next-gen animal behavior” through its EOSS Diversity & Inclusion program. We thank CZI." }
   ]},
   { period: "2020", items: [
     { type: "paper", text: "Our real-time, low-latency behavior tracking paper is published in eLife (alumnus Gary Kane).", links: [["EPFL News", "https://actu.epfl.ch/news/deeplabcut-live-real-time-marker-less-motion-captu/"], ["Paper", "https://elifesciences.org/articles/61909"], ["Press release", "https://www.eurekalert.org/pub_releases/2020-12/epfd-drm120920.php"], ["Radio (RTS)", "https://www.rts.ch/play/radio/cqfd/audio/capturer-les-mouvements-des-animaux-en-temps-reel?id=11782529"]] },
@@ -214,15 +218,17 @@ MLAB.news = [
     { type: "people", text: "Daniel Soberanes graduates from Harvard College." },
     { type: "people", text: "Kai Sandbrink graduates from ETH Zurich and posts his first-author preprint on bioRxiv.", links: [["Preprint", "https://www.biorxiv.org/content/10.1101/2020.05.06.081372v2"]] },
     { type: "award", text: "Thomas Biasi is awarded the Herschel-Smith Fellowship." },
+    { type: "grant", text: "The Chan Zuckerberg Initiative renews its Essential Open Source Software for Science support for DeepLabCut (cycle 3). We thank CZI." },
     { type: "people", text: "We host the second DeepLabCut workshop and our first hackathon, and attend the CZI EOSS meeting.", links: [["DeepLabCut", "deeplabcut.html"]] }
   ]},
   { period: "2019", items: [
-    { type: "grant", text: "CZI awards a grant to support DeepLabCut.", links: [["DeepLabCut", "https://www.deeplabcut.org"]] },
+    { type: "grant", text: "The Chan Zuckerberg Initiative funds “DeepLabCut: an open source toolbox for robust animal pose estimation” in the first cycle of its Essential Open Source Software for Science program. We thank CZI.", links: [["DeepLabCut", "https://www.deeplabcut.org"]] },
     { type: "paper", text: "Nature covers two of our articles: DeepLabCut, and two-photon imaging during motor adaptation.", links: [["DeepLabCut in Nature", "https://www.nature.com/articles/d41586-019-02942-5"], ["Motor adaptation in Nature", "https://www.nature.com/articles/d41586-019-03632-y"]] },
     { type: "paper", text: "Bloomberg Businessweek covers the lab's work.", links: [["Bloomberg Businessweek", "https://www.bloomberg.com/news/features/2019-06-18/apple-google-and-facebook-are-raiding-animal-research-labs"]] },
     { type: "paper", text: "DeepLabCut 2.0 is published in Nature Protocols, with the team featured on the cover.", links: [["Paper", "https://www.nature.com/articles/s41596-019-0176-0"], ["Code", "https://github.com/DeepLabCut/DeepLabCut"]] },
     { type: "people", text: "The first DeepLabCut workshop takes place in January 2019." },
-    { type: "award", text: "Mackenzie Weygandt Mathis is named an ELLIS Society Scholar in Natural Intelligence." }
+    { type: "award", text: "Mackenzie Weygandt Mathis is named an ELLIS Society Scholar in Natural Intelligence." },
+    { type: "grant", text: "A Harvard Brain Science Initiative grant supports the lab. We thank the Harvard Brain Science Initiative." }
   ]},
   { period: "2018", items: [
     { type: "paper", text: "November: DeepLabCut extensions are accepted to Cosyne 2019, and an NCM 2019 talk is accepted.", links: [["DeepLabCut", "deeplabcut.html"]] },
@@ -233,11 +239,13 @@ MLAB.news = [
     { type: "paper", text: "June: The lab's first paper is accepted." },
     { type: "paper", text: "April: The lab's first preprint (with Matthias Bethge) is posted on arXiv." },
     { type: "people", text: "February: Melony Tong completes her senior thesis." },
-    { type: "award", text: "Mackenzie Weygandt Mathis receives an eLife Travel Grant to speak at FENS 2018." }
+    { type: "award", text: "Mackenzie Weygandt Mathis receives an eLife Travel Grant to speak at FENS 2018. We thank eLife." },
+    { type: "grant", text: "A Mind, Brain and Behavior Faculty Grant from Harvard University supports the lab. We thank the Mind, Brain, Behavior Interfaculty Initiative." }
   ]},
   { period: "2017", items: [
-    { type: "grant", text: "NVIDIA awards the lab a GPU grant." },
+    { type: "grant", text: "NVIDIA awards the lab a GPU grant. We thank NVIDIA." },
     { type: "award", text: "Mackenzie Weygandt Mathis receives the Women & the Brain Fellowship for Advancement of Neuroscience." },
+    { type: "grant", text: "Mackenzie Weygandt Mathis is named a Rowland Fellow at Harvard University, which funds the lab from 2017 to 2022. We thank the Rowland Institute at Harvard." },
     { type: "people", text: "September 2017: The lab opens at Harvard!" }
   ]}
 ];
