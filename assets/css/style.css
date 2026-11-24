@@ -811,7 +811,11 @@ a.card:hover .go { transform: translate(3px, -3px); }
 .talk-thumb::after { content: "▶"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; display: grid; place-items: center; font-size: 1rem; padding-left: 3px; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.35); }
 .talk h3 { font-size: .98rem; font-weight: 500; line-height: 1.4; padding: 14px 16px 16px; letter-spacing: -.005em; }
 .archive { columns: 4 200px; column-gap: 12px; }
-.archive a { display: block; margin-bottom: 12px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); break-inside: avoid; }
+.archive a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.archive figure { margin: 0 0 12px; break-inside: avoid; }
+.archive figcaption { margin-top: 6px; font-size: .78rem; color: var(--muted); }
+.life-group + .life-group { margin-top: 40px; }
+.life-h { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
 .archive img { width: 100%; height: auto; }
 
 /* ---------- funder logos ---------- */
@@ -1153,3 +1157,9 @@ a.pillar-media { display: block; }
 :root[data-theme="light"] .highlight-media.hl-contain { background: #fff; }
 .proj-media.contain video { object-fit: contain; background: #000; }
 :root[data-theme="light"] .proj-media.contain video { background: #fff; }
+
+/* Life in the Lab: tidy grid of equal tiles */
+.life .archive { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.life .archive figure { margin: 0; }
+.life .archive a { aspect-ratio: 4 / 3; }
+.life .archive img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
