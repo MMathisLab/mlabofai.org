@@ -206,7 +206,7 @@ MLAB.news = [
     { type: "people", text: "Mert Yüksekgönül is accepted to several top CS programs and heads to Stanford for his PhD." },
     { type: "people", text: "Valentin Bruttin graduates from EPFL with top marks." },
     { type: "paper", text: "3D cheetah modeling with Amir Patel's group is accepted to ICRA 2021.", links: [["Paper", "https://ieeexplore.ieee.org/document/9561338"]] },
-    { type: "grant", text: "A Wyss grant supports “3D deep learning tools for cellular biology.” We thank the Wyss Center." },
+    { type: "grant", text: "A Wyss grant supports “3D deep learning tools for cellular biology,” a collaboration with Stéphane Pagès at the Wyss Center to detect neurons in 3D lightsheet brain data. We thank the Wyss Center.", links: [["Wyss Center project", "https://wysscenter.ch/project/3d-computer-vision-for-brain-analysis/"]] },
     { type: "grant", text: "The Chan Zuckerberg Initiative renews its Essential Open Source Software for Science support for DeepLabCut (cycle 4), and funds “DeepLabCut AI Residents for next-gen animal behavior” through its EOSS Diversity & Inclusion program. We thank CZI.", links: [["CZI EOSS", "https://chanzuckerberg.com/eoss/proposals/deeplabcut-a-software-package-for-animal-pose-estimation/"], ["EPFL News", "https://actu.epfl.ch/news/deeplabcut-receives-an-eoss-award-and-launch-an-ai"]] }
   ]},
   { period: "2020", items: [
