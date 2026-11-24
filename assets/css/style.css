@@ -1193,3 +1193,9 @@ a.pillar-media { display: block; }
 .pulse-stack { flex-direction: row; flex-wrap: wrap-reverse; width: 60px; align-content: flex-start; }
 .pulse-y { font-size: .78rem; }
 @media (max-width: 700px) { .pq { width: 14px; height: 14px; } .pulse-stack { width: 48px; } }
+
+/* News: on-page jump links */
+.jump-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.jump-links a { padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: .86rem; color: inherit; text-decoration: none; transition: border-color .2s, color .2s; }
+.jump-links a:hover, .jump-links a:focus-visible { border-color: var(--teal); color: var(--teal); }
+#updates, #talks, #life { scroll-margin-top: 84px; }

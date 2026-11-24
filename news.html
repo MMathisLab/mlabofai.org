@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=26dc6c89">
+  <link rel="stylesheet" href="assets/css/style.css?v=bbaf361b">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -61,7 +61,13 @@
           </ul>
         </li>
         <li><a href="publications.html">Publications</a></li>
-        <li><a href="news.html" aria-current="page">News</a></li>
+        <li class="has-sub"><a href="news.html" aria-haspopup="true">News<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <ul class="sub" aria-label="News">
+            <li><a href="news.html" aria-current="page"><b>Lab Updates</b><span>Papers, prizes, grants and people</span></a></li>
+            <li><a href="news.html#talks"><b>Talks &amp; media</b><span>Talks, interviews and outreach</span></a></li>
+            <li><a href="news.html#life"><b>Life in the Lab</b><span>People, places and celebrations</span></a></li>
+          </ul>
+        </li>
         <li class="nav-cta"><a href="join.html">Join us</a></li>
       </ul>
     </nav>
@@ -73,11 +79,12 @@
         <span class="eyebrow">News</span>
         <h1>Lab Updates.</h1>
         <p class="lede">Papers, prizes, grants and people, from the lab's opening at Harvard in 2017 to today at EPFL.</p>
+        <nav class="jump-links" aria-label="On this page"><a href="#updates">Lab Updates</a><a href="#talks">Talks &amp; media</a><a href="#life">Life in the Lab</a></nav>
         <div class="nf-stats mt-40" id="news-filters" role="group" aria-label="Filter updates by type"></div>
         <div class="pulse" id="news-pulse" aria-label="Every update since 2017, one square each, by period"></div>
       </div>
     </section>
-    <section class="section tight">
+    <section class="section tight" id="updates">
       <div class="container">
         <div class="timeline" id="news-root"></div>
         <noscript><p class="muted">Turn on JavaScript to see the lab updates.</p></noscript>
@@ -85,7 +92,7 @@
     </section>
     <section class="section tight" id="talks">
       <div class="container">
-        <div class="section-head"><div><span class="eyebrow reveal">Talks &amp; media</span><h2 class="reveal">Watch and listen.</h2></div></div>
+        <div class="section-head"><div><span class="eyebrow reveal">Talks &amp; media</span><h2 class="reveal">Outreach.</h2></div></div>
         <div class="talks"><a class="talk reveal" href="https://www.youtube.com/watch?v=jFLsRAYGjXI" target="_blank" rel="noopener"><div class="talk-thumb"><img src="assets/img/talks/jFLsRAYGjXI.webp" alt="" loading="lazy"></div><h3>Latsis Prize 2024: Neuroscientist Mackenzie Weygandt Mathis tracks behaviour to understand the brain</h3></a><a class="talk reveal" href="https://www.youtube.com/watch?v=HqnAU-dybhU" target="_blank" rel="noopener"><div class="talk-thumb"><img src="assets/img/talks/HqnAU-dybhU.webp" alt="" loading="lazy"></div><h3>From LSD to AI with Switzerland's Brain Explorers · Hello World with Ashlee Vance</h3></a><a class="talk reveal" href="https://www.youtube.com/watch?v=hZViQEGi8qY" target="_blank" rel="noopener"><div class="talk-thumb"><img src="assets/img/talks/hZViQEGi8qY.webp" alt="" loading="lazy"></div><h3>Tracking behaviour to understand the brain: Mackenzie Weygandt Mathis</h3></a><a class="talk reveal" href="https://www.youtube.com/watch?v=RXubE0afRN4" target="_blank" rel="noopener"><div class="talk-thumb"><img src="assets/img/talks/RXubE0afRN4.webp" alt="" loading="lazy"></div><h3>Towards understanding adaptive intelligence</h3></a><a class="talk reveal" href="https://www.youtube.com/watch?v=HSXu-uMAVto" target="_blank" rel="noopener"><div class="talk-thumb"><img src="assets/img/talks/HSXu-uMAVto.webp" alt="" loading="lazy"></div><h3>Unifying behavioral analysis through animal foundation models</h3></a><a class="talk reveal" href="https://www.youtube.com/watch?v=bWZiPT8IhRY" target="_blank" rel="noopener"><div class="talk-thumb"><img src="assets/img/talks/bWZiPT8IhRY.webp" alt="" loading="lazy"></div><h3>Predict what a mouse sees by decoding brain signals</h3></a><a class="talk reveal" href="https://www.youtube.com/watch?v=XVc_AH42FD4" target="_blank" rel="noopener"><div class="talk-thumb"><img src="assets/img/talks/XVc_AH42FD4.webp" alt="" loading="lazy"></div><h3>COSYNE 2023, Session 1</h3></a><a class="talk reveal" href="https://www.youtube.com/watch?v=U39OAOpSraw" target="_blank" rel="noopener"><div class="talk-thumb"><img src="assets/img/talks/U39OAOpSraw.webp" alt="" loading="lazy"></div><h3>CV4Animals @ CVPR 2021: Mackenzie Weygandt Mathis</h3></a><a class="talk reveal" href="https://www.youtube.com/watch?v=CEZvoLfNSJU" target="_blank" rel="noopener"><div class="talk-thumb"><img src="assets/img/talks/CEZvoLfNSJU.webp" alt="" loading="lazy"></div><h3>Interview with Dr. Mackenzie Weygandt Mathis: deep neural networks were built with inspiration from the brain</h3></a><a class="talk reveal" href="https://www.youtube.com/watch?v=0B_kXJgvmj4" target="_blank" rel="noopener"><div class="talk-thumb"><img src="assets/img/talks/0B_kXJgvmj4.webp" alt="" loading="lazy"></div><h3>Generalized Invariant Risk Minimization (PreReg @ NeurIPS 2020)</h3></a></div>
       </div>
     </section>
