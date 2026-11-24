@@ -254,7 +254,7 @@
       var parts = g.period.split(" ");
       var year = parts[parts.length - 1];
       var season = parts.slice(0, -1).join(" ");
-      return '<div class="tl-group"><div class="tl-period"><span class="mono">' + esc(year) + "</span><h3>" + esc(season || year) + "</h3></div>" +
+      return '<div class="tl-group"><div class="tl-period">' + (season ? '<span class="mono">' + esc(year) + "</span>" : "") + "<h3>" + esc(season || year) + "</h3></div>" +
         '<div><ul class="tl-items">' + g.items.map(function (it) {
           return '<li id="' + it._id + '" class="n-' + esc(it.type) + '">' + esc(it.text) + newsLinks(it) + "</li>";
         }).join("") + "</ul></div></div>";
@@ -276,7 +276,7 @@
       var cols = M.news.slice().reverse().map(function (g) {
         var parts = g.period.split(" "), y = parts[parts.length - 1];
         var lab = y !== lastYear ? y : ""; lastYear = y;
-        return '<div class="pulse-col"><div class="pulse-stack">' + g.items.map(function (it) {
+        return '<div class="pulse-col"><div class="pulse-stack">' + g.items.slice().reverse().map(function (it) {  /* oldest first, bottom-left */
           return '<a class="pq q-' + esc(it.type) + '" href="#' + it._id + '" data-tip="' + esc(g.period + " · " + it.text) + '" aria-label="' + esc(g.period + ": " + it.text) + '"></a>';
         }).join("") + '</div><span class="pulse-y mono">' + esc(lab) + "</span></div>";
       }).join("");

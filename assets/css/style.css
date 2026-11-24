@@ -1187,3 +1187,9 @@ a.pillar-media { display: block; }
 .pulse-tip { position: absolute; transform: translate(-50%, calc(-100% - 10px)); width: max-content; max-width: 280px; padding: 8px 12px; border-radius: 10px; background: var(--text); color: var(--bg); font-size: .78rem; line-height: 1.4; pointer-events: none; z-index: 5; }
 .tl-items li.pub-flash { animation: pub-flash 2.6s ease .4s 1; border-radius: 10px; }
 .tl-group[hidden], .tl-items li[hidden] { display: none !important; }
+/* one column per year: squares wrap three across, filling from the bottom */
+.pulse-track { gap: 14px; justify-content: space-between; }
+.pulse-col { flex: 0 0 auto; }
+.pulse-stack { flex-direction: row; flex-wrap: wrap-reverse; width: 60px; align-content: flex-start; }
+.pulse-y { font-size: .78rem; }
+@media (max-width: 700px) { .pq { width: 14px; height: 14px; } .pulse-stack { width: 48px; } }
