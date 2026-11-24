@@ -441,6 +441,14 @@
     });
   })();
 
+  /* Life in the Lab: show the photos in a new random order on each visit */
+  var lifeGrid = document.querySelector(".life-grid");
+  if (lifeGrid) {
+    var tiles = [].slice.call(lifeGrid.children);
+    for (var li = tiles.length - 1; li > 0; li--) { var lj = Math.floor(Math.random() * (li + 1)); var tmp = tiles[li]; tiles[li] = tiles[lj]; tiles[lj] = tmp; }
+    tiles.forEach(function (t) { lifeGrid.appendChild(t); });
+  }
+
   /* ---------- reveal on scroll ---------- */
   var reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduceMotion) {
