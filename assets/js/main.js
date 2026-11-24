@@ -243,21 +243,77 @@
     renderPubs();
   }
 
-  /* ---------- news page ---------- */
+  /* ---------- news page: stat filters, "pulse" chart (one square per update), timeline ---------- */
   var newsRoot = document.getElementById("news-root");
   if (newsRoot && M.news) {
+    var TYPES = [["paper", "Papers & releases", "teal"], ["award", "Awards", "magenta"], ["grant", "Grants", "amber"], ["people", "People", "violet"]];
+    var counts = { all: 0 };
+    M.news.forEach(function (g, gi) { g.items.forEach(function (it, ii) { it._id = "u-" + gi + "-" + ii; counts[it.type] = (counts[it.type] || 0) + 1; counts.all++; }); });
+
     newsRoot.innerHTML = M.news.map(function (g) {
       var parts = g.period.split(" ");
       var year = parts[parts.length - 1];
       var season = parts.slice(0, -1).join(" ");
       return '<div class="tl-group"><div class="tl-period"><span class="mono">' + esc(year) + "</span><h3>" + esc(season || year) + "</h3></div>" +
         '<div><ul class="tl-items">' + g.items.map(function (it) {
-          return '<li class="n-' + esc(it.type) + '">' + esc(it.text) + newsLinks(it) + "</li>";
-        }).join("") + "</ul>" +
-        (g.images && g.images.length ? '<div class="tl-photos">' + g.images.map(function (src) {
-          return '<a href="' + esc(src) + '" target="_blank" rel="noopener"><img src="' + esc(src) + '" alt="Lab photo, ' + esc(g.period) + '" loading="lazy"></a>';
-        }).join("") + "</div>" : "") + "</div></div>";
+          return '<li id="' + it._id + '" class="n-' + esc(it.type) + '">' + esc(it.text) + newsLinks(it) + "</li>";
+        }).join("") + "</ul></div></div>";
     }).join("");
+
+    /* stat tiles double as filters */
+    var fEl = document.getElementById("news-filters");
+    if (fEl) {
+      fEl.innerHTML = '<button type="button" class="nf" data-t="all" aria-pressed="true"><b>' + counts.all + "</b><span>All updates</span></button>" +
+        TYPES.map(function (t) {
+          return '<button type="button" class="nf" data-t="' + t[0] + '" aria-pressed="false" style="--c:var(--' + t[2] + ')"><b>' + (counts[t[0]] || 0) + "</b><span>" + esc(t[1]) + "</span></button>";
+        }).join("");
+    }
+
+    /* pulse chart: periods oldest → newest, a square per update */
+    var pEl = document.getElementById("news-pulse");
+    if (pEl) {
+      var lastYear = null;
+      var cols = M.news.slice().reverse().map(function (g) {
+        var parts = g.period.split(" "), y = parts[parts.length - 1];
+        var lab = y !== lastYear ? y : ""; lastYear = y;
+        return '<div class="pulse-col"><div class="pulse-stack">' + g.items.map(function (it) {
+          return '<a class="pq q-' + esc(it.type) + '" href="#' + it._id + '" data-tip="' + esc(g.period + " · " + it.text) + '" aria-label="' + esc(g.period + ": " + it.text) + '"></a>';
+        }).join("") + '</div><span class="pulse-y mono">' + esc(lab) + "</span></div>";
+      }).join("");
+      pEl.innerHTML = '<div class="pulse-track">' + cols + '</div><div class="pulse-tip" role="tooltip" hidden></div>';
+      var trk = pEl.querySelector(".pulse-track"); trk.scrollLeft = trk.scrollWidth;  /* phones: start at the newest */
+      var tip = pEl.querySelector(".pulse-tip");
+      var showTip = function (q) {
+        tip.textContent = q.getAttribute("data-tip");
+        tip.hidden = false;
+        var r = q.getBoundingClientRect(), pr = pEl.getBoundingClientRect();
+        var x = Math.min(Math.max(r.left - pr.left + r.width / 2, 140), pr.width - 140);
+        tip.style.left = x + "px"; tip.style.top = (r.top - pr.top) + "px";
+      };
+      pEl.addEventListener("mouseover", function (e) { var q = e.target.closest(".pq"); if (q) showTip(q); });
+      pEl.addEventListener("focusin", function (e) { var q = e.target.closest(".pq"); if (q) showTip(q); });
+      pEl.addEventListener("mouseleave", function () { tip.hidden = true; });
+      pEl.addEventListener("focusout", function () { tip.hidden = true; });
+      pEl.addEventListener("click", function (e) {
+        var q = e.target.closest(".pq"); if (!q) return;
+        e.preventDefault();
+        var li = document.getElementById(q.getAttribute("href").slice(1));
+        if (!li) return;
+        li.classList.remove("pub-flash"); void li.offsetWidth; li.classList.add("pub-flash");
+        li.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    }
+
+    /* filtering: dims other squares, hides other updates and empty periods */
+    var setFilter = function (t) {
+      document.querySelectorAll("#news-filters .nf").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+      newsRoot.querySelectorAll(".tl-items li").forEach(function (li) { li.hidden = t !== "all" && !li.classList.contains("n-" + t); });
+      newsRoot.querySelectorAll(".tl-group").forEach(function (g) { g.hidden = !g.querySelector(".tl-items li:not([hidden])"); });
+      if (pEl) pEl.setAttribute("data-filter", t);
+    };
+    if (fEl) fEl.addEventListener("click", function (e) { var b = e.target.closest(".nf"); if (b) setFilter(b.getAttribute("data-t")); });
+    var nh = location.hash.slice(1);
+    if (counts[nh]) setFilter(nh);
   }
 
   /* ---------- person cards: list each member's lab papers (matched by first + last name in the author list) ---------- */

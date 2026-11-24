@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=d4bcb2ba">
+  <link rel="stylesheet" href="assets/css/style.css?v=e50de889">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -71,20 +71,16 @@
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow">News</span>
-        <h1>Lab timeline.</h1>
+        <h1>Lab Updates.</h1>
         <p class="lede">Papers, prizes, grants and people, from the lab's opening at Harvard in 2017 to today at EPFL.</p>
-        <div class="legend mt-40">
-          <span><i style="border-color:var(--teal)"></i>Papers &amp; releases</span>
-          <span><i style="border-color:var(--magenta)"></i>Awards</span>
-          <span><i style="border-color:#f5c451"></i>Grants</span>
-          <span><i style="border-color:var(--violet)"></i>People</span>
-        </div>
+        <div class="nf-stats mt-40" id="news-filters" role="group" aria-label="Filter updates by type"></div>
+        <div class="pulse" id="news-pulse" aria-label="Every update since 2017, one square each, by period"></div>
       </div>
     </section>
     <section class="section tight">
       <div class="container">
         <div class="timeline" id="news-root"></div>
-        <noscript><p class="muted">Turn on JavaScript to see the news timeline.</p></noscript>
+        <noscript><p class="muted">Turn on JavaScript to see the lab updates.</p></noscript>
       </div>
     </section>
     <section class="section tight" id="talks">
@@ -145,6 +141,6 @@
   </footer>
 
   <script src="assets/js/data.js?v=061af990"></script>
-  <script src="assets/js/main.js?v=a6402aa9"></script>
+  <script src="assets/js/main.js?v=a9b0bcba"></script>
 </body>
 </html>
