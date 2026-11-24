@@ -171,7 +171,7 @@ MLAB.news = [
   { period: "2023", items: [
     { type: "paper", text: "AmadeusGPT is accepted to NeurIPS 2023 (Shaokai Ye, Jessy Lauer, Mackenzie Weygandt Mathis).", links: [["Paper", "https://openreview.net/pdf?id=9AcG3Tsyoq"]] },
     { type: "award", text: "Mackenzie Weygandt Mathis is awarded the 2023/24 Eric Kandel Young Neuroscientists Prize, with Alexander Mathis.", links: [["Eric Kandel Young Neuroscientists Prize", "https://www.ghst.de/en/kandelprize"], ["Süddeutsche Zeitung", "https://pressemitteilungen.sueddeutsche.de/gemeinnutzige-hertie-stiftung-5563772"]] },
-    { type: "award", text: "The original DeepLabCut paper receives the Frontiers of Science Award 2023.", links: [["Frontiers of Science Award", "https://2023.icbs.cn/en/web/index/18009_1581229__"]] },
+    { type: "award", text: "The original DeepLabCut paper receives the 2023 Frontiers of Science Award from the International Congress of Basic Science (ICBS).", links: [["Frontiers of Science Award", "https://2023.icbs.cn/en/web/index/18009_1581229__"]] },
     { type: "people", text: "Steffen Schneider will start his own research group at Helmholtz AI in spring 2024.", links: [["Helmholtz AI group", "https://dynamical-inference.ai"]] },
     { type: "paper", text: "Our work on pose estimation in crowded scenes is accepted to ICCV 2023.", links: [["Paper", "https://openaccess.thecvf.com/content/ICCV2023/papers/Zhou_Rethinking_Pose_Estimation_in_Crowds_Overcoming_the_Detection_Information_Bottleneck_ICCV_2023_paper.pdf"]] },
     { type: "paper", text: "Our study of proprioception with hierarchical models is published in eLife (co-first authors Kai and Pranav).", links: [["Paper", "https://elifesciences.org/articles/81499"]] },
