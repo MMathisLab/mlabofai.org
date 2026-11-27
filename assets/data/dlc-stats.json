@@ -1,0 +1,27 @@
+{
+  "first_commit": "bc747f0c113d6716ff0bc9302c19e38924a74364",
+  "first_commit_date": "2018-04-10",
+  "head_commit": "66936716fef676fbc93fc75f801932819d675926",
+  "head_commit_date": "2026-11-18",
+  "commits": 2483,
+  "files_changed": 1056,
+  "lines_added": 167049,
+  "lines_removed": 35296,
+  "lines_changed": 202345,
+  "churn_added": 503188,
+  "churn_removed": 344497,
+  "churn_total": 847685,
+  "main_updates": 1390,
+  "churn_by_type": {
+    "notebooks": 463750,
+    "python": 296022,
+    "docs": 40691,
+    "cpp": 28610,
+    "other": 18612
+  },
+  "updated_at": "2026-11-27T12:45:18Z",
+  "stars": null,
+  "forks": null,
+  "watchers": null,
+  "contributors": null
+}

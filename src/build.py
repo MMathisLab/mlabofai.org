@@ -24,7 +24,7 @@ for k,(n,d) in AREAS.items():
 # pick up new versions right after a push (GitHub Pages caches files for 10 minutes).
 import hashlib, glob
 def _v(f): return hashlib.md5(open(ROOT+'/'+f,'rb').read()).hexdigest()[:8]
-VER={f:_v(f) for f in ['assets/css/style.css','assets/js/data.js','assets/js/main.js']}
+VER={f:_v(f) for f in ['assets/css/style.css','assets/js/data.js','assets/js/main.js','assets/css/dlc-interactive.css','assets/js/dlc-interactive.js']}
 def bust(html):
     for f,v in VER.items():
         html=re.sub(r'(["\'])(/?)'+re.escape(f)+r'(\?v=[0-9a-f]+)?(["\'])', lambda m: m.group(1)+m.group(2)+f+'?v='+v+m.group(4), html)

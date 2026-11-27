@@ -7,7 +7,7 @@ Static website for the M-Lab of Adaptive Intelligence (EPFL). Plain HTML, CSS an
 ```
 index.html            Home: hero, four research arms + goal, highlights, latest papers, news, join, funding
 software.html         Software (DeepLabCut, CEBRA, MusBioMaus featured; all other tools)
-deeplabcut.html       DeepLabCut: tracking reel, key papers, resources, Model Zoo, press
+deeplabcut.html       DeepLabCut: interactive hero (demos, label→train→predict), live GitHub stats, reel, timeline, SuperAnimal, papers, resources, press
 people.html           PI, team and alumni
 publications.html     Venues, cover reel, highlighted papers, full filterable list (with Altmetric badges)
 news.html             News timeline, talks, Life in the Lab gallery
@@ -19,12 +19,18 @@ assets/js/main.js     Nav, theme, scroll effects, hero animation, list rendering
 assets/css/style.css  All styles (colors and fonts at the top in :root)
 assets/img/, assets/video/   Images and short muted clips
 assets/fonts/         Poppins (SIL Open Font License)
+assets/css/dlc-interactive.css, assets/js/dlc-interactive.js   DeepLabCut page's interactive sections
+assets/data/dlc-stats.json   GitHub stats for the DeepLabCut page, rewritten nightly by .github/workflows/dlc-stats.yml (scripts/dlc_stats.py)
 src/partials/         Source for the sub-pages: shared header (head.html), footer (foot.html) and page bodies
 src/build.py          Rebuilds software/deeplabcut/people/publications/news/join/404 from src/partials
 CNAME                 Custom domain for GitHub Pages
 ```
 
 **Editing pages.** `index.html` is edited directly. The other main pages are assembled from `src/partials/`: edit the partial, then run `python3 src/build.py` and commit both. The header and footer live once in `head.html`/`foot.html`; if you change the nav or footer, mirror the change in `index.html` too.
+
+## DeepLabCut live stats
+
+`.github/workflows/dlc-stats.yml` runs every night (and on demand from the Actions tab). It clones DeepLabCut, counts stars, forks, contributors, commits and lines changed, and commits `assets/data/dlc-stats.json`. It needs **Settings → Actions → General → Workflow permissions → Read and write permissions**. Until its first run, the page shows the fallback numbers written in the HTML.
 
 ## Everyday edits
 

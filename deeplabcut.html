@@ -73,23 +73,466 @@
     </nav>
   </header>
 
-    <main id="main">
-    <section class="page-hero dlc-hero">
-      <div class="container">
-        <span class="eyebrow">Software · DeepLabCut</span>
-        <h1 class="dlc-logo"><span class="sr-only">DeepLabCut™: a software package for animal pose estimation</span><img class="only-dark" src="assets/img/dlc/dlc-logo-dark.webp" alt="" width="1600" height="378"><img class="only-light" src="assets/img/dlc/dlc-logo-light.webp" alt="" width="1600" height="378"></h1>
-        <p class="lede">An efficient method for 2D and 3D markerless pose estimation, based on transfer learning with deep neural networks. It matches human labeling accuracy with minimal training data, typically 50–200 frames, and works across species and behaviors. It is open source, fast and robust, and supports 3D pose and multiple animals.</p>
-        <div class="btn-row mt-40">
-          <a class="btn btn-primary" href="https://deeplabcut.github.io/DeepLabCut/docs/installation.html" target="_blank" rel="noopener">Install <span class="arrow">→</span></a>
-          <a class="btn" href="https://github.com/DeepLabCut/DeepLabCut" target="_blank" rel="noopener">★ Star on GitHub</a>
-          <a class="btn" href="https://deeplabcut.github.io/DeepLabCut/README.html" target="_blank" rel="noopener">Documentation ↗</a>
+    <link rel="stylesheet" href="assets/css/dlc-interactive.css?v=4d6c2e27">
+  <main id="main">
+
+    <section class="dlcx-hero" aria-label="DeepLabCut">
+      <div class="container dlcx-hero-grid">
+        <div>
+          <h1 class="dlc-logo"><span class="sr-only">DeepLabCut™: a software package for animal pose estimation</span><img class="only-dark" src="assets/img/dlc/dlc-logo-dark.webp" alt="" width="1600" height="378"><img class="only-light" src="assets/img/dlc/dlc-logo-light.webp" alt="" width="1600" height="378"></h1>
+          <span class="eyebrow">Open source since 2018</span>
+          <p class="dlcx-tagline" role="heading" aria-level="2">Every movement,<br><em>measured.</em></p>
+          <p class="lede">Open-source, markerless pose estimation for any animal, humans included. Start from a pretrained SuperAnimal model, or label your own frames to develop custom models, then track the body parts you care about, in 2D or 3D.</p>
+          <div class="btn-row mt-40">
+            <a class="btn btn-primary" href="https://deeplabcut.github.io/DeepLabCut/docs/installation.html" target="_blank" rel="noopener">Install <span class="arrow">→</span></a>
+            <a class="btn" href="https://github.com/DeepLabCut/DeepLabCut" target="_blank" rel="noopener">★ Star on GitHub</a>
+            <a class="btn" href="https://deeplabcut.github.io/DeepLabCut/README.html" target="_blank" rel="noopener">Documentation ↗</a>
+          </div>
         </div>
+
+        <div class="dlcx-stage-wrap" id="dlcx-hero">
+          <div class="dlcx-stage-bar">
+            <div class="dlcx-pill-group" role="group" aria-label="Hero view">
+              <button class="dlcx-pill" data-mode="demos" aria-pressed="true">Demos</button>
+              <button class="dlcx-pill" data-mode="hood" aria-pressed="false">Under the hood</button>
+            </div>
+            <div class="dlcx-steps" data-hood-only hidden>
+              <button class="dlcx-pill" data-step="label" aria-pressed="true"><span class="dlcx-step-num">1</span>Label</button>
+              <button class="dlcx-pill" data-step="train" aria-pressed="false"><span class="dlcx-step-num">2</span>Train</button>
+              <button class="dlcx-pill" data-step="predict" aria-pressed="false"><span class="dlcx-step-num">3</span>Predict</button>
+              <button class="dlcx-cta" data-run>Run pipeline</button>
+            </div>
+          </div>
+
+          <div class="dlcx-stage" data-mode="demos">
+            <video data-demo src="assets/video/reel/cheetah.mp4" poster="assets/video/reel/cheetah.jpg" muted playsinline preload="metadata" aria-label="Cheetah, tracked with DeepLabCut"></video>
+            <div class="dlcx-tag bl" data-demo-only><span class="dlcx-caption-big" data-demo-name></span><span class="dlcx-caption-sub">tracked with DeepLabCut</span></div>
+            <div class="dlcx-tag tr" data-demo-only data-demo-count></div>
+
+            <img data-hood-img alt="" hidden>
+            <svg class="dlcx-overlay" data-label-layer viewBox="0 0 832 747" preserveAspectRatio="none" aria-hidden="true" hidden></svg>
+            <svg class="dlcx-overlay" data-heat-layer viewBox="0 0 832 747" preserveAspectRatio="none" aria-hidden="true" hidden style="mix-blend-mode:screen"></svg>
+            <svg class="dlcx-overlay" data-peak-layer viewBox="0 0 832 747" preserveAspectRatio="none" aria-hidden="true" hidden></svg>
+            <div class="dlcx-train" data-train-layer hidden>
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b style="font-size:.95rem">Step 2 · Train the network</b><span class="dlcx-mono" style="font-size:.75rem;color:#bdbdbd" data-train-pct>training 0%</span></div>
+              <div class="dlcx-flow"><span class="box">40 labeled frames</span><span class="arrow">→</span><span class="box" style="border-color:#8C7BFF">ResNet-50, pretrained on ImageNet</span><span class="arrow">→</span><span class="box" style="border-color:#FF3EA5">one score map per body part</span></div>
+              <div class="dlcx-loss">
+                <div class="dlcx-legend"><span><i style="height:3px;background:#2EE6D6"></i>train loss</span><span><i style="border-top:3px dashed #FF3EA5"></i>validation loss (each epoch)</span><span style="color:#8a8a8a">illustrative</span></div>
+                <div class="dlcx-epoch" data-epoch>epoch 0 / 50</div>
+                <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+                  <line x1="0" y1="205" x2="600" y2="205" stroke="#333"/><line x1="0" y1="10" x2="0" y2="205" stroke="#333"/>
+                  <polyline data-train-line fill="none" stroke="#2EE6D6" stroke-width="2.5" stroke-linejoin="round"/>
+                  <polyline data-val-line fill="none" stroke="#FF3EA5" stroke-width="2.5" stroke-dasharray="7 5"/>
+                  <g data-val-dots></g>
+                  <circle data-train-dot r="5" fill="#2EE6D6"/>
+                </svg>
+              </div>
+              <div class="dlcx-tiles" data-tiles></div>
+            </div>
+            <div class="dlcx-tag tl" data-hood-tag hidden></div>
+            <div class="dlcx-tag bl" data-heat-key hidden style="font-weight:400;font-size:.72rem">low<span class="dlcx-colorbar"></span>high confidence</div>
+          </div>
+
+          <div class="dlcx-thumbs" data-demo-only data-thumbs></div>
+          <div data-hood-only hidden style="display:flex;flex-direction:column;gap:10px">
+            <div class="dlcx-steps" data-parts hidden></div>
+            <div class="dlcx-frames"><span class="dlcx-note" style="margin-right:4px">Frame</span><span data-frames style="display:contents"></span></div>
+            <p class="dlcx-note" data-step-note style="font-size:.85rem;color:var(--muted);margin:0"></p>
+          </div>
+        </div>
+      </div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="dlcx-hm"><stop offset="0%" stop-color="#ff2b2b" stop-opacity=".95"/><stop offset="22%" stop-color="#ffd400" stop-opacity=".85"/><stop offset="48%" stop-color="#36e07a" stop-opacity=".6"/><stop offset="74%" stop-color="#2b6cff" stop-opacity=".3"/><stop offset="100%" stop-color="#2b6cff" stop-opacity="0"/></radialGradient></defs></svg>
+    </section>
+
+    <section class="section tight" id="live" aria-label="DeepLabCut on GitHub" style="padding-bottom:0">
+      <div class="container">
+        <div class="dlcx-live"><span class="dlcx-dot" aria-hidden="true"></span><b>Live from GitHub</b><span>· updated daily · as of <time data-stat-updated datetime="2026-11-27">Nov 27, 2026</time></span></div>
+        <div class="dlcx-stat-grid">
+          <a class="dlcx-stat" href="https://github.com/DeepLabCut/DeepLabCut/stargazers" target="_blank" rel="noopener"><span class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>Stars</span><span class="v" data-stat="stars">5.8k</span></a>
+          <a class="dlcx-stat" href="https://github.com/DeepLabCut/DeepLabCut/forks" target="_blank" rel="noopener"><span class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 12v5"/></svg>Forks</span><span class="v" data-stat="forks">1.8k</span></a>
+          <a class="dlcx-stat" href="https://github.com/DeepLabCut/DeepLabCut/graphs/contributors" target="_blank" rel="noopener"><span class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5.5 2.3 5.5 5.8"/></svg>Contributors</span><span class="v" data-stat="contributors">100+</span></a>
+          <a class="dlcx-stat" href="https://github.com/DeepLabCut/DeepLabCut/commits/main" target="_blank" rel="noopener"><span class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><line x1="2" y1="12" x2="8.5" y2="12"/><line x1="15.5" y1="12" x2="22" y2="12"/></svg>Commits</span><span class="v" data-stat="commits">2,483</span></a>
+        </div>
+        <a class="dlcx-stat dlcx-lines" href="https://github.com/DeepLabCut/DeepLabCut/commits/main" target="_blank" rel="noopener">
+          <div><span class="k">Lines changed since commit 1, summed over every change</span><span class="v" data-stat="churn_total">847,685</span></div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="dlcx-key dlcx-mono" style="font-size:.85rem"><span style="color:var(--teal)">+<span data-stat="churn_added">503,188</span> added</span><span style="color:var(--magenta)">−<span data-stat="churn_removed">344,497</span> removed</span></div>
+            <div class="dlcx-bar" data-churn-bar><span style="flex:296022 1 0;background:var(--teal)"></span><span style="flex:463750 1 0;background:var(--violet)"></span><span style="flex:40691 1 0;background:var(--magenta)"></span><span style="flex:47222 1 0;background:var(--dim)"></span></div>
+            <div class="dlcx-key" data-churn-key><span><i style="background:var(--teal)"></i>Python <span data-stat="churn_by_type.python">296,022</span></span><span><i style="background:var(--violet)"></i>notebooks <span data-stat="churn_by_type.notebooks">463,750</span></span><span><i style="background:var(--magenta)"></i>docs <span data-stat="churn_by_type.docs">40,691</span></span><span><i style="background:var(--dim)"></i>C++ and other <span data-stat="churn_other">47,222</span></span></div>
+            <span class="dlcx-note">Across <span data-stat="main_updates">1,390</span> changes merged into main since <span class="dlcx-mono" style="color:var(--violet)">bc747f0</span> “Hello world” (Apr 10, 2018). Net difference between that commit and today: <span data-stat="lines_changed">202,345</span> lines.</span>
+          </div>
+        </a>
       </div>
     </section>
 
     <section class="reel" aria-label="Behavior measured with DeepLabCut">
       <div class="reel-track"><figure class="reel-item"><video src="assets/video/reel/cheetah.mp4" poster="assets/video/reel/cheetah.jpg" muted loop playsinline preload="none" aria-label="Cheetah, tracked with DeepLabCut"></video><figcaption>Cheetah</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/mice-multi.mp4" poster="assets/video/reel/mice-multi.jpg" muted loop playsinline preload="none" aria-label="Mice, multi-animal, tracked with DeepLabCut"></video><figcaption>Mice, multi-animal</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/mouse-reach.mp4" poster="assets/video/reel/mouse-reach.jpg" muted loop playsinline preload="none" aria-label="Mouse reaching, tracked with DeepLabCut"></video><figcaption>Mouse reaching</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/horse.mp4" poster="assets/video/reel/horse.jpg" muted loop playsinline preload="none" aria-label="Horse, tracked with DeepLabCut"></video><figcaption>Horse</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/whiskers.mp4" poster="assets/video/reel/whiskers.jpg" muted loop playsinline preload="none" aria-label="Mouse whiskers, tracked with DeepLabCut"></video><figcaption>Mouse whiskers</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/pupil.mp4" poster="assets/video/reel/pupil.jpg" muted loop playsinline preload="none" aria-label="Pupil tracking, tracked with DeepLabCut"></video><figcaption>Pupil tracking</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/racehorse.mp4" poster="assets/video/reel/racehorse.jpg" muted loop playsinline preload="none" aria-label="Racehorse, tracked with DeepLabCut"></video><figcaption>Racehorse</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/mouse-wheel.mp4" poster="assets/video/reel/mouse-wheel.jpg" muted loop playsinline preload="none" aria-label="Mouse on a wheel, tracked with DeepLabCut"></video><figcaption>Mouse on a wheel</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/odor-trail.mp4" poster="assets/video/reel/odor-trail.jpg" muted loop playsinline preload="none" aria-label="Mouse following an odor trail, tracked with DeepLabCut"></video><figcaption>Mouse following an odor trail</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/fly-egg-laying.mp4" poster="assets/video/reel/fly-egg-laying.jpg" muted loop playsinline preload="none" aria-label="Fruit fly, tracked with DeepLabCut"></video><figcaption>Fruit fly</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/human-3d.mp4" poster="assets/video/reel/human-3d.jpg" muted loop playsinline preload="none" aria-label="Human reaching, tracked in 3D with DeepLabCut"></video><figcaption>Human reaching, in 3D</figcaption></figure><div class="reel-dup" aria-hidden="true"><figure class="reel-item"><video src="assets/video/reel/cheetah.mp4" poster="assets/video/reel/cheetah.jpg" muted loop playsinline preload="none" aria-label="Cheetah, tracked with DeepLabCut"></video><figcaption>Cheetah</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/mice-multi.mp4" poster="assets/video/reel/mice-multi.jpg" muted loop playsinline preload="none" aria-label="Mice, multi-animal, tracked with DeepLabCut"></video><figcaption>Mice, multi-animal</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/mouse-reach.mp4" poster="assets/video/reel/mouse-reach.jpg" muted loop playsinline preload="none" aria-label="Mouse reaching, tracked with DeepLabCut"></video><figcaption>Mouse reaching</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/horse.mp4" poster="assets/video/reel/horse.jpg" muted loop playsinline preload="none" aria-label="Horse, tracked with DeepLabCut"></video><figcaption>Horse</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/whiskers.mp4" poster="assets/video/reel/whiskers.jpg" muted loop playsinline preload="none" aria-label="Mouse whiskers, tracked with DeepLabCut"></video><figcaption>Mouse whiskers</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/pupil.mp4" poster="assets/video/reel/pupil.jpg" muted loop playsinline preload="none" aria-label="Pupil tracking, tracked with DeepLabCut"></video><figcaption>Pupil tracking</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/racehorse.mp4" poster="assets/video/reel/racehorse.jpg" muted loop playsinline preload="none" aria-label="Racehorse, tracked with DeepLabCut"></video><figcaption>Racehorse</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/mouse-wheel.mp4" poster="assets/video/reel/mouse-wheel.jpg" muted loop playsinline preload="none" aria-label="Mouse on a wheel, tracked with DeepLabCut"></video><figcaption>Mouse on a wheel</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/odor-trail.mp4" poster="assets/video/reel/odor-trail.jpg" muted loop playsinline preload="none" aria-label="Mouse following an odor trail, tracked with DeepLabCut"></video><figcaption>Mouse following an odor trail</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/fly-egg-laying.mp4" poster="assets/video/reel/fly-egg-laying.jpg" muted loop playsinline preload="none" aria-label="Fruit fly, tracked with DeepLabCut"></video><figcaption>Fruit fly</figcaption></figure><figure class="reel-item"><video src="assets/video/reel/human-3d.mp4" poster="assets/video/reel/human-3d.jpg" muted loop playsinline preload="none" aria-label="Human reaching, tracked in 3D with DeepLabCut"></video><figcaption>Human reaching, in 3D</figcaption></figure></div></div>
       <p class="reel-cap container mono">Behavior, measured across species with DeepLabCut</p>
+    </section>
+
+    <section class="section tight" id="timeline">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">2018 → 2026</span><h2>Every release started with a real-world problem.</h2>
+          <p class="lede">Pick a step to see the problem, the method that solved it, the paper figure, the code you would run and the commit where it shipped.</p></div></div>
+        <div class="dlcx-rail">
+          <div class="dlcx-rail-fill" style="width:0%"></div>
+          <ol class="dlcx-rail-list" role="tablist" aria-label="DeepLabCut timeline">
+          <li><button class="dlcx-node done" role="tab" id="tl-tab-0" aria-controls="tl-panel-0" aria-selected="true" style="--c:var(--teal)" data-i="0"><span class="d"></span><span class="y">2018</span><span class="s">Transfer learning</span></button></li>
+          <li><button class="dlcx-node" role="tab" id="tl-tab-1" aria-controls="tl-panel-1" aria-selected="false" style="--c:var(--teal)" data-i="1"><span class="d"></span><span class="y">2019</span><span class="s">3D protocol</span></button></li>
+          <li><button class="dlcx-node" role="tab" id="tl-tab-2" aria-controls="tl-panel-2" aria-selected="false" style="--c:var(--magenta)" data-i="2"><span class="d"></span><span class="y">2020</span><span class="s">Real time</span></button></li>
+          <li><button class="dlcx-node" role="tab" id="tl-tab-3" aria-controls="tl-panel-3" aria-selected="false" style="--c:var(--magenta)" data-i="3"><span class="d"></span><span class="y">2022</span><span class="s">Many animals</span></button></li>
+          <li><button class="dlcx-node" role="tab" id="tl-tab-4" aria-controls="tl-panel-4" aria-selected="false" style="--c:var(--violet)" data-i="4"><span class="d"></span><span class="y">2023</span><span class="s">Crowds</span></button></li>
+          <li><button class="dlcx-node" role="tab" id="tl-tab-5" aria-controls="tl-panel-5" aria-selected="false" style="--c:var(--violet)" data-i="5"><span class="d"></span><span class="y">2024</span><span class="s">SuperAnimal</span></button></li>
+          <li><button class="dlcx-node" role="tab" id="tl-tab-6" aria-controls="tl-panel-6" aria-selected="false" style="--c:var(--text)" data-i="6"><span class="d"></span><span class="y">2026</span><span class="s">DLC 3.0</span></button></li>
+          <li><button class="dlcx-node" role="tab" id="tl-tab-7" aria-controls="tl-panel-7" aria-selected="false" style="--c:var(--teal)" data-i="7"><span class="d"></span><span class="y">2026</span><span class="s">3D, one camera</span></button></li>
+          </ol>
+        </div>
+        <article class="dlcx-panel" role="tabpanel" id="tl-panel-0" aria-labelledby="tl-tab-0" style="--c:var(--teal)">
+          <div class="dlcx-panel-head">
+            <div style="flex:1 1 460px;min-width:0">
+              <div class="meta">2018 · Nature Neuroscience</div>
+              <h3>DeepLabCut: markerless pose estimation of user-defined body parts with deep learning</h3>
+              <div class="dlcx-links"><a href="https://www.nature.com/articles/s41593-018-0209-y" target="_blank" rel="noopener">Mathis et al., 2018 ↗</a><a href="https://github.com/DeepLabCut/DeepLabCut/commit/bcc052d941d3ab86a0ddfd076abda2c2c39d7b31" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="2" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="22" y2="12"/></svg><span class="hash">bcc052d</span><span class="lbl">v1.0 · Aug 20, 2018</span></a></div>
+            </div>
+            <div class="dlcx-pill-group" role="group" aria-label="Show science or code">
+              <button class="dlcx-pill" data-view="sci" aria-pressed="true">Science</button>
+              <button class="dlcx-pill" data-view="code" aria-pressed="false">Code</button>
+            </div>
+          </div>
+          <div class="dlcx-sci">
+            <div class="dlcx-pm">
+              <div class="p"><h4>The problem</h4><p>Labeling thousands of video frames by hand is slow, and every new species or behavior needs its own labels.</p></div>
+              <div class="m"><h4>The method</h4><p>Start from a network pretrained on ImageNet and fine-tune it on your own labels. About 50–200 labeled frames match human labeling accuracy.</p></div>
+            </div>
+            <figure class="dlcx-fig"><div class="frame"><img src="assets/img/dlc/timeline/2018.webp" alt="DeepLabCut workflow: extract frames, label features, train a deep network, apply it to new videos" loading="lazy"></div><figcaption>Figure 1: the DeepLabCut workflow. Mathis et al., arXiv:1804.03142 (2018).</figcaption></figure>
+          </div>
+          <div class="dlcx-code" hidden>
+            <div class="dlcx-code-head"><span class="dlcx-mono">train.py</span><span>Checked against DeepLabCut main, Nov 2026 <button class="dlcx-copy" type="button">Copy</button></span></div>
+            <pre><code>import deeplabcut
+
+config = deeplabcut.create_new_project(
+    &quot;reaching&quot;, &quot;mlab&quot;, [&quot;videos/mouse.mp4&quot;], copy_videos=True
+)
+deeplabcut.extract_frames(config)
+deeplabcut.label_frames(config)
+deeplabcut.create_training_dataset(config)
+deeplabcut.train_network(config)
+deeplabcut.analyze_videos(config, [&quot;videos/mouse.mp4&quot;])</code></pre>
+          </div>
+        </article>
+        <article class="dlcx-panel" role="tabpanel" id="tl-panel-1" aria-labelledby="tl-tab-1" style="--c:var(--teal)" hidden>
+          <div class="dlcx-panel-head">
+            <div style="flex:1 1 460px;min-width:0">
+              <div class="meta">2019 · Nature Protocols</div>
+              <h3>Using DeepLabCut for 3D markerless pose estimation across species and behaviors</h3>
+              <div class="dlcx-links"><a href="https://doi.org/10.1038/s41596-019-0176-0" target="_blank" rel="noopener">Nath, Mathis et al., 2019 ↗</a><a href="https://github.com/DeepLabCut/DeepLabCut/commit/887814e960ef70d193745c9716c1cf9a871abe33" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="2" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="22" y2="12"/></svg><span class="hash">887814e</span><span class="lbl">v2.0 beta · Nov 7, 2018</span></a></div>
+            </div>
+            <div class="dlcx-pill-group" role="group" aria-label="Show science or code">
+              <button class="dlcx-pill" data-view="sci" aria-pressed="true">Science</button>
+              <button class="dlcx-pill" data-view="code" aria-pressed="false">Code</button>
+            </div>
+          </div>
+          <div class="dlcx-sci">
+            <div class="dlcx-pm">
+              <div class="p"><h4>The problem</h4><p>Labs wanted 3D poses and a reliable, step-by-step workflow they could follow without a machine learning background.</p></div>
+              <div class="m"><h4>The method</h4><p>A complete protocol from setup to analysis, including camera calibration and triangulation for 3D, shipped as DeepLabCut 2.0.</p></div>
+            </div>
+            <figure class="dlcx-fig"><div class="frame"><video src="assets/video/dlc/cheetah3d.mp4" poster="assets/video/dlc/cheetah3d.jpg" muted loop playsinline preload="none" aria-label="A cheetah reconstructed in 3D from multiple cameras"></video></div><figcaption>3D cheetah from AcinoSet, a multi-camera demo courtesy of Prof. Amir Patel. From the DeepLabCut 3D documentation.</figcaption></figure>
+          </div>
+          <div class="dlcx-code" hidden>
+            <div class="dlcx-code-head"><span class="dlcx-mono">three_d.py</span><span>Checked against DeepLabCut main, Nov 2026 <button class="dlcx-copy" type="button">Copy</button></span></div>
+            <pre><code>import deeplabcut
+
+config3d = deeplabcut.create_new_project_3d(&quot;reaching&quot;, &quot;mlab&quot;, num_cameras=2)
+deeplabcut.calibrate_cameras(config3d, cbrow=8, cbcol=6, calibrate=True)
+deeplabcut.triangulate(config3d, &quot;videos/&quot;)</code></pre>
+          </div>
+        </article>
+        <article class="dlcx-panel" role="tabpanel" id="tl-panel-2" aria-labelledby="tl-tab-2" style="--c:var(--magenta)" hidden>
+          <div class="dlcx-panel-head">
+            <div style="flex:1 1 460px;min-width:0">
+              <div class="meta">2020 · eLife</div>
+              <h3>Real-time, low-latency closed-loop feedback using markerless posture tracking</h3>
+              <div class="dlcx-links"><a href="https://doi.org/10.7554/eLife.61909" target="_blank" rel="noopener">Kane et al., 2020 ↗</a><a href="https://github.com/DeepLabCut/DeepLabCut-live/commit/a741a544479434453e90ddc90fa519f169b2c89c" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="2" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="22" y2="12"/></svg><span class="hash">a741a54</span><span class="lbl">DLC-Live v0.0.1 · Aug 5, 2020</span></a></div>
+            </div>
+            <div class="dlcx-pill-group" role="group" aria-label="Show science or code">
+              <button class="dlcx-pill" data-view="sci" aria-pressed="true">Science</button>
+              <button class="dlcx-pill" data-view="code" aria-pressed="false">Code</button>
+            </div>
+          </div>
+          <div class="dlcx-sci">
+            <div class="dlcx-pm">
+              <div class="p"><h4>The problem</h4><p>Closed-loop experiments, such as triggering a laser when the paw moves, need pose estimates within milliseconds.</p></div>
+              <div class="m"><h4>The method</h4><p>DLC-Live! runs pose estimation within 15 ms at more than 100 FPS, and a forward-prediction module allows zero-latency feedback. It plugs into Bonsai, AutoPilot or its own GUI.</p></div>
+            </div>
+            <figure class="dlcx-fig"><div class="frame"><img src="assets/img/dlc/timeline/2020.webp" alt="DLC-Live workflow: create a project, label, train, export, then run in Bonsai, the DLC-Live GUI or AutoPilot" loading="lazy"></div><figcaption>Figure 1. Kane et al., eLife 2020 (CC BY 4.0).</figcaption></figure>
+          </div>
+          <div class="dlcx-code" hidden>
+            <div class="dlcx-code-head"><span class="dlcx-mono">live.py</span><span>Checked against DeepLabCut main, Nov 2026 <button class="dlcx-copy" type="button">Copy</button></span></div>
+            <pre><code>from dlclive import DLCLive, Processor
+
+dlc_live = DLCLive(&quot;exported_model/&quot;, processor=Processor())
+dlc_live.init_inference(frame)
+pose = dlc_live.get_pose(frame)</code></pre>
+          </div>
+        </article>
+        <article class="dlcx-panel" role="tabpanel" id="tl-panel-3" aria-labelledby="tl-tab-3" style="--c:var(--magenta)" hidden>
+          <div class="dlcx-panel-head">
+            <div style="flex:1 1 460px;min-width:0">
+              <div class="meta">2022 · Nature Methods</div>
+              <h3>Multi-animal pose estimation, identification and tracking with DeepLabCut</h3>
+              <div class="dlcx-links"><a href="https://doi.org/10.1038/s41592-022-01443-0" target="_blank" rel="noopener">Lauer et al., 2022 ↗</a><a href="https://github.com/DeepLabCut/DeepLabCut/commit/ba38c72fdef343007aaa3066e961c6127390dfce" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="2" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="22" y2="12"/></svg><span class="hash">ba38c72</span><span class="lbl">v2.2.0 · Aug 6, 2021</span></a></div>
+            </div>
+            <div class="dlcx-pill-group" role="group" aria-label="Show science or code">
+              <button class="dlcx-pill" data-view="sci" aria-pressed="true">Science</button>
+              <button class="dlcx-pill" data-view="code" aria-pressed="false">Code</button>
+            </div>
+          </div>
+          <div class="dlcx-sci">
+            <div class="dlcx-pm">
+              <div class="p"><h4>The problem</h4><p>Social behavior means animals that look alike, interact closely and hide each other’s body parts.</p></div>
+              <div class="m"><h4>The method</h4><p>New multi-task networks, data-driven assembly of keypoints into individuals, identity prediction and tracking, plus four benchmark datasets: mice, mouse and pups, marmosets and fish.</p></div>
+            </div>
+            <figure class="dlcx-fig"><div class="frame"><img src="assets/img/dlc/timeline/2022.webp" alt="Four multi-animal benchmark datasets: mice, mouse and pups, marmosets, fish" loading="lazy"></div><figcaption>Figure 1a: the four benchmark datasets. Lauer et al., Nature Methods 2022 (CC BY 4.0).</figcaption></figure>
+          </div>
+          <div class="dlcx-code" hidden>
+            <div class="dlcx-code-head"><span class="dlcx-mono">multi_animal.py</span><span>Checked against DeepLabCut main, Nov 2026 <button class="dlcx-copy" type="button">Copy</button></span></div>
+            <pre><code>import deeplabcut
+
+config = deeplabcut.create_new_project(
+    &quot;social&quot;, &quot;mlab&quot;, [&quot;videos/pair.mp4&quot;], multianimal=True
+)
+# label, create_training_dataset, train_network ...
+deeplabcut.analyze_videos(config, [&quot;videos/pair.mp4&quot;])
+deeplabcut.convert_detections2tracklets(config, [&quot;videos/pair.mp4&quot;], track_method=&quot;ellipse&quot;)
+deeplabcut.stitch_tracklets(config, [&quot;videos/pair.mp4&quot;])</code></pre>
+          </div>
+        </article>
+        <article class="dlcx-panel" role="tabpanel" id="tl-panel-4" aria-labelledby="tl-tab-4" style="--c:var(--violet)" hidden>
+          <div class="dlcx-panel-head">
+            <div style="flex:1 1 460px;min-width:0">
+              <div class="meta">2023 · ICCV</div>
+              <h3>Rethinking pose estimation in crowds (BUCTD)</h3>
+              <div class="dlcx-links"><a href="https://arxiv.org/abs/2306.07879" target="_blank" rel="noopener">Zhou, Stoffl et al., 2023 ↗</a><a href="https://github.com/amathislab/BUCTD/commit/36c4c4a21b0d32ceeb9cbee7480ec178d4ae70c1" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="2" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="22" y2="12"/></svg><span class="hash">36c4c4a</span><span class="lbl">BUCTD repo · Jun 15, 2023</span></a><a href="https://github.com/DeepLabCut/DeepLabCut/commit/cfce4ba7bba2e19cd6cea4655a7f93d05af9cd7e" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="2" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="22" y2="12"/></svg><span class="hash">cfce4ba</span><span class="lbl">into DeepLabCut #2952 · Apr 14, 2025</span></a></div>
+            </div>
+            <div class="dlcx-pill-group" role="group" aria-label="Show science or code">
+              <button class="dlcx-pill" data-view="sci" aria-pressed="true">Science</button>
+              <button class="dlcx-pill" data-view="code" aria-pressed="false">Code</button>
+            </div>
+          </div>
+          <div class="dlcx-sci">
+            <div class="dlcx-pm">
+              <div class="p"><h4>The problem</h4><p>In crowded scenes, top-down methods depend on the detector, and bottom-up methods struggle to group keypoints.</p></div>
+              <div class="m"><h4>The method</h4><p>Bottom-up first, then a conditioned top-down model: the bottom-up predictions act as prompts, which resolves ambiguity in crowds. Now built into DeepLabCut 3.0.</p></div>
+            </div>
+            <figure class="dlcx-fig"><div class="frame dark"><img src="assets/img/dlc/timeline/2023.webp" alt="BUCTD compared with top-down and bottom-up pipelines" loading="lazy"></div><figcaption>Figure 1. Zhou, Stoffl et al., ICCV 2023 (arXiv:2306.07879).</figcaption></figure>
+          </div>
+          <div class="dlcx-code" hidden>
+            <div class="dlcx-code-head"><span class="dlcx-mono">buctd.py</span><span>Checked against DeepLabCut main, Nov 2026 <button class="dlcx-copy" type="button">Copy</button></span></div>
+            <pre><code>import deeplabcut
+
+# a conditional top-down (CTD) model, e.g. ctd_coam_w32
+deeplabcut.create_training_dataset(config, net_type=&quot;ctd_coam_w32&quot;)
+deeplabcut.train_network(config)
+deeplabcut.analyze_videos(config, [&quot;videos/crowd.mp4&quot;], ctd_tracking=True)
+# full setup: examples/COLAB/COLAB_BUCTD_and_CTD_tracking.ipynb</code></pre>
+          </div>
+        </article>
+        <article class="dlcx-panel" role="tabpanel" id="tl-panel-5" aria-labelledby="tl-tab-5" style="--c:var(--violet)" hidden>
+          <div class="dlcx-panel-head">
+            <div style="flex:1 1 460px;min-width:0">
+              <div class="meta">2024 · Nature Communications</div>
+              <h3>SuperAnimal pretrained pose estimation models for behavioral analysis</h3>
+              <div class="dlcx-links"><a href="https://doi.org/10.1038/s41467-024-48792-2" target="_blank" rel="noopener">Ye et al., 2024 ↗</a><a href="https://github.com/DeepLabCut/DeepLabCut/commit/14cd4cd3153754ea1145c65e383a1b035271e444" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="2" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="22" y2="12"/></svg><span class="hash">14cd4cd</span><span class="lbl">Model Zoo API #2109 · Mar 7, 2023</span></a></div>
+            </div>
+            <div class="dlcx-pill-group" role="group" aria-label="Show science or code">
+              <button class="dlcx-pill" data-view="sci" aria-pressed="true">Science</button>
+              <button class="dlcx-pill" data-view="code" aria-pressed="false">Code</button>
+            </div>
+          </div>
+          <div class="dlcx-sci">
+            <div class="dlcx-pm">
+              <div class="p"><h4>The problem</h4><p>Even a few hundred labels is a barrier, and models trained in one lab often fail on another lab’s videos.</p></div>
+              <div class="m"><h4>The method</h4><p>Foundation models for over 45 species that work with no new labels. Fine-tuned, they are 10–100× more data efficient than prior transfer-learning approaches.</p></div>
+            </div>
+            <figure class="dlcx-fig"><div class="frame"><img src="assets/img/dlc/timeline/2024.webp" alt="SuperAnimal-TopViewMouse keypoint predictions across many lab datasets" loading="lazy"></div><figcaption>Figure 1g: SuperAnimal-TopViewMouse predictions across datasets. Ye et al., arXiv:2203.07436.</figcaption></figure>
+          </div>
+          <div class="dlcx-code" hidden>
+            <div class="dlcx-code-head"><span class="dlcx-mono">superanimal.py</span><span>Checked against DeepLabCut main, Nov 2026 <button class="dlcx-copy" type="button">Copy</button></span></div>
+            <pre><code>import deeplabcut
+
+deeplabcut.video_inference_superanimal(
+    [&quot;videos/mouse.mp4&quot;],
+    superanimal_name=&quot;superanimal_topviewmouse&quot;,
+    model_name=&quot;hrnet_w32&quot;,
+    detector_name=&quot;fasterrcnn_resnet50_fpn_v2&quot;,
+)</code></pre>
+          </div>
+        </article>
+        <article class="dlcx-panel" role="tabpanel" id="tl-panel-6" aria-labelledby="tl-tab-6" style="--c:var(--text)" hidden>
+          <div class="dlcx-panel-head">
+            <div style="flex:1 1 460px;min-width:0">
+              <div class="meta">2026 · DeepLabCut 3.0</div>
+              <h3>A new PyTorch engine with the same API</h3>
+              <div class="dlcx-links"><a href="https://deeplabcut.github.io/DeepLabCut/docs/pytorch/user_guide.html" target="_blank" rel="noopener">PyTorch user guide ↗</a><a href="https://github.com/DeepLabCut/DeepLabCut/commit/cdc87245bfa7df19eb5752b1c9578a30d009ba40" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="2" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="22" y2="12"/></svg><span class="hash">cdc8724</span><span class="lbl">v3.0.0 · May 21, 2026</span></a></div>
+            </div>
+            <div class="dlcx-pill-group" role="group" aria-label="Show science or code">
+              <button class="dlcx-pill" data-view="sci" aria-pressed="true">Science</button>
+              <button class="dlcx-pill" data-view="code" aria-pressed="false">Code</button>
+            </div>
+          </div>
+          <div class="dlcx-sci">
+            <div class="dlcx-pm">
+              <div class="p"><h4>The problem</h4><p>After six years, the code base needed a modern deep learning framework and stronger architectures.</p></div>
+              <div class="m"><h4>The method</h4><p>DeepLabCut 3.0 keeps the same high-level API with a fully new PyTorch backend, adds BUCTD and SuperAnimal workflows, and ships a rewritten napari labeling GUI.</p></div>
+            </div>
+            <figure class="dlcx-fig"><div class="frame dark"><img src="assets/img/dlc/timeline/dlc3-stack.webp" alt="The DeepLabCut 3 stack: interface, models, training, data and hardware layers" loading="lazy"></div><figcaption>DeepLabCut 3: a PyTorch stack, from labeling to GPU training. Sources: DeepLabCut 3.0 release notes; installation docs.</figcaption></figure>
+          </div>
+          <div class="dlcx-code" hidden>
+            <div class="dlcx-code-head"><span class="dlcx-mono">config.yaml</span><span>Checked against DeepLabCut main, Nov 2026 <button class="dlcx-copy" type="button">Copy</button></span></div>
+            <pre><code># install
+pip install --pre &quot;deeplabcut[gui]&quot;
+
+# in an existing project’s config.yaml
+engine: pytorch</code></pre>
+          </div>
+        </article>
+        <article class="dlcx-panel" role="tabpanel" id="tl-panel-7" aria-labelledby="tl-tab-7" style="--c:var(--teal)" hidden>
+          <div class="dlcx-panel-head">
+            <div style="flex:1 1 460px;min-width:0">
+              <div class="meta">2026 · CVPR</div>
+              <h3>FMPose3D: monocular 3D pose estimation via flow matching</h3>
+              <div class="dlcx-links"><a href="https://arxiv.org/abs/2602.05755" target="_blank" rel="noopener">Wang, Yu &amp; Mathis, 2026 ↗</a><a href="https://github.com/AdaptiveMotorControlLab/FMPose3D/commit/5aa580907216eb102a8c27831b041b96d342d289" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="2" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="22" y2="12"/></svg><span class="hash">5aa5809</span><span class="lbl">v0.0.7 · Feb 3, 2026</span></a><a href="https://github.com/DeepLabCut/DeepLabCut/commit/757ca15b2d3b8ab2c8d6a65f564832ec5af14cf1" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="2" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="22" y2="12"/></svg><span class="hash">757ca15</span><span class="lbl">into DeepLabCut #3221 · Mar 20, 2026</span></a></div>
+            </div>
+            <div class="dlcx-pill-group" role="group" aria-label="Show science or code">
+              <button class="dlcx-pill" data-view="sci" aria-pressed="true">Science</button>
+              <button class="dlcx-pill" data-view="code" aria-pressed="false">Code</button>
+            </div>
+          </div>
+          <div class="dlcx-sci">
+            <div class="dlcx-pm">
+              <div class="p"><h4>The problem</h4><p>Recovering 3D from a single camera is ill-posed: depth is ambiguous and body parts get occluded.</p></div>
+              <div class="m"><h4>The method</h4><p>Flow matching generates many plausible 3D poses in a few integration steps; a reprojection-based posterior expectation module picks one accurate answer. State of the art on human and animal 3D benchmarks.</p></div>
+            </div>
+            <figure class="dlcx-fig"><div class="frame"><img src="assets/img/dlc/timeline/2026.webp" alt="FMPose3D 3D predictions for animals compared with AniMer" loading="lazy"></div><figcaption>Qualitative animal results, FMPose3D vs. AniMer. Wang, Yu &amp; Mathis, CVPR 2026.</figcaption></figure>
+          </div>
+          <div class="dlcx-code" hidden>
+            <div class="dlcx-code-head"><span class="dlcx-mono">fmpose3d.py</span><span>Checked against DeepLabCut main, Nov 2026 <button class="dlcx-copy" type="button">Copy</button></span></div>
+            <pre><code>import deeplabcut
+
+# FMPose3D runs from the DeepLabCut Model Zoo
+results = deeplabcut.video_inference_superanimal(
+    [&quot;videos/dog.mp4&quot;],
+    superanimal_name=&quot;quadruped&quot;,
+    model_name=&quot;fmpose3d_animals&quot;,
+    fmpose_return_3d=True,
+)</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section tight" id="superanimal">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">SuperAnimal · zero-shot</span><h2>No labels, and still on par with fully trained models.</h2>
+          <p class="lede">SuperAnimal-Quadruped, used out of the box, against models trained on each benchmark. Pick a benchmark.</p></div></div>
+        <div class="dlcx-tabs" role="tablist" aria-label="Benchmark">
+          <button class="dlcx-chip" role="tab" id="bench-tab-irodent" aria-controls="bench-irodent" aria-selected="true" data-bench="irodent">iRodent</button>
+          <button class="dlcx-chip" role="tab" id="bench-tab-animalpose" aria-controls="bench-animalpose" aria-selected="false" data-bench="animalpose">AnimalPose</button>
+          <button class="dlcx-chip" role="tab" id="bench-tab-ap10k" aria-controls="bench-ap10k" aria-selected="false" data-bench="ap10k">AP-10K</button>
+        </div>
+        <div class="dlcx-chart" role="tabpanel" id="bench-irodent" aria-labelledby="bench-tab-irodent">
+            <div class="dlcx-chart-head"><span>iRodent: rodents in the wild, often occluded</span><span>mAP, higher is better</span></div>
+            <div class="dlcx-row ours"><span class="lab">SuperAnimal-Q, zero-shot</span><div class="dlcx-track"><div class="dlcx-fill" data-w="58.6" style="background:var(--magenta)"></div><span class="num">58.6</span></div></div>
+<div class="dlcx-row"><span class="lab">HRNet-w32, fully trained (ImageNet)</span><div class="dlcx-track"><div class="dlcx-fill" data-w="58.9" style="background:var(--dim)"></div><span class="num">58.9</span></div></div>
+<div class="dlcx-row"><span class="lab">AP-10K pretrained, zero-shot</span><div class="dlcx-track"><div class="dlcx-fill" data-w="40.4" style="background:rgba(var(--fg-rgb),.18)"></div><span class="num">40.4</span></div></div>
+<p class="dlcx-take">With no training on iRodent, SuperAnimal-Quadruped (58.6) matches a model fully trained on it (58.9), and beats AP-10K pretraining by 18.2 points.</p>
+          </div>
+          <div class="dlcx-chart" role="tabpanel" id="bench-animalpose" aria-labelledby="bench-tab-animalpose" hidden>
+            <div class="dlcx-chart-head"><span>AnimalPose: dogs, cats, cows, horses and sheep, 20 keypoints</span><span>mAP, higher is better</span></div>
+            <div class="dlcx-row ours"><span class="lab">SuperAnimal-Q, zero-shot</span><div class="dlcx-track"><div class="dlcx-fill" data-w="84.6" style="background:var(--magenta)"></div><span class="num">84.6</span></div></div>
+<div class="dlcx-row"><span class="lab">HRNet-w32, fully supervised</span><div class="dlcx-track"><div class="dlcx-fill" data-w="86.9" style="background:var(--dim)"></div><span class="num">86.9</span></div></div>
+<div class="dlcx-row"><span class="lab">AP-10K pretrained, zero-shot</span><div class="dlcx-track"><div class="dlcx-fill" data-w="79.4" style="background:rgba(var(--fg-rgb),.18)"></div><span class="num">79.4</span></div></div>
+<p class="dlcx-take">Zero-shot SuperAnimal-Quadruped (84.6) comes within 2.3 points of a fully supervised HRNet-w32 (86.9), and beats AP-10K pretraining (79.4).</p>
+          </div>
+          <div class="dlcx-chart" role="tabpanel" id="bench-ap10k" aria-labelledby="bench-tab-ap10k" hidden>
+            <div class="dlcx-chart-head"><span>AP-10K: one of the hardest animal pose benchmarks</span><span>mAP, higher is better</span></div>
+            <div class="dlcx-row ours"><span class="lab">SuperAnimal-Q, zero-shot</span><div class="dlcx-track"><div class="dlcx-fill" data-w="68.0" style="background:var(--magenta)"></div><span class="num">68.0</span></div></div>
+<div class="dlcx-row"><span class="lab">ViTPose-S++, fully fine-tuned</span><div class="dlcx-track"><div class="dlcx-fill" data-w="71.4" style="background:var(--dim)"></div><span class="num">71.4</span></div></div>
+<div class="dlcx-row ours"><span class="lab">SuperAnimal-Q, fine-tuned</span><div class="dlcx-track"><div class="dlcx-fill" data-w="80.1" style="background:var(--magenta)"></div><span class="num">80.1</span></div></div>
+<div class="dlcx-row"><span class="lab">ViTPose-L++ (307M params)</span><div class="dlcx-track"><div class="dlcx-fill" data-w="80.4" style="background:var(--dim)"></div><span class="num">80.4</span></div></div>
+<p class="dlcx-take">Fine-tuned, SuperAnimal-Quadruped (HRNet-w32, 29M parameters) reaches 80.1, close to ViTPose-L++ (80.4), a model about 10× larger.</p>
+          </div>
+
+        <div class="dlcx-ft">
+          <div>
+            <span class="eyebrow">Fine-tuning · scarce labels</span>
+            <h3 style="font-size:clamp(1.5rem,2.6vw,2.1rem);margin:16px 0 12px">10 labeled frames do the work of 101.</h3>
+            <p class="lede" style="font-size:1rem">On the DLC-Openfield benchmark, SuperAnimal-TopViewMouse fine-tuned on 10 frames is more than twice as accurate as ImageNet transfer learning on the same 10 frames. ImageNet weights needed 101 frames to match it.</p>
+            <div class="dlcx-big"><div><b style="color:var(--teal)">10×</b><span>less labeled data</span></div><div><b style="color:var(--magenta)">&gt;2×</b><span>lower error at 10 frames</span></div></div>
+          </div>
+          <div class="dlcx-chart">
+            <div class="dlcx-chart-head"><span>DLC-Openfield, top-view mouse</span><span>RMSE in pixels, lower is better</span></div>
+            <div style="position:relative;display:flex;flex-direction:column;gap:14px">
+            <div class="dlcx-row"><span class="lab">SuperAnimal-TVM, 10 frames</span><div class="dlcx-track"><div class="dlcx-fill" data-w="38.4" style="background:var(--teal)"></div><span class="num">7.68 px</span></div></div>
+            <div class="dlcx-row"><span class="lab">ImageNet transfer, 10 frames</span><div class="dlcx-track"><div class="dlcx-fill" data-w="90.7" style="background:rgba(var(--fg-rgb),.18)"></div><span class="num">18.14 px</span></div></div>
+            <div class="dlcx-row"><span class="lab">ImageNet transfer, 101 frames</span><div class="dlcx-track"><div class="dlcx-fill" data-w="31.4" style="background:var(--dim)"></div><span class="num">6.28 px</span></div></div>
+            </div>
+            <p class="dlcx-take" style="font-size:.85rem;color:var(--muted)">For scale: the mouse’s nose is about 10 px wide in these videos. Without any labels, SuperAnimal-TopViewMouse already reaches 4.57 px (AnimalTokenPose) and 4.88 px (HRNet-w32, top-down).</p>
+          </div>
+        </div>
+
+        <div class="dlcx-app" id="modelzoo-live">
+          <div class="dlcx-app-frame">
+            <div class="dlcx-app-bar"><i></i>huggingface.co/spaces/DeepLabCut/DeepLabCutModelZoo-SuperAnimals</div>
+            <div class="dlcx-app-body" data-app-body>
+              <span class="eyebrow no-rule">Model Zoo · try it live</span>
+              <h3 style="font-size:clamp(1.4rem,2.4vw,1.9rem);margin:0">Try SuperAnimal on your own animals.</h3>
+              <p class="dlcx-note" style="max-width:440px;font-size:.88rem">The app runs on Hugging Face. It loads only when you ask, so the page stays fast.</p>
+              <button class="dlcx-cta" data-load-app type="button">Launch the live app</button>
+              <a href="https://huggingface.co/spaces/DeepLabCut/DeepLabCutModelZoo-SuperAnimals" target="_blank" rel="noopener" class="dlcx-note">or open it on Hugging Face ↗</a>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="dlcx-tabs" role="tablist" aria-label="SuperAnimal model" style="margin:0">
+              <button class="dlcx-chip" role="tab" aria-selected="true" data-zoo="quad">SuperAnimal-Quadruped</button>
+              <button class="dlcx-chip" role="tab" aria-selected="false" data-zoo="mouse">SuperAnimal-TopViewMouse</button>
+            </div>
+            <div class="dlcx-zoo" data-zoo-panel="quad">
+              <div class="dlcx-zoo-stats"><div><b style="color:var(--teal)">39</b><span>keypoints</span></div><div><b>40,000+</b><span>images of four-legged animals</span></div></div>
+              <p class="dlcx-note" style="font-size:.9rem;color:var(--muted);margin:14px 0">Works across dogs, horses, wildlife and more. Run it with no labels, or fine-tune it on your own data.</p>
+              <pre><code>deeplabcut.video_inference_superanimal(
+    ["videos/dog.mp4"],
+    superanimal_name="superanimal_quadruped",
+    model_name="hrnet_w32",
+    detector_name="fasterrcnn_resnet50_fpn_v2",
+)</code></pre>
+            </div>
+            <div class="dlcx-zoo" data-zoo-panel="mouse" hidden>
+              <div class="dlcx-zoo-stats"><div><b style="color:var(--magenta)">26</b><span>keypoints</span></div><div><b>5,000+</b><span>mice, mostly C57 with some CD1</span></div></div>
+              <p class="dlcx-note" style="font-size:.9rem;color:var(--muted);margin:14px 0">Built for open-field and home-cage videos filmed from above.</p>
+              <pre><code>deeplabcut.video_inference_superanimal(
+    ["videos/openfield.mp4"],
+    superanimal_name="superanimal_topviewmouse",
+    model_name="hrnet_w32",
+    detector_name="fasterrcnn_resnet50_fpn_v2",
+)</code></pre>
+            </div>
+            <a href="https://huggingface.co/spaces/DeepLabCut/MegaDetector_DeepLabCut" target="_blank" rel="noopener" style="font-size:.9rem">Also try MegaDetector + DeepLabCut ↗</a>
+          </div>
+        </div>
+        <p class="dlcx-note mt-24">Performance figures: Ye et al., SuperAnimal pretrained pose estimation models for behavioral analysis, Nature Communications 2024 (values from arXiv:2203.07436).</p>
+      </div>
+    </section>
+
+    <section class="section tight" id="modelzoo" style="padding-top:0">
+      <div class="container">
+        <div class="split mt-64">
+          <div class="info-card reveal"><h3>Contribute</h3><p class="muted">Help us make the Model Zoo better with more data, more models and more results. Label images in the <a href="https://contrib.deeplabcut.org" target="_blank" rel="noopener">DeepLabCut labeling web app</a>, email <span class="mono">modelzoo@deeplabcut.org</span>, or propose a model through <a href="https://forms.gle/htybpdya54ZpQ5h8A" target="_blank" rel="noopener">this form</a>.</p></div>
+          <div class="info-card reveal"><h3>How to cite a model</h3><p class="muted">Please cite the paper listed with each model. For our own unpublished models (non-commercial use only), please cite <a href="https://www.nature.com/articles/s41467-024-48792-2" target="_blank" rel="noopener">Ye et al., 2024</a>.</p></div>
+        </div>
+        <p class="contributors reveal"><b>Thank you to our Model Zoo contributors.</b> Jim McBurney-Lin (UC Riverside), Claire Witham (MRC Harwell), Rollyn Labuguen &amp; Jumpei Matsumoto (University of Toyama) contributed models. Sam Golden, Jacob Dahan, Katherine Shaw, Nick Hollon, Loukia Katsouri, Lauren (Nikki) Beloate, Leandro Aluisio Scholz, Diego Giraldo, Alice E Kane, Nina Harano, Vasyl Mykytiuk, Khaterah Kohneshin, Michelle Joyce, Alejandra Del Castillo, Tara O'Driscoll and Alice Tang contributed labeled data.</p>
+      </div>
     </section>
 
     <section class="section tight" id="papers">
@@ -121,34 +564,6 @@
       </div>
     </section>
 
-    <section class="section tight" id="modelzoo">
-      <div class="container">
-        <div class="section-head"><div><span class="eyebrow reveal">DeepLabCut Model Zoo</span><h2 class="reveal">Pretrained models, no training required.</h2>
-          <p class="lede reveal">Use models already trained on a wide range of animals and scenarios to analyze your videos directly, or fine-tune them with about 10× less data than the original DeepLabCut weights. Read the <a href="https://www.nature.com/articles/s41467-024-48792-2" target="_blank" rel="noopener">SuperAnimal paper</a> (Ye et al., Nature Communications 2024).</p></div></div>
-        <div class="grid grid-2">
-          <article class="card teal reveal"><div class="card-media contain light-bg"><img src="assets/img/dlc/modelcard-quadruped.webp" alt="SuperAnimal-Quadruped model card" loading="lazy"></div><span class="badge">SuperAnimal</span><h3>SuperAnimal-Quadruped</h3><p>Trained on over 40,000 images of four-legged animals, from mice, rats, horses, dogs and cats to elephants and gazelles. 39 keypoints.</p></article>
-          <article class="card teal reveal"><div class="card-media contain light-bg"><img src="assets/img/dlc/modelcard-topviewmouse.webp" alt="SuperAnimal-TopViewMouse model card" loading="lazy"></div><span class="badge">SuperAnimal</span><h3>SuperAnimal-TopViewMouse</h3><p>Trained on over 5,000 mice across diverse lab settings. Mostly C57 mice, with some CD1 (white) mice. 26 keypoints.</p></article>
-        </div>
-        <div class="try reveal">
-          <span class="eyebrow no-rule">Try it now</span>
-          <div class="card-links"><a href="https://huggingface.co/spaces/DeepLabCut/DeepLabCutModelZoo-SuperAnimals" target="_blank" rel="noopener">🤗 SuperAnimals on Hugging Face ↗</a><a href="https://huggingface.co/spaces/DeepLabCut/MegaDetector_DeepLabCut" target="_blank" rel="noopener">🤗 MegaDetector + DeepLabCut ↗</a><a href="http://modelzoo.deeplabcut.org" target="_blank" rel="noopener">Model Zoo ↗</a></div>
-        </div>
-
-        <h3 class="sub-h reveal">State-of-the-art models, built in</h3>
-        <div class="grid grid-2">
-          <article class="card magenta reveal"><div class="card-media"><img src="assets/img/dlc/buctd.webp" alt="BUCTD pose estimation in crowded scenes of people, marmosets and fish" loading="lazy"></div><span class="badge">ICCV 2023</span><h3>BUCTD</h3><p>Bottom-up conditioned top-down pose estimation for crowded scenes. A bottom-up model proposes each individual's pose, and a conditional top-down model refines it, so overlapping animals or people are kept apart.</p><div class="card-links"><a href="https://openaccess.thecvf.com/content/ICCV2023/html/Zhou_Rethinking_Pose_Estimation_in_Crowds_Overcoming_the_Detection_Information_Bottleneck_ICCV_2023_paper.html" target="_blank" rel="noopener">Paper ↗</a><a href="https://amathislab.github.io/BUCTD/" target="_blank" rel="noopener">Project ↗</a><a href="https://deeplabcut.github.io/DeepLabCut/examples/COLAB/COLAB_BUCTD_and_CTD_tracking.html" target="_blank" rel="noopener">Use in DeepLabCut ↗</a></div></article>
-          <article class="card teal reveal"><div class="card-media"><video src="assets/video/fmpose3d.mp4" poster="assets/video/fmpose3d-poster.jpg" muted loop playsinline preload="none" aria-label="FMPose3D: 3D pose from a single image"></video></div><span class="badge">CVPR 2026</span><h3>FMPose3D</h3><p>Monocular 3D pose estimation via flow matching: it lifts 2D keypoints from a single image into 3D. Pretrained for humans and for quadrupeds, with the animal pipeline built on SuperAnimal.</p><div class="card-links"><a href="https://arxiv.org/abs/2602.05755" target="_blank" rel="noopener">Paper ↗</a><a href="https://pypi.org/project/fmpose3d/" target="_blank" rel="noopener">Code ↗</a><a href="https://deeplabcut.github.io/DeepLabCut/docs/recipes/fmpose3d.html" target="_blank" rel="noopener">Use in DeepLabCut ↗</a></div></article>
-        </div>
-
-        <div class="split mt-64">
-          <div class="info-card reveal"><h3>Contribute</h3><p class="muted">Help us make the Model Zoo better with more data, more models and more results. Label images in the <a href="https://contrib.deeplabcut.org" target="_blank" rel="noopener">DeepLabCut labeling web app</a>, email <span class="mono">modelzoo@deeplabcut.org</span>, or propose a model through <a href="https://forms.gle/htybpdya54ZpQ5h8A" target="_blank" rel="noopener">this form</a>.</p></div>
-          <div class="info-card reveal"><h3>How to cite a model</h3><p class="muted">Please cite the paper listed with each model. For our own unpublished models (non-commercial use only), please cite <a href="https://www.nature.com/articles/s41467-024-48792-2" target="_blank" rel="noopener">Ye et al., 2024</a>.</p></div>
-        </div>
-        <p class="contributors reveal"><b>Thank you to our Model Zoo contributors.</b> Jim McBurney-Lin (UC Riverside), Claire Witham (MRC Harwell), Rollyn Labuguen &amp; Jumpei Matsumoto (University of Toyama) contributed models. Sam Golden, Jacob Dahan, Katherine Shaw, Nick Hollon, Loukia Katsouri, Lauren (Nikki) Beloate, Leandro Aluisio Scholz, Diego Giraldo, Alice E Kane, Nina Harano, Vasyl Mykytiuk, Khaterah Kohneshin, Michelle Joyce, Alejandra Del Castillo, Tara O'Driscoll and Alice Tang contributed labeled data.</p>
-      </div>
-    </section>
-
-
     <section class="section tight" id="press">
       <div class="container split">
         <div class="reveal"><span class="eyebrow">In the news</span><ul class="ref-list mt-24"><li><a href="https://www.nature.com/articles/d41586-024-01474-x" target="_blank" rel="noopener">DeepLabCut: the motion-tracking tool that went viral</a><span>Nature, Technology feature · 2024</span></li><li><a href="https://www.bloomberg.com/news/features/2019-06-18/apple-google-and-facebook-are-raiding-animal-research-labs" target="_blank" rel="noopener">Apple, Google and Facebook are raiding animal research labs</a><span>Bloomberg Businessweek · 2019</span></li><li><a href="https://www.nature.com/articles/d41586-019-02942-5" target="_blank" rel="noopener">Coverage of DeepLabCut in Nature</a><span>Nature · 2019</span></li><li><a href="https://www.theatlantic.com/science/archive/2018/07/deeplabcut-tracking-animal-movements/564338/" target="_blank" rel="noopener">A game-changing AI tool for tracking animal movements</a><span>The Atlantic · 2018</span></li><li><a href="https://news.harvard.edu/gazette/story/2018/08/an-open-source-ai-tool-available-to-study-movement-across-behaviors-and-species/" target="_blank" rel="noopener">An open-source AI tool to study movement across behaviors and species</a><span>Harvard Gazette · 2018</span></li><li><a href="https://chanzuckerberg.com/newsroom/chan-zuckerberg-initiative-awards-5-million-for-open-source-software-projects-essential-to-science/" target="_blank" rel="noopener">Chan Zuckerberg Initiative funds open-source software essential to science</a><span>CZI · 2019</span></li></ul></div>
@@ -156,6 +571,7 @@
       </div>
     </section>
   </main>
+  <script src="assets/js/dlc-interactive.js?v=6197c69f"></script>
 
 
   <footer class="site-footer">
