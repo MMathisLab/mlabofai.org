@@ -92,6 +92,58 @@ def churn(repo):
     }
 
 
+CFG = "deeplabcut/pose_estimation_pytorch/config"
+ZOO = "deeplabcut/modelzoo"
+
+
+def ls(repo, path):
+    out = git(repo, "ls-tree", "-r", "--name-only", "HEAD", path + "/")
+    return [l for l in out.splitlines() if l]
+
+
+def model_inventory(repo):
+    """Pose architectures, detectors and pretrained models shipped in DeepLabCut's main branch."""
+    fam = {}
+    for f in ls(repo, CFG):
+        rel = f[len(CFG) + 1:]
+        if "/" not in rel or not rel.endswith(".yaml"):
+            continue
+        folder, name = rel.split("/", 1)
+        name = name[:-5]
+        if folder in ("base",):
+            continue
+        if folder == "backbones":
+            folder = name.split("_")[0]  # resnet, hrnet, cspnext
+        fam.setdefault(folder, []).append(name)
+    detectors = sorted(fam.pop("detectors", []))
+    superanimals = []
+    for f in ls(repo, ZOO + "/project_configs"):
+        if not f.endswith(".yaml"):
+            continue
+        txt = git(repo, "show", "HEAD:" + f)
+        n, in_bp = 0, False
+        for line in txt.splitlines():
+            if line.startswith("bodyparts:"):
+                in_bp = True
+                continue
+            if in_bp:
+                if line.startswith("- "):
+                    n += 1
+                elif line.strip() and not line.startswith(" "):
+                    break
+        superanimals.append({"name": f.rsplit("/", 1)[1][:-5], "keypoints": n})
+    m2f = json.loads(git(repo, "show", "HEAD:" + ZOO + "/models_to_framework.json"))
+    lifters = sorted(k for k in m2f if k.startswith("fmpose3d"))
+    families = {k: sorted(v) for k, v in sorted(fam.items())}
+    return {
+        "families": families,
+        "variants": sum(len(v) for v in families.values()),
+        "detectors": detectors,
+        "superanimals": sorted(superanimals, key=lambda x: x["name"]),
+        "lifters_3d": lifters,
+    }
+
+
 def git_stats(repo):
     roots = git(repo, "rev-list", "--max-parents=0", "HEAD").split()
     # The repository's first commit: the earliest root by commit date.
@@ -124,6 +176,8 @@ def main():
 
     out.update(git_stats(args.repo_path))
     out.update(churn(args.repo_path))
+    out["models"] = model_inventory(args.repo_path)
+    out.pop("software", None)
     try:
         repo, _ = api(API)
         out.update(stars=repo["stargazers_count"], forks=repo["forks_count"], watchers=repo["subscribers_count"])

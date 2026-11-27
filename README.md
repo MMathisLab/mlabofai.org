@@ -7,7 +7,7 @@ Static website for the M-Lab of Adaptive Intelligence (EPFL). Plain HTML, CSS an
 ```
 index.html            Home: hero, four research arms + goal, highlights, latest papers, news, join, funding
 software.html         Software (DeepLabCut, CEBRA, MusBioMaus featured; all other tools)
-deeplabcut.html       DeepLabCut: interactive hero (demos, label→train→predict), live GitHub stats, reel, timeline, SuperAnimal, papers, resources, press
+deeplabcut.html       DeepLabCut: interactive hero (demos, label→train→predict), live GitHub stats, timeline linked to key papers, SuperAnimal, model anatomy + model chooser + live model/software inventory, resources, press
 people.html           PI, team and alumni
 publications.html     Venues, cover reel, highlighted papers, full filterable list (with Altmetric badges)
 news.html             News timeline, talks, Life in the Lab gallery
@@ -30,7 +30,7 @@ CNAME                 Custom domain for GitHub Pages
 
 ## DeepLabCut live stats
 
-`.github/workflows/dlc-stats.yml` runs every night (and on demand from the Actions tab). It clones DeepLabCut, counts stars, forks, contributors, commits and lines changed, and commits `assets/data/dlc-stats.json`. It needs **Settings → Actions → General → Workflow permissions → Read and write permissions**. Until its first run, the page shows the fallback numbers written in the HTML.
+`.github/workflows/dlc-stats.yml` runs every night (and on demand from the Actions tab). It clones DeepLabCut, counts stars, forks, contributors, commits and lines changed, lists the model architectures, SuperAnimal models and detectors, and commits `assets/data/dlc-stats.json`. It needs **Settings → Actions → General → Workflow permissions → Read and write permissions**. Until its first run, the page shows the fallback numbers written in the HTML.
 
 ## Everyday edits
 

@@ -256,6 +256,7 @@ MLAB.dlcPapers = {
     "DeepLabCut: markerless pose estimation of user-defined body parts with deep learning",
     "Using DeepLabCut for 3D markerless pose estimation across species and behaviors",
     "Real-time, low-latency closed-loop feedback using markerless posture tracking",
+    "Pretraining boosts out-of-domain robustness for pose estimation",
     "Multi-animal pose estimation, identification and tracking with DeepLabCut",
     "SuperAnimal pretrained pose estimation models for behavioral analysis",
     "Rethinking pose estimation in crowds: overcoming the detection information bottleneck and ambiguity",
@@ -264,7 +265,6 @@ MLAB.dlcPapers = {
   more: [
     "A Primer on Motion Capture with Deep Learning: Principles, Pitfalls, and Perspectives",
     "Deep learning tools for the measurement of animal behavior in neuroscience",
-    "Pretraining boosts out-of-domain robustness for pose estimation",
     "On the inference speed and video-compression robustness of DeepLabCut"
   ],
   extras: [

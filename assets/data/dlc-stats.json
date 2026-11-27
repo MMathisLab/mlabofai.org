@@ -23,5 +23,79 @@
   "stars": null,
   "forks": null,
   "watchers": null,
-  "contributors": null
+  "contributors": null,
+  "models": {
+    "families": {
+      "animaltokenpose": [
+        "animaltokenpose_base"
+      ],
+      "cspnext": [
+        "cspnext_m",
+        "cspnext_s",
+        "cspnext_x"
+      ],
+      "ctd": [
+        "ctd_coam_w32",
+        "ctd_coam_w48",
+        "ctd_coam_w48_human",
+        "ctd_prenet_hrnet_w32",
+        "ctd_prenet_hrnet_w48",
+        "ctd_prenet_rtmpose_m",
+        "ctd_prenet_rtmpose_s",
+        "ctd_prenet_rtmpose_x",
+        "ctd_prenet_rtmpose_x_human"
+      ],
+      "dekr": [
+        "dekr_w18",
+        "dekr_w32",
+        "dekr_w48"
+      ],
+      "dlcrnet": [
+        "dlcrnet_stride16_ms5",
+        "dlcrnet_stride32_ms5"
+      ],
+      "hrnet": [
+        "hrnet_w18",
+        "hrnet_w32",
+        "hrnet_w48"
+      ],
+      "resnet": [
+        "resnet_101",
+        "resnet_50"
+      ],
+      "rtmpose": [
+        "rtmpose_m",
+        "rtmpose_s",
+        "rtmpose_x"
+      ]
+    },
+    "variants": 26,
+    "detectors": [
+      "fasterrcnn_mobilenet_v3_large_fpn",
+      "fasterrcnn_resnet50_fpn_v2",
+      "ssdlite"
+    ],
+    "superanimals": [
+      {
+        "name": "superanimal_bird",
+        "keypoints": 42
+      },
+      {
+        "name": "superanimal_humanbody",
+        "keypoints": 17
+      },
+      {
+        "name": "superanimal_quadruped",
+        "keypoints": 39
+      },
+      {
+        "name": "superanimal_topviewmouse",
+        "keypoints": 27
+      }
+    ],
+    "lifters_3d": [
+      "fmpose3d_animals",
+      "fmpose3d_humans"
+    ]
+  }
 }
