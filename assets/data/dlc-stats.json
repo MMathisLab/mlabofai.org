@@ -19,11 +19,11 @@
     "cpp": 28610,
     "other": 18612
   },
-  "updated_at": "2026-11-27T12:45:18Z",
-  "stars": null,
-  "forks": null,
-  "watchers": null,
-  "contributors": null,
+  "updated_at": "2026-11-28T11:52:10Z",
+  "stars": 5840,
+  "forks": 1804,
+  "watchers": 118,
+  "contributors": 154,
   "models": {
     "families": {
       "animaltokenpose": [
@@ -97,5 +97,6 @@
       "fmpose3d_animals",
       "fmpose3d_humans"
     ]
-  }
+  },
+  "api_ok": true
 }
