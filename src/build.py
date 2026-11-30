@@ -9,6 +9,7 @@ pages={
  'news.html':('News · M-Lab of Adaptive Intelligence','News from the M-Lab of Adaptive Intelligence: papers, awards, grants and people since 2017.','news.html'),
  'join.html':('Join us · M-Lab of Adaptive Intelligence','Open positions at the M-Lab of Adaptive Intelligence at EPFL: PhD, postdoc, engineering, master\'s and internship opportunities.','join.html'),
  'software.html':('Software · M-Lab of Adaptive Intelligence','Open-source software from the M-Lab of Adaptive Intelligence at EPFL: DeepLabCut, CEBRA, LLaVAction, AmadeusGPT, FMPose3D, CellSeg3D and more.','software.html'),
+ 'musbiomaus.html':('MusBioMaus · M-Lab of Adaptive Intelligence','MusBioMaus: a neuro-musculoskeletal model of the mouse arm, from CT scans and muscles to a spiking neural network controller. From the M-Lab of Adaptive Intelligence at EPFL.','musbiomaus.html'),
  'deeplabcut.html':('DeepLabCut · M-Lab of Adaptive Intelligence','DeepLabCut: markerless 2D and 3D pose estimation for any species, with the SuperAnimal Model Zoo. Open source, from the M-Lab of Adaptive Intelligence at EPFL.','deeplabcut.html'),
  '404.html':('Page not found · M-Lab of Adaptive Intelligence','Page not found.','404.html'),
 }
@@ -24,7 +25,7 @@ for k,(n,d) in AREAS.items():
 # pick up new versions right after a push (GitHub Pages caches files for 10 minutes).
 import hashlib, glob
 def _v(f): return hashlib.md5(open(ROOT+'/'+f,'rb').read()).hexdigest()[:8]
-VER={f:_v(f) for f in ['assets/css/style.css','assets/js/data.js','assets/js/main.js','assets/css/dlc-interactive.css','assets/js/dlc-interactive.js']}
+VER={f:_v(f) for f in ['assets/css/style.css','assets/js/data.js','assets/js/main.js','assets/css/dlc-interactive.css','assets/js/dlc-interactive.js','assets/css/musbiomaus.css','assets/js/musbiomaus.js','assets/js/musbiomaus-demo.js','assets/js/musbiomaus-bones.js']}
 def bust(html):
     for f,v in VER.items():
         html=re.sub(r'(["\'])(/?)'+re.escape(f)+r'(\?v=[0-9a-f]+)?(["\'])', lambda m: m.group(1)+m.group(2)+f+'?v='+v+m.group(4), html)

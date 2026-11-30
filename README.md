@@ -7,6 +7,7 @@ Static website for the M-Lab of Adaptive Intelligence (EPFL). Plain HTML, CSS an
 ```
 index.html            Home: hero, four research arms + goal, highlights, latest papers, news, join, funding
 software.html         Software (DeepLabCut, CEBRA, MusBioMaus featured; all other tools)
+musbiomaus.html       MusBioMaus: the neuro-musculoskeletal mouse arm model (videos, CT/bone gallery, muscle activations)
 deeplabcut.html       DeepLabCut: interactive hero (demos, label→train→predict), live GitHub stats, timeline linked to key papers, SuperAnimal, model anatomy + model chooser + live model/software inventory, resources, press
 people.html           PI, team and alumni
 publications.html     Venues, cover reel, highlighted papers, full filterable list (with Altmetric badges)
@@ -22,7 +23,7 @@ assets/fonts/         Poppins (SIL Open Font License)
 assets/css/dlc-interactive.css, assets/js/dlc-interactive.js   DeepLabCut page's interactive sections
 assets/data/dlc-stats.json   GitHub stats for the DeepLabCut page, rewritten nightly by .github/workflows/dlc-stats.yml (scripts/dlc_stats.py)
 src/partials/         Source for the sub-pages: shared header (head.html), footer (foot.html) and page bodies
-src/build.py          Rebuilds software/deeplabcut/people/publications/news/join/404 from src/partials
+src/build.py          Rebuilds software/deeplabcut/musbiomaus/people/publications/news/join/404 from src/partials
 CNAME                 Custom domain for GitHub Pages
 ```
 

@@ -1,0 +1,262 @@
+  <link rel="stylesheet" href="assets/css/musbiomaus.css">
+  <main id="main">
+    <section class="page-hero mbm-hero">
+      <div class="container mbm-hero-grid">
+        <div>
+          <span class="eyebrow">Software · MusBioMaus</span>
+          <h1 class="mbm-title"><span class="mbm-acr">Mus</span>culoskeletal <span class="mbm-acr">Bio</span>mechanical <span class="mbm-acr">Maus</span></h1>
+          <p class="lede">Merging neural control and musculoskeletal modeling to advance neuroscience: a model of the mouse arm, from the bones and muscles up to the spiking neural network that drives them.</p>
+          <div class="btn-row mt-40">
+            <a class="btn btn-primary" href="https://www.biorxiv.org/content/10.1101/2024.09.11.612513v2" target="_blank" rel="noopener">Read the preprint <span class="arrow">↗</span></a>
+            <a class="btn" href="#videos">Watch the videos</a>
+          </div>
+          <p class="mbm-soon"><span>Code: coming soon</span><span>Data: coming soon</span></p>
+          <nav class="jump-links" aria-label="On this page"><a href="#paper">Paper</a><a href="#code">How it works</a><a href="#skeleton">Skeleton</a><a href="#videos">Videos</a><a href="#contact">Contact</a></nav>
+        </div>
+        <figure class="mbm-hero-fig">
+          <img src="assets/img/musbiomaus/model.webp" alt="The MusBioMaus model: a mouse skeleton with the arm muscles drawn as colored paths" width="1800" height="1297">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section tight" id="paper">
+      <div class="container">
+        <article class="mbm-paper reveal">
+          <div>
+            <span class="eyebrow">Preprint · bioRxiv 2025 (v2)</span>
+            <h2>Neuro-musculoskeletal modeling reveals muscle-level neural dynamics of adaptive learning in sensorimotor cortex</h2>
+            <p class="mbm-authors">Travis DeWolf*, Steffen Schneider*, Paul Soubiran, Adrian Roggenbach, Paolo Muratore &amp; Mackenzie Weygandt Mathis†</p>
+            <p class="muted mbm-note">*co-first authors · †correspondence: <span class="mono">mackenzie.mathis@epfl.ch</span></p>
+          </div>
+          <div class="mbm-paper-links">
+            <a class="btn btn-primary" href="https://www.biorxiv.org/content/10.1101/2024.09.11.612513v2" target="_blank" rel="noopener">bioRxiv <span class="arrow">↗</span></a>
+            <a class="btn" href="https://doi.org/10.1101/2024.09.11.612513" target="_blank" rel="noopener">DOI: 10.1101/2024.09.11.612513</a>
+            <p class="muted mbm-note">Code (GitHub) and data (<a href="https://zenodo.org/communities/mlamc/" target="_blank" rel="noopener">Zenodo</a>) are coming soon.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section tight" id="code">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow reveal">How the code works</span><h2 class="reveal">From a filmed reach to 50 muscles firing.</h2>
+          <p class="lede reveal">MusBioMaus turns 3D DeepLabCut keypoints into joint angles, then drives a MuJoCo arm with 50 muscles to reproduce the movement and reads out what its muscle spindles would sense. Scrub through a real run, then step through the pipeline that produced it.</p></div></div>
+
+        <div class="mbm-demo reveal" data-mbm-demo>
+          <div class="mbm-replay">
+            <div class="mbm-replay-head">
+              <div>
+                <h3>Replay a real run</h3>
+                <p>Mouse “Jaguar”, day 19, seconds 21–29: the demo session from the repository, shown at half speed by default. Bones and muscle paths come from MuJoCo, posed with the simulated joint angles; muscles brighten and thicken with activation. Drag to rotate.</p>
+              </div>
+              <div class="mbm-legend" aria-label="Legend">
+                <label><input type="checkbox" data-layer="mouse"><i class="dot mouse"></i>Mouse (DeepLabCut)</label>
+                <label><input type="checkbox" data-layer="ik" checked><i class="dot ik"></i>Joint fit (IK)</label>
+                <label><input type="checkbox" data-layer="model" checked><i class="dot bone"></i>MusBioMaus bones</label>
+                <label><input type="checkbox" data-layer="muscles" checked><i class="dot act"></i>Muscles</label>
+              </div>
+            </div>
+
+            <div class="mbm-replay-grid">
+              <div class="mbm-left">
+              <div class="mbm-arm">
+                <canvas data-bones aria-hidden="true"></canvas>
+                <canvas data-arm aria-label="3D view of the mouse arm: tracked keypoints, the joint fit, and the simulated bones and muscles" role="img"></canvas>
+                <div class="mbm-readout"><span data-phase>—</span><span data-time>21.00 s</span></div>
+                <span class="mbm-hint" aria-hidden="true">↻ Drag to rotate</span>
+                <div class="mbm-rotate"><button type="button" data-reset-view>Reset view</button></div>
+                <div class="mbm-err">Hand error <b data-err>—</b><small>model vs. mouse, this frame</small></div>
+              </div>
+              <div class="mbm-transport">
+                <button type="button" class="mbm-play" data-play aria-label="Play">▶</button>
+                <div class="mbm-scrub">
+                  <div class="mbm-phases" data-phases></div>
+                  <canvas data-traces aria-hidden="true"></canvas>
+                  <input type="range" min="0" max="599" value="0" step="1" data-scrub aria-label="Time">
+                </div>
+                <div class="mbm-speed" role="group" aria-label="Playback speed">
+                  <button type="button" data-speed="0.25">¼×</button><button type="button" class="on" data-speed="0.5">½×</button><button type="button" data-speed="1">1×</button>
+                </div>
+              </div>
+              </div>
+              <div class="mbm-raster">
+                <div class="mbm-raster-tabs" role="group" aria-label="Signal">
+                  <button type="button" class="on" data-signal="a">Activation</button>
+                  <button type="button" data-signal="fIa">Spindle Ia</button>
+                  <button type="button" data-signal="fII">Spindle II</button>
+                </div>
+                <div class="mbm-raster-body">
+                  <ul class="mbm-groups" aria-hidden="true"><li style="--n:11">Shoulder girdle</li><li style="--n:5">Rotator cuff</li><li style="--n:8">Upper arm</li><li style="--n:14">Hand</li><li style="--n:12">Forearm</li></ul>
+                  <canvas data-raster aria-label="Heat map of all 50 muscles over the 8 seconds" role="img"></canvas>
+                </div>
+                <div class="mbm-top" data-top aria-live="off"></div>
+              </div>
+            </div>
+            <p class="mbm-fine">Traces: hand x, y, z for the mouse (dashed) and the model (solid). Phase windows are those used in the demo notebook. Data: the repository's demo output, downsampled from 5 kHz to 75 Hz; positions are lightly smoothed for display (Gaussian, 27–40 ms). Spindle rates are scaled per signal (Ia: <span data-range-fIa></span>; II: <span data-range-fII></span> Hz).</p>
+          </div>
+
+          <ol class="mbm-steps" role="tablist" aria-label="Pipeline steps">
+            <li><button type="button" role="tab" aria-selected="true" data-step="0"><b>1</b><span>Track</span></button></li>
+            <li><button type="button" role="tab" aria-selected="false" data-step="1"><b>2</b><span>Fit joints</span></button></li>
+            <li><button type="button" role="tab" aria-selected="false" data-step="2"><b>3</b><span>Control</span></button></li>
+            <li><button type="button" role="tab" aria-selected="false" data-step="3"><b>4</b><span>Muscles</span></button></li>
+            <li><button type="button" role="tab" aria-selected="false" data-step="4"><b>5</b><span>Sense</span></button></li>
+          </ol>
+
+          <div class="mbm-step-panels">
+            <article class="mbm-step-panel" data-panel="0">
+              <div class="mbm-step-text">
+                <h3>Start from 3D keypoints</h3>
+                <p>The input is 3D DeepLabCut tracking of the mouse's right arm, lifted to 3D with our <a href="https://zenodo.org/records/12673173" target="_blank" rel="noopener">MouseArmTransformer</a> or <a href="https://xiu-cs.github.io/FMPose3D/" target="_blank" rel="noopener">FMPose3D</a>: keypoints on the shoulder, elbow, wrist, hand and all four digits, at 75 frames per second. The demo pulls a public session from Zenodo and cuts out an 8-second snippet.</p>
+                <p class="mbm-in-replay"><i class="dot mouse"></i>In the replay: turn on “Mouse (DeepLabCut)” to see the real mouse's keypoints.</p>
+              </div>
+              <pre class="mbm-code"><span class="f">Demo.ipynb</span><code>key = {'mouse_name': 'Jaguar', 'day': 19, 'attempt': 2}
+start_time = 21  <em># seconds</em>
+end_time = 29  <em># seconds</em>
+
+keypoints_url = 'https://zenodo.org/records/15517677/...'</code></pre>
+            </article>
+
+            <article class="mbm-step-panel" data-panel="1" hidden>
+              <div class="mbm-step-text">
+                <h3>Fit the model's joints to the mouse</h3>
+                <p>Inverse kinematics finds, frame by frame, the joint angles that put the model's markers where the mouse's markers are. It minimizes a weighted squared distance, with a small pull toward the rest pose, using L-BFGS-B within the joint limits. The hand carries the most weight in the fit, so the elbow and shoulder can sit a little off. The result is a trajectory over 25 joint coordinates: scapula, ball-joint shoulder and elbow, wrist and twelve finger joints.</p>
+                <p class="mbm-in-replay"><i class="dot ik"></i>In the replay: the fitted pose, before any physics.</p>
+              </div>
+              <pre class="mbm-code"><span class="f">mausspaun/data_processing/inverse_kinematics.py</span><code><em># place the arm with the joint angles</em>
+mousearm.config._load_state(q)
+
+<span class="k">return</span> scale * np.sum(
+    dist_weights * np.linalg.norm(
+        np.array([mousearm.config.Tx(b) <span class="k">for</span> b <span class="k">in</span> body_names])
+        - dlc_data, axis=1) ** 2
+) + (1 - scale) * ...  <em># stay close to the start angles</em>
+
+q = scipy.optimize.minimize(method=<span class="s">"L-BFGS-B"</span>, ...)</code></pre>
+            </article>
+
+            <article class="mbm-step-panel" data-panel="2" hidden>
+              <div class="mbm-step-text">
+                <h3>Close the loop</h3>
+                <p>The simulation runs one loop per 2 ms step. The arm reports its state, the task hands over the next target on the fitted trajectory (cubic interpolation, SLERP for the ball joints), and the brain turns the error into a control signal. Here the "brain" is a joint-space PD controller (k<sub>p</sub> = 10,000, k<sub>v</sub> = 100); the <code>brain/</code> folder also holds Nengo neural-network models of M1 and S1 that plug into the same loop.</p>
+                <p class="mbm-in-replay"><i class="dot bone"></i>In the replay: the simulated skeleton following that trajectory.</p>
+              </div>
+              <pre class="mbm-code"><span class="f">mausspaun/run.py</span><code><span class="k">for</span> ii <span class="k">in</span> iterate(data[<span class="s">"t"</span>].shape[0], ...):
+    <em># get feedback from simulation</em>
+    feedback = mousearm.get_feedback()
+    <em># get the next target from the task</em>
+    target, target_velocity = task.next_target(data[<span class="s">"t"</span>][ii], feedback)
+    <em># get the control signal from the brain</em>
+    u = brain.process_feedback_and_generate_control_signal(
+        feedback=feedback, target=target,
+        target_velocity=target_velocity)
+    <em># send forces into Mujoco, step the sim forward</em>
+    mousearm.send_forces(u)</code></pre>
+            </article>
+
+            <article class="mbm-step-panel" data-panel="3" hidden>
+              <div class="mbm-step-text">
+                <h3>Move with muscles, not motors</h3>
+                <p>The controller's joint torques are mapped onto the 50 arm muscles through MuJoCo's tendon Jacobian, with a sign flip because muscles pull rather than push. Muscle parameters come from a large hyperparameter sweep (parameter set 2025_03_21). The run is simulated at 0.1&times; real time, so 8 seconds of behavior become 40,000 simulation steps.</p>
+                <p class="mbm-in-replay"><i class="dot act"></i>In the replay: the 50 muscle paths light up with their activation, and the heat map shows all of them over time.</p>
+              </div>
+              <pre class="mbm-code"><span class="f">mausspaun/brain/analytic_controllers.py</span><code><span class="k">def</span> joint_to_muscle_space(self, u):
+    <em># get the joint to muscle space Jacobian from Mujoco</em>
+    ten_J = self.mousearm.interface.data.ten_J[:, self.ten_J_jnt_idx]
+    ...
+    <em># multiply by -1 to account for pulling instead of pushing</em>
+    u = -1 * np.dot(ten_J[self.articulated_tendons], u)</code></pre>
+            </article>
+
+            <article class="mbm-step-panel" data-panel="4" hidden>
+              <div class="mbm-step-text">
+                <h3>Read out proprioception</h3>
+                <p>From each muscle's length, velocity, force and activation, the model computes what the body would feel: type Ia and II spindle afferents and Golgi tendon organ (Ib) signals, following Kibleur et al. (2020). Muscle activations are also turned into EMG-like signals (high-pass, rectify, smooth) to compare with recordings from real mice.</p>
+                <p class="mbm-in-replay"><i class="dot sense"></i>In the replay: Ia and II spindle firing for every muscle.</p>
+              </div>
+              <pre class="mbm-code"><span class="f">mausspaun/arm/muscle_spindles.py</span><code>fIa = max(0, kv * sign(vM) * abs(vM) * pV
+          + kdI * (lM - lMopt) + knI * a + cI)
+fIb = max(0, kf * FM / FMmax)
+fII = max(0, kdII * (lM - lMopt) + knII * a + cII)</code></pre>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight" id="skeleton">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow reveal">Skeleton</span><h2 class="reveal">Built from CT scans.</h2>
+          <p class="lede reveal">CT scans of the mouse in different postures, and the 23 bone segments of the arm. The bones below move with the simulated joint angles from the replay above; drag to rotate, or pull them apart.</p></div></div>
+
+        <div class="mbm-skel reveal">
+          <div class="mbm-explorer" data-bone-explorer data-frame="60">
+            <canvas aria-label="Interactive 3D model of the MusBioMaus arm bones" role="img"></canvas>
+            <div class="mbm-ex-top"><span class="mbm-ex-name" data-bone-name>Loading the bones…</span><button type="button" class="mbm-ex-btn" data-spin>Pause</button></div>
+            <div class="mbm-ex-bottom">
+              <div class="mbm-ex-chips" role="group" aria-label="Highlight a bone">
+                <button type="button" data-group="scapula" aria-pressed="false">Scapula</button><button type="button" data-group="humerus" aria-pressed="false">Humerus</button><button type="button" data-group="forearm" aria-pressed="false">Radius &amp; ulna</button><button type="button" data-group="hand" aria-pressed="false">Metacarpals</button><button type="button" data-group="thumb" aria-pressed="false">Thumb</button><button type="button" data-group="fingers" aria-pressed="false">Fingers</button>
+              </div>
+              <label class="mbm-ex-slider"><span>Assembled</span><input type="range" min="0" max="1" step="0.01" value="0" data-explode aria-label="Explode the skeleton"><span>Exploded</span></label>
+            </div>
+          </div>
+
+          <div class="mbm-ct" data-ct>
+            <button type="button" class="mbm-ct-main" data-zoom="assets/img/musbiomaus/ct-1.webp"><img data-ct-img src="assets/img/musbiomaus/ct-1.webp" alt="CT scan of the mouse skeleton, posture 1"></button>
+            <div class="mbm-ct-bar"><span class="mbm-ct-title">CT scans</span><input type="range" min="0" max="8" step="1" value="0" data-ct-range aria-label="CT scan"><span class="mbm-ct-count" data-ct-label>1 / 9</span></div>
+            <div class="mbm-ct-thumbs">
+              <button type="button" class="mbm-ct-thumb" data-ct-i="0" data-src="assets/img/musbiomaus/ct-1.webp" aria-pressed="false"><img src="assets/img/musbiomaus/ct-1.webp" alt="CT scan of the mouse skeleton, posture 1" loading="lazy"></button>
+              <button type="button" class="mbm-ct-thumb" data-ct-i="1" data-src="assets/img/musbiomaus/ct-2.webp" aria-pressed="false"><img src="assets/img/musbiomaus/ct-2.webp" alt="CT scan of the mouse skeleton, posture 2" loading="lazy"></button>
+              <button type="button" class="mbm-ct-thumb" data-ct-i="2" data-src="assets/img/musbiomaus/ct-3.webp" aria-pressed="false"><img src="assets/img/musbiomaus/ct-3.webp" alt="CT scan of the mouse skeleton, posture 3" loading="lazy"></button>
+              <button type="button" class="mbm-ct-thumb" data-ct-i="3" data-src="assets/img/musbiomaus/ct-4.webp" aria-pressed="false"><img src="assets/img/musbiomaus/ct-4.webp" alt="CT scan of the mouse skeleton, posture 4" loading="lazy"></button>
+              <button type="button" class="mbm-ct-thumb" data-ct-i="4" data-src="assets/img/musbiomaus/ct-5.webp" aria-pressed="false"><img src="assets/img/musbiomaus/ct-5.webp" alt="CT scan of the mouse skeleton, posture 5" loading="lazy"></button>
+              <button type="button" class="mbm-ct-thumb" data-ct-i="5" data-src="assets/img/musbiomaus/ct-6.webp" aria-pressed="false"><img src="assets/img/musbiomaus/ct-6.webp" alt="CT scan of the mouse skeleton, posture 6" loading="lazy"></button>
+              <button type="button" class="mbm-ct-thumb" data-ct-i="6" data-src="assets/img/musbiomaus/ct-7.webp" aria-pressed="false"><img src="assets/img/musbiomaus/ct-7.webp" alt="CT scan of the mouse skeleton, posture 7" loading="lazy"></button>
+              <button type="button" class="mbm-ct-thumb" data-ct-i="7" data-src="assets/img/musbiomaus/ct-8.webp" aria-pressed="false"><img src="assets/img/musbiomaus/ct-8.webp" alt="CT scan of the mouse skeleton, posture 8" loading="lazy"></button>
+              <button type="button" class="mbm-ct-thumb" data-ct-i="8" data-src="assets/img/musbiomaus/ct-9.webp" aria-pressed="false"><img src="assets/img/musbiomaus/ct-9.webp" alt="CT scans of the mouse skeleton in several postures" loading="lazy"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight" id="videos">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow reveal">Videos</span><h2 class="reveal">We like the way you move.</h2></div></div>
+        <div class="mbm-videos">
+          <figure class="mbm-video wide reveal">
+            <video src="assets/video/musbiomaus-mimic.mp4" poster="assets/video/musbiomaus-mimic.jpg" controls muted loop playsinline preload="none"></video>
+            <figcaption><h3>Mimic the mouse</h3><p>MusBioMaus re-enacting the main mouse behavior: reach, pull, and return the hand to base.</p></figcaption>
+          </figure>
+          <figure class="mbm-video reveal">
+            <video src="assets/video/musbiomaus/flythrough.mp4" poster="assets/video/musbiomaus/flythrough.jpg" controls muted playsinline preload="none"></video>
+            <figcaption><h3>Fly-through of the Maus model</h3><p>This model shows the results of the extensive MRI scanning to locate all 50 arm muscle insertion points. We used these as the primary seeds for the model, then optimized with neural networks to find the final connection points (see Suppl. Figure 1 and Methods).</p></figcaption>
+          </figure>
+          <figure class="mbm-video reveal">
+            <video src="assets/video/musbiomaus/dlc3d.mp4" poster="assets/video/musbiomaus/dlc3d.jpg" controls muted playsinline preload="none"></video>
+            <figcaption><h3>3D DeepLabCut for mouse arm tracking</h3><p>The 3D-lifted DeepLabCut outputs, shown with the input video.</p></figcaption>
+          </figure>
+          <figure class="mbm-video reveal">
+            <video src="assets/video/musbiomaus/cebra.mp4" poster="assets/video/musbiomaus/cebra.jpg" controls muted playsinline preload="none"></video>
+            <figcaption><h3>CEBRA on M1 and S1 neural data</h3><p>Data from an adaptation session with CEBRA embeddings from S1 and M1. Top left: a 2D video with a DeepLabCut overlay. Bottom left: the joystick movements (top view). Middle: co-recorded M1 and S1 neurons for an example session, with the joystick and extracted hand coordinates below. Right: the S1 (top) and M1 (bottom) embeddings. The epoch is shown in the video title.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight" id="contact">
+      <div class="container">
+        <div class="info-card reveal mbm-contact">
+          <h3>Contact</h3>
+          <p>For questions, write to Mackenzie: <span class="mono">mackenzie.mathis@epfl.ch</span>.</p>
+          <div class="card-links"><a href="people.html#mackenzie">Mackenzie Weygandt Mathis →</a><a href="research-bio.html">Biomechanics research →</a><a href="software.html">All software →</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="mbm-lightbox" aria-label="Enlarged image"><button type="button" class="mbm-close" aria-label="Close">×</button><img alt=""></dialog>
+  <script src="assets/js/musbiomaus.js"></script>
+  <script src="assets/js/musbiomaus-demo.js"></script>
+  <script src="assets/js/musbiomaus-bones.js"></script>
