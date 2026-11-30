@@ -22,7 +22,7 @@ for k,(n,d) in AREAS.items():
     pages[f'research-{k}.html']=(f'{n} · Research · M-Lab of Adaptive Intelligence',f'{n} at the M-Lab of Adaptive Intelligence, EPFL: {d}. People, key projects and papers.',f'research-{k}.html')
 
 # Per-page share images (default: the overview figure in head.html)
-OGIMG={'musbiomaus.html':'assets/img/musbiomaus/og.jpg'}
+OGIMG={'musbiomaus.html':'assets/img/musbiomaus/og.jpg','deeplabcut.html':'assets/img/dlc/og.jpg'}
 
 # Cache-busting: tag CSS/JS links with a short hash of their contents so browsers
 # pick up new versions right after a push (GitHub Pages caches files for 10 minutes).
