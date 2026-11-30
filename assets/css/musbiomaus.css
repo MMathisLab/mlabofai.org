@@ -222,3 +222,6 @@
 .mbm-raster canvas[data-raster] { min-height: 220px; }
 .mbm-cite .btn { background: transparent; color: var(--text); font-family: inherit; cursor: pointer; }
 .dot.mus { background: linear-gradient(90deg, #3e9bfe, #1ecbda, #35f394, #f8be39, #ea4e0d, #a91601); width: 22px; border-radius: 4px; }
+details.mbm-fine summary { cursor: pointer; color: var(--muted); font-size: .78rem; width: max-content; }
+details.mbm-fine summary:hover { color: var(--text); }
+details.mbm-fine p { margin: 6px 0 0; }

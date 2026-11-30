@@ -74,7 +74,7 @@
     </nav>
   </header>
 
-    <link rel="stylesheet" href="assets/css/musbiomaus.css?v=a77399f8">
+    <link rel="stylesheet" href="assets/css/musbiomaus.css?v=ed24ba80">
   <main id="main">
     <section class="page-hero mbm-hero">
       <div class="container mbm-hero-grid">
@@ -137,7 +137,7 @@
             <div class="mbm-replay-head">
               <div>
                 <h3>Replay a real run</h3>
-                <p>Mouse “Jaguar”, day 19, seconds 21–29: the demo session from the repository, shown at half speed by default. Bones and muscle paths come from MuJoCo, posed with the simulated joint angles; muscles keep their MuJoCo colors and grow bolder and thicker with activation. Drag to rotate; click a muscle on the arm, or hover a row or group in the heat map, to link the two.</p>
+                <p>Mouse “Jaguar”, day 19, seconds 21–29, at half speed. Drag to rotate; click a muscle or hover the heat map to link them.</p>
               </div>
               <div class="mbm-legend" aria-label="Legend">
                 <label><input type="checkbox" data-layer="mouse"><i class="dot mouse"></i>Mouse (DeepLabCut)</label>
@@ -171,10 +171,6 @@
               </div>
               </div>
               <div class="mbm-raster">
-                <figure class="mbm-render">
-                  <video data-render src="assets/video/musbiomaus/replay-render.mp4" poster="assets/video/musbiomaus/replay-render.jpg" muted playsinline preload="none" aria-label="MuJoCo rendering of the same simulated run, with the full skeleton and colored muscle paths"></video>
-                  <figcaption>MuJoCo render of the same run</figcaption>
-                </figure>
                 <div class="mbm-raster-tabs" role="group" aria-label="Signal">
                   <button type="button" class="on" data-signal="a">Activation</button>
                   <button type="button" data-signal="fIa">Spindle Ia</button>
@@ -186,7 +182,7 @@
                 </div>
               </div>
             </div>
-            <p class="mbm-fine">Traces: hand x, y, z for the mouse (dashed) and the model (solid). Phase windows are those used in the demo notebook. Data: the repository's demo output, downsampled from 5 kHz to 75 Hz; positions are lightly smoothed for display (Gaussian, 27–40 ms). Spindle rates are scaled per signal (Ia: <span data-range-fIa></span>; II: <span data-range-fII></span> Hz).</p>
+            <details class="mbm-fine"><summary>About this replay</summary><p>Traces: hand x, y, z for the mouse (dashed) and the model (solid). Phase windows are those used in the demo notebook. Bones and muscle paths: MuJoCo, posed with the simulated joint angles; each muscle keeps its MuJoCo color, and activation sets its opacity and width. Data: the repository's demo output, downsampled from 5 kHz to 75 Hz; positions are lightly smoothed for display (Gaussian, 27–40 ms). Spindle rates are scaled per signal (Ia: <span data-range-fIa></span>; II: <span data-range-fII></span> Hz).</p></details>
           </div>
 
           <ol class="mbm-steps" role="tablist" aria-label="Pipeline steps">
