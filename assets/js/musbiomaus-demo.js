@@ -47,7 +47,7 @@
   var D = null, yaw0 = state.yaw, pitch0 = state.pitch;
   var armC = root.querySelector("[data-arm]"), glC = root.querySelector("[data-bones]"), rasC = root.querySelector("[data-raster]"), trC = root.querySelector("[data-traces]");
   var scrub = root.querySelector("[data-scrub]"), playBtn = root.querySelector("[data-play]");
-  var elTime = root.querySelector("[data-time]"), elPhase = root.querySelector("[data-phase]"), elErr = root.querySelector("[data-err]"), elTop = root.querySelector("[data-top]");
+  var elTime = root.querySelector("[data-time]"), elPhase = root.querySelector("[data-phase]"), elErr = root.querySelector("[data-err]");
 
   function css(name, fb) { var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return v || fb; }
   function b64(str, Type) {
@@ -382,22 +382,10 @@
     if (hover >= 0) { var y0 = hover / D.nm * h; ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 1 * dpr; ctx.strokeRect(0.5, y0 + 0.5, w - 1, h / D.nm - 1); }
   }
   function nice(name) { return name.replace(/^ex_/, "extensor ").replace(/^fx_/, "flexor ").replace(/_/g, " "); }
-  function drawTop() {
-    var s = D.sig[state.signal], f = Math.round(state.frame), m = D.nm, idx = [];
-    for (var j = 0; j < m; j++) idx.push(j);
-    idx.sort(function (a, b) { return s[f * m + b] - s[f * m + a]; });
-    var label = state.signal === "a" ? "Most active now" : state.signal === "fIa" ? "Strongest Ia firing now" : "Strongest II firing now";
-    var html = "<span class='lbl'>" + (hover >= 0 ? "Hovered muscle" : label) + "</span>";
-    var list = hover >= 0 ? [hover] : idx.slice(0, 4);
-    list.forEach(function (j) {
-      var v = s[f * m + j] / 255;
-      html += "<span class='mu'><i style='--v:" + v.toFixed(3) + "'></i>" + nice(D.muscles[j]) + "</span>";
-    });
-    elTop.innerHTML = html;
-  }
   rasC.addEventListener("mousemove", function (e) {
     if (!D) return; var r = rasC.getBoundingClientRect();
     hover = Math.max(0, Math.min(D.nm - 1, Math.floor((e.clientY - r.top) / r.height * D.nm)));
+    rasC.title = nice(D.muscles[hover]);
     var fr = Math.round((e.clientX - r.left) / r.width * (D.n - 1));
     if (!state.playing) setFrame(fr); else draw();
   });
@@ -430,7 +418,7 @@
 
   function draw() {
     if (!D) return;
-    drawArm(); drawRaster(); drawTop(); drawTraces();
+    drawArm(); drawRaster(); drawTraces();
     scrub.value = String(Math.round(state.frame));
   }
   function setFrame(f) { state.frame = Math.max(0, Math.min(D.n - 1, f)); draw(); }

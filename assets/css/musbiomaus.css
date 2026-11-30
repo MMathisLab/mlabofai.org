@@ -166,7 +166,8 @@
 .mbm-ex-name { font-size: 1.05rem; font-weight: 600; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
 .mbm-ex-btn { pointer-events: auto; font: inherit; font-size: .76rem; color: #e8e6f3; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
 .mbm-ex-btn:hover { border-color: var(--teal); }
-.mbm-ex-bottom { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
+.mbm-ex-bottom { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+.mbm-ex-chips button, .mbm-ex-slider input { pointer-events: auto; }
 .mbm-ex-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .mbm-ex-chips button { font: inherit; font-size: .78rem; color: #e8e6f3; background: rgba(7,6,12,.6); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 5px 12px; cursor: pointer; transition: border-color .2s, background .2s; }
 .mbm-ex-chips button:hover, .mbm-ex-chips button.on { border-color: var(--teal); background: rgba(45,212,196,.18); }

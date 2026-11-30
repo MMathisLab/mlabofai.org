@@ -71,7 +71,8 @@
           [a, b, cc].forEach(function (j) { nrm[j] += nx; nrm[j + 1] += ny; nrm[j + 2] += nz; });
         }
         var grp = null; Object.keys(groups).forEach(function (key) { if (groups[key].match.test(m.name)) grp = key; });
-        M.parts.push({ name: m.name, group: grp, v: v, n: nrm, f: f, c: c, P: [0, 0, 0], Q: [1, 0, 0, 0], wc: [0, 0, 0], dir: [0, 0, 0] });
+        var smp = []; for (var si = 0; si < 40; si++) smp.push(Math.floor(si * m.nv / 40) * 3);
+        M.parts.push({ name: m.name, group: grp, smp: smp, hl: 1, hb: 0, v: v, n: nrm, f: f, c: c, P: [0, 0, 0], Q: [1, 0, 0, 0], wc: [0, 0, 0], dir: [0, 0, 0] });
       });
       M.n = h.n; M.g = h.g; M.pos = pos; M.quat = quat;
       // camera bounds over the whole movement, so the view stays still while the limb moves
@@ -149,17 +150,17 @@
     gl.uniform4f(L.uR, Math.cos(S.yaw), Math.sin(S.yaw), Math.cos(S.pitch), Math.sin(S.pitch));
     gl.uniform3f(L.uS, s / (w / 2), s / (h / 2), 1 / (M.extent * 1.2));
     var focus = S.pinned || S.hover;
-    // opaque parts first, then dimmed ones
+    // opaque parts first, then faded ones (fades are eased per part in loop())
     [false, true].forEach(function (dimPass) {
       M.parts.forEach(function (p) {
-        var dim = !!(focus && p.group !== focus);
+        var dim = p.hl < 0.98;
         if (dim !== dimPass) return;
         var o = partOffset(p);
         gl.depthMask(!dim);
         gl.uniform4f(L.uQ, p.Q[1], p.Q[2], p.Q[3], p.Q[0]);
         gl.uniform3f(L.uT, p.P[0] + o[0], p.P[1] + o[1], p.P[2] + o[2]);
-        if (focus && !dim) gl.uniform3f(L.uCol, 1.18, 1.18, 1.18); else gl.uniform3f(L.uCol, 1.0, 1.0, 1.0);
-        gl.uniform1f(L.uA, dim ? 0.22 : 1.0);
+        var b = 1 + 0.18 * p.hb; gl.uniform3f(L.uCol, b, b, b);
+        gl.uniform1f(L.uA, 0.2 + 0.8 * p.hl);
         gl.bindBuffer(gl.ARRAY_BUFFER, p.vb); gl.enableVertexAttribArray(L.aP); gl.vertexAttribPointer(L.aP, 3, gl.FLOAT, false, 0, 0);
         gl.bindBuffer(gl.ARRAY_BUFFER, p.nb); gl.enableVertexAttribArray(L.aN); gl.vertexAttribPointer(L.aN, 3, gl.FLOAT, false, 0, 0);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.ib); gl.drawElements(gl.TRIANGLES, p.f.length, gl.UNSIGNED_SHORT, 0);
@@ -173,29 +174,57 @@
   function loop(ts) {
     if (!S.visible) { S.last = 0; return; }
     var dt = S.last ? Math.min(0.05, (ts - S.last) / 1000) : 0; S.last = ts;
-    if (S.auto && !drag) {
+    var still = !!ptr;   // hold everything still while the pointer is over the bones, so hovering is steady
+    if (S.auto && !drag && !still) {
       S.yaw += dt * 0.2;
       S.frame = (S.frame + dt * 75 * 0.5) % (M.n - 1);   // replay the run at half speed
       setPose(S.frame);
     }
-    if (S.drift && S.auto) {
+    if (S.drift && S.auto && !still) {
       S.clock += dt;
       S.exTarget = 0.5 - 0.5 * Math.cos(S.clock * 2 * Math.PI / 12);   // assembled -> exploded -> assembled every 12 s
       explode.value = S.exTarget.toFixed(2);
     }
     S.ex += (S.exTarget - S.ex) * Math.min(1, dt * 8);
+    updateHover(ts);
+    var focus = S.pinned || S.hover, ease = Math.min(1, dt * 7);
+    M.parts.forEach(function (p) {
+      var on = !focus || p.group === focus;
+      p.hl += ((on ? 1 : 0) - p.hl) * ease;
+      p.hb += ((focus && p.group === focus ? 1 : 0) - p.hb) * ease;
+    });
     render();
     requestAnimationFrame(loop);
   }
 
-  // hover picking: nearest part centroid on screen
-  function pick(e) {
-    var r = glC.getBoundingClientRect(), dpr = glC.width / r.width, x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr, best = null, bd = 1e9;
+  // hover picking: distance from the pointer to sample points on each bone, per group
+  function groupDistances(cx, cy) {
+    var r = glC.getBoundingClientRect(), dpr = glC.width / r.width, x = (cx - r.left) * dpr, y = (cy - r.top) * dpr, d = {};
     M.parts.forEach(function (p) {
-      var o = partOffset(p), q = project([p.wc[0] + o[0], p.wc[1] + o[1], p.wc[2] + o[2]]), d = Math.hypot(q[0] - x, q[1] - y);
-      if (d < bd) { bd = d; best = p; }
+      var o = partOffset(p);
+      p.smp.forEach(function (i) {
+        var w = qrot(p.Q, [p.v[i], p.v[i + 1], p.v[i + 2]]);
+        var q = project([w[0] + p.P[0] + o[0], w[1] + p.P[1] + o[1], w[2] + p.P[2] + o[2]]);
+        var dd = Math.hypot(q[0] - x, q[1] - y) / dpr;
+        if (d[p.group] === undefined || dd < d[p.group]) d[p.group] = dd;
+      });
     });
-    return bd < 70 * dpr && best ? best.group : null;
+    return d;
+  }
+  function pick(cx, cy, current) {
+    var d = groupDistances(cx, cy), best = null, bd = 1e9;
+    Object.keys(d).forEach(function (g) { if (d[g] < bd) { bd = d[g]; best = g; } });
+    // hysteresis: keep the current bone unless another is clearly closer
+    if (current && d[current] !== undefined && d[current] < 46 && d[current] < bd + 14) return current;
+    return bd < 36 ? best : null;
+  }
+  var ptr = null, cand = null, candT = 0;
+  function updateHover(ts) {
+    if (!ptr || drag) return;
+    var g = pick(ptr.x, ptr.y, S.hover);
+    if (g === S.hover) { cand = null; return; }
+    if (g !== cand) { cand = g; candT = ts; return; }
+    if (ts - candT > (g ? 90 : 220)) { S.hover = g; cand = null; }   // dwell before switching; a little longer before clearing
   }
   var drag = null;
   glC.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, yaw: S.yaw, pitch: S.pitch, moved: false }; glC.setPointerCapture(e.pointerId); });
@@ -205,13 +234,13 @@
       if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 3) drag.moved = true;
       S.yaw = drag.yaw + (e.clientX - drag.x) * 0.01;
       S.pitch = Math.max(-1.4, Math.min(1.4, drag.pitch + (e.clientY - drag.y) * 0.01));
-    } else S.hover = pick(e);
+    } else ptr = { x: e.clientX, y: e.clientY };
   });
   glC.addEventListener("pointerup", function (e) {
-    if (drag && !drag.moved && M) { var g = pick(e); S.pinned = S.pinned === g ? null : g; }
+    if (drag && !drag.moved && M) { var g = pick(e.clientX, e.clientY, S.hover); S.pinned = S.pinned === g ? null : g; }
     drag = null;
   });
-  glC.addEventListener("pointerleave", function () { S.hover = null; });
+  glC.addEventListener("pointerleave", function () { ptr = null; cand = null; S.hover = null; });
   chips.forEach(function (c) {
     c.addEventListener("click", function () { var g = c.getAttribute("data-group"); S.pinned = S.pinned === g ? null : g; });
     c.addEventListener("mouseenter", function () { S.hover = c.getAttribute("data-group"); });
