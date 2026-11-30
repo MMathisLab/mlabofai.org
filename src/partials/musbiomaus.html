@@ -8,9 +8,9 @@
           <p class="lede">Merging neural control and musculoskeletal modeling to advance neuroscience: a model of the mouse arm, from the bones and muscles up to the spiking neural network that drives them.</p>
           <div class="btn-row mt-40">
             <a class="btn btn-primary" href="https://www.biorxiv.org/content/10.1101/2024.09.11.612513v2" target="_blank" rel="noopener">Read the preprint <span class="arrow">↗</span></a>
-            <a class="btn" href="#videos">Watch the videos</a>
+            <a class="btn" href="https://github.com/AdaptiveMotorControlLab/mouse-arm" target="_blank" rel="noopener">Code on GitHub <span class="arrow">↗</span></a>
           </div>
-          <p class="mbm-soon"><span>Code: coming soon</span><span>Data: coming soon</span></p>
+          
           <nav class="jump-links" aria-label="On this page"><a href="#paper">Paper</a><a href="#code">How it works</a><a href="#skeleton">Skeleton</a><a href="#videos">Videos</a><a href="#contact">Contact</a></nav>
         </div>
         <figure class="mbm-hero-fig">
@@ -31,8 +31,22 @@
           <div class="mbm-paper-links">
             <a class="btn btn-primary" href="https://www.biorxiv.org/content/10.1101/2024.09.11.612513v2" target="_blank" rel="noopener">bioRxiv <span class="arrow">↗</span></a>
             <a class="btn" href="https://doi.org/10.1101/2024.09.11.612513" target="_blank" rel="noopener">DOI: 10.1101/2024.09.11.612513</a>
-            <p class="muted mbm-note">Code (GitHub) and data (<a href="https://zenodo.org/communities/mlamc/" target="_blank" rel="noopener">Zenodo</a>) are coming soon.</p>
+            <a class="btn" href="https://github.com/AdaptiveMotorControlLab/mouse-arm" target="_blank" rel="noopener">Code on GitHub <span class="arrow">↗</span></a>
+            <p class="muted mbm-note">Demo keypoints are on <a href="https://zenodo.org/records/15517677" target="_blank" rel="noopener">Zenodo</a>; more data from the <a href="https://zenodo.org/communities/mlamc/" target="_blank" rel="noopener">lab community</a>.</p>
           </div>
+          <details class="mbm-cite">
+            <summary>Cite this work</summary>
+            <div class="mbm-cite-body">
+              <pre data-bibtex>@article{DeWolf2025MusBioMaus,
+  title   = {Neuro-musculoskeletal modeling reveals muscle-level neural dynamics of adaptive learning in sensorimotor cortex},
+  author  = {DeWolf, Travis and Schneider, Steffen and Soubiran, Paul and Roggenbach, Adrian and Muratore, Paolo and Mathis, Mackenzie Weygandt},
+  journal = {bioRxiv},
+  year    = {2025},
+  doi     = {10.1101/2024.09.11.612513}
+}</pre>
+              <button type="button" class="btn" data-copy-bibtex>Copy BibTeX</button>
+            </div>
+          </details>
         </article>
       </div>
     </section>
@@ -47,13 +61,13 @@
             <div class="mbm-replay-head">
               <div>
                 <h3>Replay a real run</h3>
-                <p>Mouse “Jaguar”, day 19, seconds 21–29: the demo session from the repository, shown at half speed by default. Bones and muscle paths come from MuJoCo, posed with the simulated joint angles; muscles brighten and thicken with activation. Drag to rotate.</p>
+                <p>Mouse “Jaguar”, day 19, seconds 21–29: the demo session from the repository, shown at half speed by default. Bones and muscle paths come from MuJoCo, posed with the simulated joint angles; muscles keep their MuJoCo colors and grow bolder and thicker with activation. Drag to rotate; click a muscle on the arm, or hover a row or group in the heat map, to link the two.</p>
               </div>
               <div class="mbm-legend" aria-label="Legend">
                 <label><input type="checkbox" data-layer="mouse"><i class="dot mouse"></i>Mouse (DeepLabCut)</label>
                 <label><input type="checkbox" data-layer="ik" checked><i class="dot ik"></i>Joint fit (IK)</label>
                 <label><input type="checkbox" data-layer="model" checked><i class="dot bone"></i>MusBioMaus bones</label>
-                <label><input type="checkbox" data-layer="muscles" checked><i class="dot act"></i>Muscles</label>
+                <label><input type="checkbox" data-layer="muscles" checked><i class="dot mus"></i>Muscles</label>
               </div>
             </div>
 
@@ -63,6 +77,7 @@
                 <canvas data-bones aria-hidden="true"></canvas>
                 <canvas data-arm aria-label="3D view of the mouse arm: tracked keypoints, the joint fit, and the simulated bones and muscles" role="img"></canvas>
                 <div class="mbm-readout"><span data-phase>—</span><span data-time>21.00 s</span></div>
+                <div class="mbm-msel" data-msel hidden><b></b><button type="button" aria-label="Clear muscle selection">×</button></div>
                 <span class="mbm-hint" aria-hidden="true">↻ Drag to rotate</span>
                 <div class="mbm-rotate"><button type="button" data-reset-view>Reset view</button></div>
                 <div class="mbm-err">Hand error <b data-err>—</b><small>model vs. mouse, this frame</small></div>
@@ -80,13 +95,17 @@
               </div>
               </div>
               <div class="mbm-raster">
+                <figure class="mbm-render">
+                  <video data-render src="assets/video/musbiomaus/replay-render.mp4" poster="assets/video/musbiomaus/replay-render.jpg" muted playsinline preload="none" aria-label="MuJoCo rendering of the same simulated run, with the full skeleton and colored muscle paths"></video>
+                  <figcaption>MuJoCo render of the same run</figcaption>
+                </figure>
                 <div class="mbm-raster-tabs" role="group" aria-label="Signal">
                   <button type="button" class="on" data-signal="a">Activation</button>
                   <button type="button" data-signal="fIa">Spindle Ia</button>
                   <button type="button" data-signal="fII">Spindle II</button>
                 </div>
                 <div class="mbm-raster-body">
-                  <ul class="mbm-groups" aria-hidden="true"><li style="--n:11">Shoulder girdle</li><li style="--n:5">Rotator cuff</li><li style="--n:8">Upper arm</li><li style="--n:14">Hand</li><li style="--n:12">Forearm</li></ul>
+                  <div class="mbm-groups" role="group" aria-label="Highlight a muscle group on the arm"><button type="button" style="--n:11" data-mgroup aria-pressed="false">Shoulder girdle</button><button type="button" style="--n:5" data-mgroup aria-pressed="false">Rotator cuff</button><button type="button" style="--n:8" data-mgroup aria-pressed="false">Upper arm</button><button type="button" style="--n:14" data-mgroup aria-pressed="false">Hand</button><button type="button" style="--n:12" data-mgroup aria-pressed="false">Forearm</button></div>
                   <canvas data-raster aria-label="Heat map of all 50 muscles over the 8 seconds" role="img"></canvas>
                 </div>
               </div>
@@ -170,7 +189,7 @@ q = scipy.optimize.minimize(method=<span class="s">"L-BFGS-B"</span>, ...)</code
             <article class="mbm-step-panel" data-panel="4" hidden>
               <div class="mbm-step-text">
                 <h3>Read out proprioception</h3>
-                <p>From each muscle's length, velocity, force and activation, the model computes what the body would feel: type Ia and II spindle afferents and Golgi tendon organ (Ib) signals, following Kibleur et al. (2020). Muscle activations are also turned into EMG-like signals (high-pass, rectify, smooth) to compare with recordings from real mice.</p>
+                <p>From each muscle's length, velocity, force and activation, the model computes what the body would feel: type Ia and II spindle afferents and Golgi tendon organ (Ib) signals, following <a href="https://doi.org/10.1109/TNSRE.2020.2986491" target="_blank" rel="noopener">Kibleur et al. (2020)</a>. Muscle activations are also turned into EMG-like signals (high-pass, rectify, smooth) to compare with recordings from real mice.</p>
                 <p class="mbm-in-replay"><i class="dot sense"></i>In the replay: Ia and II spindle firing for every muscle.</p>
               </div>
               <pre class="mbm-code"><span class="f">mausspaun/arm/muscle_spindles.py</span><code>fIa = max(0, kv * sign(vM) * abs(vM) * pV
@@ -230,7 +249,7 @@ fII = max(0, kdII * (lM - lMopt) + knII * a + cII)</code></pre>
           </figure>
           <figure class="mbm-video reveal">
             <video src="assets/video/musbiomaus/flythrough.mp4" poster="assets/video/musbiomaus/flythrough.jpg" controls muted playsinline preload="none"></video>
-            <figcaption><h3>Fly-through of the Maus model</h3><p>This model shows the results of the extensive MRI scanning to locate all 50 arm muscle insertion points. We used these as the primary seeds for the model, then optimized with neural networks to find the final connection points (see Suppl. Figure 1 and Methods).</p></figcaption>
+            <figcaption><h3>Fly-through of the Maus model</h3><p>This model shows the results of the extensive MRI and CT scanning to locate all 50 arm muscle insertion points. We used these as the primary seeds for the model, then optimized with neural networks to find the final connection points (see Suppl. Figure 1 and Methods).</p></figcaption>
           </figure>
           <figure class="mbm-video reveal">
             <video src="assets/video/musbiomaus/dlc3d.mp4" poster="assets/video/musbiomaus/dlc3d.jpg" controls muted playsinline preload="none"></video>

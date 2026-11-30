@@ -30,3 +30,15 @@
   box.querySelector(".mbm-close").addEventListener("click", function () { box.close(); });
   box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
 })();
+
+/* Copy BibTeX */
+(function () {
+  var btn = document.querySelector("[data-copy-bibtex]"), pre = document.querySelector("[data-bibtex]");
+  if (!btn || !pre) return;
+  btn.addEventListener("click", function () {
+    var text = pre.textContent;
+    function done() { btn.textContent = "Copied ✓"; setTimeout(function () { btn.textContent = "Copy BibTeX"; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    function fallback() { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); done(); } catch (e) {} }
+  });
+})();

@@ -90,7 +90,8 @@
         n: n, fps: j.fps, t0: j.t0, M: M, markers: j.markers, muscles: j.muscles, phases: j.phases,
         mouse: smooth(pts("mouse"), 3), model: smooth(pts("model"), 2), ik: smooth(pts("ik"), 3),
         sig: { a: b64(j.a, Uint8Array), fIa: b64(j.fIa, Uint8Array), fII: b64(j.fII, Uint8Array) },
-        nm: j.muscles.length
+        nm: j.muscles.length,
+        mcol: (j.mcolors || []).map(function (h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; })
       };
       var rIa = root.querySelector("[data-range-fIa]"), rII = root.querySelector("[data-range-fII]");
       if (rIa) rIa.textContent = Math.round(j.fIaRange[0]) + "–" + Math.round(j.fIaRange[1]);
@@ -111,6 +112,7 @@
       D.trRange = [tmn, tmx];
       buildPhases();
       buildRaster();
+      if (vid) { vid.preload = "auto"; vid.load(); }
       loadBones();
       scrub.max = String(n - 1);
       state.ready = true;
@@ -226,17 +228,25 @@
     for (var k = 0; k < MU.K.length; k++) order.push(k);
     order.sort(function (a, b) { return act[fa * m + a] - act[fa * m + b]; });
     var offs = [], o = 0; MU.K.forEach(function (K) { offs.push(o); o += K; });
+    var sel = selection();
+    if (sel) order.sort(function (a, b) { return (sel[a] ? 1 : 0) - (sel[b] ? 1 : 0); });   // selected muscles on top
+    mScr = [];
     ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
     order.forEach(function (k) {
-      var a = act[fa * m + k] / 255, c = cmap(stopsAct, 0.25 + 0.75 * a);
-      ctx.strokeStyle = "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + (0.22 + 0.6 * a * a).toFixed(3) + ")";
-      ctx.lineWidth = (0.8 + 2.4 * a * a) * dpr;
+      // each muscle keeps its MuJoCo color (as in the render); activation sets opacity and width
+      var a = act[fa * m + k] / 255, on = !sel || sel[k];
+      var c = D.mcol[k] || cmap(stopsAct, 0.25 + 0.75 * a);
+      var alpha = sel ? (on ? 0.7 + 0.3 * a : 0.06) : 0.3 + 0.65 * a;
+      ctx.strokeStyle = "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + alpha.toFixed(3) + ")";
+      ctx.lineWidth = ((sel && on ? 2.2 : 0.8) + 2.4 * a * a) * dpr;
+      var pts = []; mScr[k] = pts;
       ctx.beginPath(); var pen = false;
       for (var j = 0; j < MU.K[k]; j++) {
         var i0 = ((f0 * MU.tot) + offs[k] + j) * 3, i1 = ((f1 * MU.tot) + offs[k] + j) * 3;
         if (MU.p[i0] === -32768 || MU.p[i1] === -32768) { pen = false; continue; }
         var x = (MU.p[i0] + (MU.p[i1] - MU.p[i0]) * t) / 1000, y = (MU.p[i0 + 1] + (MU.p[i1 + 1] - MU.p[i0 + 1]) * t) / 1000, z = (MU.p[i0 + 2] + (MU.p[i1 + 2] - MU.p[i0 + 2]) * t) / 1000;
         var q = project(x, y, z, w, h);
+        pts.push(pen ? [q[0], q[1]] : [q[0], q[1], 1]);
         if (!pen) { ctx.moveTo(q[0], q[1]); pen = true; } else ctx.lineTo(q[0], q[1]);
       }
       ctx.stroke();
@@ -365,8 +375,56 @@
     elErr.textContent = d === d ? (d * 10).toFixed(2) + " mm" : "—";
   }
 
+  // ----- linking the heat map and the 3D arm -----
+  // hover a heat-map row or a group label -> that muscle/group lights up on the arm; click a muscle on the arm -> its row is picked
+  var GROUPS = [[0, 11], [11, 16], [16, 24], [24, 38], [38, 50]];
+  var hover = -1, ghover = null, pin = null, mScr = [];
+  var elSel = root.querySelector("[data-msel]");
+  function selection() {
+    var set = null, add = function (a, b) { set = set || {}; for (var j = a; j < b; j++) set[j] = true; };
+    if (hover >= 0) add(hover, hover + 1);
+    else if (ghover) add(ghover[0], ghover[1]);
+    else if (pin) add(pin[0], pin[1]);
+    return set;
+  }
+  function updateSelLabel() {
+    if (!elSel) return;
+    var r = hover >= 0 ? [hover, hover + 1] : ghover || pin;
+    if (!r) { elSel.hidden = true; return; }
+    var gi = -1; GROUPS.forEach(function (g, i) { if (g[0] === r[0] && g[1] === r[1]) gi = i; });
+    var names = ["Shoulder girdle", "Rotator cuff", "Upper arm", "Hand", "Forearm"];
+    elSel.hidden = false;
+    elSel.querySelector("b").textContent = r[1] - r[0] === 1 ? nice(D.muscles[r[0]]) : (gi >= 0 ? names[gi] + " muscles" : "");
+    elSel.querySelector("button").hidden = !pin || (hover >= 0) || !!ghover;
+  }
+  if (elSel) elSel.querySelector("button").addEventListener("click", function () { pin = null; groupBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); draw(); });
+  var groupBtns = root.querySelectorAll("[data-mgroup]");
+  groupBtns.forEach(function (b, i) {
+    b.addEventListener("mouseenter", function () { ghover = GROUPS[i]; draw(); });
+    b.addEventListener("mouseleave", function () { ghover = null; draw(); });
+    b.addEventListener("focus", function () { ghover = GROUPS[i]; draw(); });
+    b.addEventListener("blur", function () { ghover = null; draw(); });
+    b.addEventListener("click", function () {
+      var same = pin && pin[0] === GROUPS[i][0] && pin[1] === GROUPS[i][1];
+      pin = same ? null : GROUPS[i];
+      groupBtns.forEach(function (o, j) { o.setAttribute("aria-pressed", !same && j === i ? "true" : "false"); });
+      draw();
+    });
+  });
+  function pickMuscle(cx, cy) {
+    var r = armC.getBoundingClientRect(), dpr = armC.width / r.width, x = (cx - r.left) * dpr, y = (cy - r.top) * dpr, best = -1, bd = 1e9;
+    mScr.forEach(function (pts, k) {
+      for (var j = 1; j < pts.length; j++) {
+        if (pts[j][2]) continue;
+        var ax = pts[j - 1][0], ay = pts[j - 1][1], bx = pts[j][0], by = pts[j][1], dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy || 1;
+        var t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / L)), d = Math.hypot(ax + t * dx - x, ay + t * dy - y);
+        if (d < bd) { bd = d; best = k; }
+      }
+    });
+    return bd < 10 * dpr ? best : -1;
+  }
+
   // ----- raster + playhead -----
-  var hover = -1;
   function drawRaster() {
     if (!rasImg) return;
     var dpr = fitCanvas(rasC), ctx = rasC.getContext("2d"), w = rasC.width, h = rasC.height;
@@ -379,6 +437,11 @@
     // phase shading on top edge
     var x = (state.frame + 0.5) / D.n * w;
     ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fillRect(x - 1 * dpr, 0, 2 * dpr, h);
+    var sel = selection();
+    if (sel) {
+      ctx.fillStyle = "rgba(7,6,12,.68)";
+      for (var j = 0; j < D.nm; j++) if (!sel[j]) ctx.fillRect(0, j / D.nm * h, w, h / D.nm + 0.5);
+    }
     if (hover >= 0) { var y0 = hover / D.nm * h; ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 1 * dpr; ctx.strokeRect(0.5, y0 + 0.5, w - 1, h / D.nm - 1); }
   }
   function nice(name) { return name.replace(/^ex_/, "extensor ").replace(/^fx_/, "flexor ").replace(/_/g, " "); }
@@ -390,7 +453,12 @@
     if (!state.playing) setFrame(fr); else draw();
   });
   rasC.addEventListener("mouseleave", function () { hover = -1; draw(); });
-  rasC.addEventListener("click", function (e) { var r = rasC.getBoundingClientRect(); setFrame(Math.round((e.clientX - r.left) / r.width * (D.n - 1))); });
+  rasC.addEventListener("click", function (e) {
+    var r = rasC.getBoundingClientRect(), j = Math.max(0, Math.min(D.nm - 1, Math.floor((e.clientY - r.top) / r.height * D.nm)));
+    pin = pin && pin[0] === j && pin[1] === j + 1 ? null : [j, j + 1];
+    groupBtns.forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+    setFrame(Math.round((e.clientX - r.left) / r.width * (D.n - 1)));
+  });
 
   // ----- hand traces under the scrubber -----
   function drawTraces() {
@@ -418,9 +486,26 @@
 
   function draw() {
     if (!D) return;
-    drawArm(); drawRaster(); drawTraces();
+    drawArm(); drawRaster(); drawTraces(); updateSelLabel(); syncVideo();
     scrub.value = String(Math.round(state.frame));
   }
+  // ----- the MuJoCo render of the same run, kept in step with the replay (video: 600 frames at 30 fps = one per replay frame) -----
+  var vid = root.querySelector("[data-render]");
+  function syncVideo() {
+    if (!vid || vid.readyState < 1) return;
+    var tgt = (state.frame + 0.5) / 30;
+    if (state.playing) {
+      var rate = state.speed * D.fps / 30;
+      if (Math.abs(vid.playbackRate - rate) > 1e-3) vid.playbackRate = rate;
+      if (vid.paused) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      if (Math.abs(vid.currentTime - tgt) > 0.2) vid.currentTime = tgt;
+    } else {
+      if (!vid.paused) vid.pause();
+      if (Math.abs(vid.currentTime - tgt) > 0.02) vid.currentTime = tgt;
+    }
+  }
+  if (vid) vid.addEventListener("loadedmetadata", function () { if (D) syncVideo(); });
+
   function setFrame(f) { state.frame = Math.max(0, Math.min(D.n - 1, f)); draw(); }
 
   // ----- transport -----
@@ -436,6 +521,7 @@
     playBtn.textContent = state.playing ? "❚❚" : "▶";
     playBtn.setAttribute("aria-label", state.playing ? "Pause" : "Play");
     if (state.playing) requestAnimationFrame(tick);
+    if (D) syncVideo();
   }
   playBtn.addEventListener("click", function () { setPlaying(!state.playing); });
   scrub.addEventListener("input", function () { setPlaying(false); setFrame(parseInt(scrub.value, 10)); });
@@ -454,14 +540,23 @@
 
   // drag to rotate
   var drag = null;
-  armC.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, yaw: state.yaw, pitch: state.pitch }; armC.setPointerCapture(e.pointerId); });
+  armC.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, yaw: state.yaw, pitch: state.pitch, moved: false }; armC.setPointerCapture(e.pointerId); });
   armC.addEventListener("pointermove", function (e) {
     if (!drag || !D) return;
+    if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 4) drag.moved = true;
     state.yaw = drag.yaw + (e.clientX - drag.x) * 0.01;
     state.pitch = Math.max(-1.4, Math.min(1.4, drag.pitch + (e.clientY - drag.y) * 0.01));
     draw();
   });
-  armC.addEventListener("pointerup", function () { drag = null; });
+  armC.addEventListener("pointerup", function (e) {
+    if (drag && !drag.moved && D && state.layers.muscles) {
+      var k = pickMuscle(e.clientX, e.clientY);
+      pin = k < 0 ? null : (pin && pin[0] === k && pin[1] === k + 1 ? null : [k, k + 1]);
+      groupBtns.forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+      draw();
+    }
+    drag = null;
+  });
   var resetBtn = root.querySelector("[data-reset-view]");
   if (resetBtn) resetBtn.addEventListener("click", function () { state.yaw = yaw0; state.pitch = pitch0; draw(); });
   armC.addEventListener("pointerdown", function () { root.classList.add("rotated"); });

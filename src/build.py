@@ -21,6 +21,9 @@ for k,(n,d) in AREAS.items():
     open(P+f'research-{k}.html','w').write(open(P+'research.html').read().replace('__AREA__',k))
     pages[f'research-{k}.html']=(f'{n} · Research · M-Lab of Adaptive Intelligence',f'{n} at the M-Lab of Adaptive Intelligence, EPFL: {d}. People, key projects and papers.',f'research-{k}.html')
 
+# Per-page share images (default: the overview figure in head.html)
+OGIMG={'musbiomaus.html':'assets/img/musbiomaus/og.jpg'}
+
 # Cache-busting: tag CSS/JS links with a short hash of their contents so browsers
 # pick up new versions right after a push (GitHub Pages caches files for 10 minutes).
 import hashlib, glob
@@ -36,6 +39,7 @@ for f,(title,desc,path) in pages.items():
     h=re.sub(r'(<meta name="description" content=")[^"]*',r'\g<1>'+desc.replace('\\','\\\\'),h)
     h=re.sub(r'(<meta property="og:description" content=")[^"]*',r'\g<1>'+desc.replace('\\','\\\\'),h)
     h=re.sub(r'(<meta property="og:title" content=")[^"]*',r'\g<1>'+title,h)
+    if f in OGIMG: h=re.sub(r'(<meta (?:property|name)="(?:og|twitter):image" content=")[^"]*',r'\g<1>https://mlabofai.org/'+OGIMG[f],h)
     h=h.replace('href="https://mlabofai.org/"',f'href="https://mlabofai.org/{path}"').replace('content="https://mlabofai.org/"',f'content="https://mlabofai.org/{path}"')
     h=h.replace(f'<a href="{f}">',f'<a href="{f}" aria-current="page">')
     body=open(P+f).read()
