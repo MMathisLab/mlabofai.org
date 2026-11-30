@@ -1,0 +1,164 @@
+  <link rel="stylesheet" href="assets/css/dlc-cebra.css">
+  <main id="main">
+    <section class="page-hero p2a-hero">
+      <div class="container">
+        <span class="eyebrow">Demo · DeepLabCut × CEBRA</span>
+        <h1>From pose to action.</h1>
+        <p class="lede">DeepLabCut tracks a mouse in an open field. CEBRA turns its pose into a low-dimensional embedding where rearing, grooming and exploring separate, and a small decoder turns it back into actions, as probabilities rather than hard labels. The CEBRA encoder can run right here, in your browser, with PyTorch's ExecuTorch runtime.</p>
+        <div class="btn-row mt-40">
+          <a class="btn btn-primary" href="#demo">Explore the demo</a>
+          <a class="btn" href="https://cebra.ai" target="_blank" rel="noopener">CEBRA <span class="arrow">↗</span></a>
+          <a class="btn" href="deeplabcut.html">DeepLabCut</a>
+        </div>
+        <nav class="jump-links" aria-label="On this page"><a href="#demo">Demo</a><a href="#browser">Run it in your browser</a><a href="#learn">Watch it learn</a><a href="#how">How it works</a><a href="#data">Data &amp; credits</a></nav>
+      </div>
+    </section>
+
+    <section class="section tight" id="demo">
+      <div class="container">
+        <div class="p2a reveal" data-p2a>
+          <div class="p2a-head">
+            <div>
+              <h2>From video to action with DeepLabCut and CEBRA</h2>
+              <p class="muted" data-p2a-sub>Mouse OFT_39 was never seen in training. Play or scrub the video, or drag the embedding to rotate it.</p>
+            </div>
+
+          </div>
+
+          <div class="p2a-grid">
+            <figure class="p2a-video">
+              <video data-p2a-video src="assets/video/dlc-cebra/oft39.mp4" poster="assets/video/dlc-cebra/oft39.jpg" muted playsinline preload="metadata" aria-label="Top-view video of a mouse in an open field, with DeepLabCut keypoints"></video>
+              <canvas data-p2a-pose aria-hidden="true"></canvas>
+              <figcaption><span data-p2a-now class="p2a-now">—</span><span class="p2a-time" data-p2a-time>0.0 s</span></figcaption>
+            </figure>
+            <div class="p2a-emb">
+              <canvas data-p2a-emb role="img" aria-label="3D CEBRA embedding of the session; each point is one video frame, colored by action"></canvas>
+              <div class="p2a-emb-top"><span data-p2a-emb-title>CEBRA-Behavior embedding</span><span class="p2a-src" data-p2a-src>computed with the CEBRA PyTorch API</span><span class="p2a-srcs" data-p2a-srcs hidden><button type="button" data-src="torch">CEBRA PyTorch API</button><button type="button" data-src="live">Your browser</button></span></div>
+              <span class="p2a-hint" aria-hidden="true">↻ Drag to rotate</span>
+              <ul class="p2a-legend" data-p2a-legend></ul>
+            </div>
+          </div>
+
+          <div class="p2a-transport">
+            <button type="button" class="p2a-play" data-p2a-play aria-label="Play">▶</button>
+            <ul class="p2a-legend inline p2a-acts" data-p2a-acts></ul>
+            <div class="p2a-score"><b data-p2a-f1>—</b><small>macro F1, whole session</small></div>
+          </div>
+
+          <div class="p2a-hier" data-p2a-hier>
+            <div class="p2a-lvl"><span>Activity</span><canvas data-lvl="activity" aria-label="Activity: explore, stopped or self-care"></canvas></div>
+            <div class="p2a-lvl tall"><span>Actions</span><canvas data-lvl="actions" aria-label="Decoded probability of each action over time"></canvas></div>
+            <div class="p2a-lvl thin"><span>Raters</span><canvas data-lvl="raters" aria-label="Labels from three human raters; brighter means more raters agree"></canvas></div>
+            <div class="p2a-lvl prims"><span>Motion<br>primitives</span><canvas data-lvl="prims" aria-label="DeepLabCut pose every two seconds, aligned to the body axis"></canvas></div>
+            <div class="p2a-lvl mini"><span>Whole clip</span><div class="p2a-mini"><canvas data-lvl="mini" aria-hidden="true"></canvas><input type="range" min="0" max="3749" value="0" data-p2a-scrub aria-label="Time"></div></div>
+          </div>
+          <details class="p2a-fine"><summary>About this demo</summary><p>The ethogram has three levels. <b>Actions</b> are the probabilities from a small neural-network decoder (one hidden layer) that reads 31 frames (1.2 s) of the embedding, lightly smoothed for display; curves overlap where the decoder is unsure. The raters scored supported rears, unsupported rears and grooming; <b>Locomote</b> and <b>Pause</b> split the remaining time by body speed (above or below about 0.6 body lengths per second), so that split is a simple rule, not decoded. <b>Activity</b> groups the actions one level up: Explore (locomoting or rearing), Stopped (pausing) and Self-care (grooming). <b>Motion primitives</b> show half a second of DeepLabCut poses (five frames, oldest faintest), aligned to the body axis at the newest frame, without the tail tip. Keypoints are the published DeepLabCut tracking after cleaning: points with low confidence, sudden jumps (far from their 7-frame running median) or overstretched bones (a skeleton constraint) were replaced by interpolation in time, about 3% of all points. The <b>Raters</b> row shows how many of the three human raters chose each label. Embeddings are three-dimensional and computed for all 15,243 frames of the held-out session; the video shows a 150 s excerpt, starting 3 s in. CEBRA-Behavior uses the rater labels of the 19 training mice during training. The macro F1 averages the four rated classes over the whole session.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight" id="browser">
+      <div class="container">
+        <div class="p2a-run reveal" data-p2a-run>
+          <div>
+            <span class="eyebrow">Run it in your browser</span>
+            <h2>Run the model on your own machine.</h2>
+            <p class="lede">The figures above were computed with the CEBRA PyTorch API. Press run and your browser repeats that work itself, with no Python and no server:</p>
+            <ol class="p2a-how">
+              <li><b>Freeze.</b> After training, we export the CEBRA encoder from PyTorch as a fixed graph of operations, with <code>torch.export</code>.</li>
+              <li><b>Package.</b> ExecuTorch, PyTorch's runtime for phones and other devices, stores that graph and its weights in one small file (about 60 KB).</li>
+              <li><b>Run.</b> Your browser loads the ExecuTorch runtime, built for the web as WebAssembly, and runs the encoder on your GPU through WebGPU, or on the CPU if WebGPU is not available. The small action decoder then runs in plain JavaScript.</li>
+            </ol>
+            <p class="muted">The panel compares every number with the PyTorch result.</p>
+            <div class="btn-row mt-24">
+              <button type="button" class="btn btn-primary" data-p2a-run-btn>Run CEBRA in my browser</button>
+              <a class="btn" href="https://docs.pytorch.org/executorch/main/backends/webgpu/webgpu-overview.html" target="_blank" rel="noopener">ExecuTorch WebGPU <span class="arrow">↗</span></a>
+            </div>
+            <p class="muted p2a-note">Downloads about 1 MB (compressed). ExecuTorch's WebGPU backend is experimental.</p>
+          </div>
+          <div class="p2a-run-panel" aria-live="polite">
+            <div class="p2a-run-emb"><canvas data-run-emb role="img" aria-label="The embedding appearing as your browser computes it"></canvas><span data-run-stage>Press run to watch the embedding form here.</span></div>
+            <div class="p2a-run-row"><span>Backend</span><b data-run-backend>—</b></div>
+            <div class="p2a-run-row"><span>Frames embedded</span><b data-run-frames>—</b></div>
+            <div class="p2a-run-bar"><i data-run-bar></i></div>
+            <div class="p2a-run-row"><span>Time</span><b data-run-time>—</b></div>
+            <div class="p2a-run-row"><span>Match with PyTorch</span><b data-run-diff>—</b></div>
+            <div class="p2a-run-row"><span>Decoded actions match PyTorch</span><b data-run-agree>—</b></div>
+            <p class="muted p2a-run-msg" data-run-msg>The embedding above switches to the one your browser computed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight" id="learn">
+      <div class="container">
+        <div class="p2a-learn reveal" data-p2a-learn>
+          <div class="p2a-learn-text">
+            <span class="eyebrow">Watch CEBRA learn</span>
+            <h2>From a random cloud to actions in 400 steps.</h2>
+            <p class="lede">We saved the model every 100 training steps. Drag the slider to see how each snapshot embeds the held-out mouse: at step 0 (one update from random weights) the points are a shapeless cloud; within a few hundred steps, supported rears pull into their own cluster. Training loss (gray) and the loss on the held-out mouse (amber) fall together, and the held-out F1 (teal) climbs with them. The demo above uses the model at step 400.</p>
+            <div class="p2a-learn-ctrl">
+              <button type="button" class="p2a-play" data-learn-play aria-label="Play">▶</button>
+              <input type="range" min="0" max="4" value="4" step="1" data-learn-step aria-label="Training step">
+              <b data-learn-label>step 400</b>
+            </div>
+            <canvas class="p2a-learn-chart" data-learn-chart role="img" aria-label="Training loss, held-out loss and held-out macro F1 against training step"></canvas>
+            <ul class="p2a-legend inline" data-learn-legend></ul>
+          </div>
+          <div class="p2a-learn-emb"><canvas data-learn-emb role="img" aria-label="Embedding of the held-out mouse at the selected training step"></canvas><span class="p2a-learn-f1" data-learn-f1></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight" id="how">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow reveal">How it works</span><h2 class="reveal">Three steps, three libraries.</h2></div></div>
+        <div class="p2a-steps reveal">
+          <article>
+            <b>1</b><h3>Track with DeepLabCut</h3>
+            <p>Body points in every frame, at 25 frames per second. This demo uses the DeepLabCut tracking published with the dataset (13 points). For a new top-view video, the pretrained SuperAnimal-TopViewMouse model gives keypoints with no labeling or training. We align each pose to the body axis, scale it by body length, and add the distance to the arena walls.</p>
+<pre class="p2a-code"><code>import deeplabcut
+deeplabcut.video_inference_superanimal(
+    ["my_mouse.mp4"], "superanimal_topviewmouse",
+    model_name="hrnet_w32",
+    detector_name="fasterrcnn_mobilenet_v3_large_fpn")</code></pre>
+          </article>
+          <article>
+            <b>2</b><h3>Embed with CEBRA</h3>
+            <p>A convolutional encoder sees a short window of poses (0.4 s) and maps it to a point on a 3D sphere. Contrastive learning pulls together frames that share an action label (CEBRA-Behavior). A small neural network then reads 1.2 s of the embedding and gives the probability of each action.</p>
+<pre class="p2a-code"><code>import cebra
+model = cebra.CEBRA(model_architecture="offset10-model",
+                    output_dimension=3, conditional="time_delta",
+                    temperature_mode="constant", temperature=1.0,
+                    batch_size=4096, max_iterations=400)
+model.fit(poses, actions)   # CEBRA-Behavior
+embedding = model.transform(poses)
+# decoder: MLP over 31-frame windows of the embedding</code></pre>
+          </article>
+          <article>
+            <b>3</b><h3>Run anywhere with ExecuTorch</h3>
+            <p>The trained encoder is exported once and runs in the browser on WebGPU, with a WebAssembly fallback on the CPU.</p>
+<pre class="p2a-code"><code>ep = torch.export.export(encoder, (windows,))
+pte = to_edge_transform_and_lower(
+    ep, partitioner=[WebGPUPartitioner()]).to_executorch()</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight" id="data">
+      <div class="container">
+        <div class="info-card reveal">
+          <h3>Data &amp; credits</h3>
+          <ul class="p2a-credits">
+            <li>Videos, DeepLabCut tracking and behavior ratings: Sturman, von Ziegler <i>et al.</i> (2020), <a href="https://doi.org/10.1038/s41386-020-0776-y" target="_blank" rel="noopener">Neuropsychopharmacology</a>. Videos on <a href="https://zenodo.org/records/3608658" target="_blank" rel="noopener">Zenodo</a> (CC BY 4.0); tracking and ratings in <a href="https://github.com/ETHZ-INS/DLCAnalyzer" target="_blank" rel="noopener">DLCAnalyzer</a> (GPL-3.0). We use the 20 open-field sessions rated by three raters, and show a cropped excerpt of OFT_39.</li>
+            <li>SuperAnimal-TopViewMouse: Ye <i>et al.</i> (2024), <a href="https://doi.org/10.1038/s41467-024-48792-2" target="_blank" rel="noopener">Nature Communications</a>. The arena features and the 31-frame decoder follow that paper's open-field analysis.</li>
+            <li>CEBRA: Schneider, Lee &amp; Mathis (2023), <a href="https://www.nature.com/articles/s41586-023-06031-6" target="_blank" rel="noopener">Nature</a> · <a href="https://cebra.ai" target="_blank" rel="noopener">cebra.ai</a></li>
+            <li>DeepLabCut: Mathis <i>et al.</i> (2018), <a href="https://www.nature.com/articles/s41593-018-0209-y" target="_blank" rel="noopener">Nature Neuroscience</a> · <a href="deeplabcut.html">DeepLabCut page</a></li>
+            <li>ExecuTorch WebGPU and Wasm runtime: <a href="https://github.com/pytorch/executorch" target="_blank" rel="noopener">pytorch/executorch</a> v1.6.0 (BSD license).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/dlc-cebra.js"></script>

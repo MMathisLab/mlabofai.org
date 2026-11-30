@@ -9,6 +9,7 @@ pages={
  'news.html':('News · M-Lab of Adaptive Intelligence','News from the M-Lab of Adaptive Intelligence: papers, awards, grants and people since 2017.','news.html'),
  'join.html':('Join us · M-Lab of Adaptive Intelligence','Open positions at the M-Lab of Adaptive Intelligence at EPFL: PhD, postdoc, engineering, master\'s and internship opportunities.','join.html'),
  'software.html':('Software · M-Lab of Adaptive Intelligence','Open-source software from the M-Lab of Adaptive Intelligence at EPFL: DeepLabCut, CEBRA, LLaVAction, AmadeusGPT, FMPose3D, CellSeg3D and more.','software.html'),
+ 'dlc-cebra.html':('From video to action · DeepLabCut × CEBRA · M-Lab of Adaptive Intelligence','An interactive demo: DeepLabCut keypoints, a CEBRA embedding and a soft, hierarchical ethogram of a mouse in an open field, with the CEBRA encoder running in your browser via ExecuTorch.','dlc-cebra.html'),
  'musbiomaus.html':('MusBioMaus · M-Lab of Adaptive Intelligence','MusBioMaus: a neuro-musculoskeletal model of the mouse arm, from CT scans and muscles to a spiking neural network controller. From the M-Lab of Adaptive Intelligence at EPFL.','musbiomaus.html'),
  'deeplabcut.html':('DeepLabCut · M-Lab of Adaptive Intelligence','DeepLabCut: markerless 2D and 3D pose estimation for any species, with the SuperAnimal Model Zoo. Open source, from the M-Lab of Adaptive Intelligence at EPFL.','deeplabcut.html'),
  '404.html':('Page not found · M-Lab of Adaptive Intelligence','Page not found.','404.html'),
@@ -22,13 +23,13 @@ for k,(n,d) in AREAS.items():
     pages[f'research-{k}.html']=(f'{n} · Research · M-Lab of Adaptive Intelligence',f'{n} at the M-Lab of Adaptive Intelligence, EPFL: {d}. People, key projects and papers.',f'research-{k}.html')
 
 # Per-page share images (default: the overview figure in head.html)
-OGIMG={'musbiomaus.html':'assets/img/musbiomaus/og.jpg','deeplabcut.html':'assets/img/dlc/og.jpg'}
+OGIMG={'musbiomaus.html':'assets/img/musbiomaus/og.jpg','deeplabcut.html':'assets/img/dlc/og.jpg','dlc-cebra.html':'assets/img/dlc-cebra/og.jpg'}
 
 # Cache-busting: tag CSS/JS links with a short hash of their contents so browsers
 # pick up new versions right after a push (GitHub Pages caches files for 10 minutes).
 import hashlib, glob
 def _v(f): return hashlib.md5(open(ROOT+'/'+f,'rb').read()).hexdigest()[:8]
-VER={f:_v(f) for f in ['assets/css/style.css','assets/js/data.js','assets/js/main.js','assets/css/dlc-interactive.css','assets/js/dlc-interactive.js','assets/css/musbiomaus.css','assets/js/musbiomaus.js','assets/js/musbiomaus-demo.js','assets/js/musbiomaus-bones.js']}
+VER={f:_v(f) for f in ['assets/css/style.css','assets/js/data.js','assets/js/main.js','assets/css/dlc-interactive.css','assets/js/dlc-interactive.js','assets/css/musbiomaus.css','assets/js/musbiomaus.js','assets/js/musbiomaus-demo.js','assets/js/musbiomaus-bones.js','assets/css/dlc-cebra.css','assets/js/dlc-cebra.js']}
 def bust(html):
     for f,v in VER.items():
         html=re.sub(r'(["\'])(/?)'+re.escape(f)+r'(\?v=[0-9a-f]+)?(["\'])', lambda m: m.group(1)+m.group(2)+f+'?v='+v+m.group(4), html)
