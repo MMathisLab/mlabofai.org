@@ -151,17 +151,19 @@
     var sx = w / D.crop[0], sy = h / D.crop[1], K = D.body.length, base = f * K * 2;
     var P = function (j) { return [D.kpA[base + j * 2] / 10 * sx, D.kpA[base + j * 2 + 1] / 10 * sy]; };
     var lab = D.ratersA[D.start + f], ok = function (j) { return !D.likA || D.likA[f * K + j]; };
+    // keypoints take the color of the current action (as the label and motion primitives do); rater
+    // class 0 lumps locomote and pause together, so it cannot color them
+    var m = curM(), best = 0; for (var k = 1; k < 5; k++) if (m.acts[k][f] > m.acts[best][f]) best = k;
     ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = 1.6 * dpr; ctx.lineCap = "round";
     D.edges.forEach(function (e) { if (!ok(e[0]) || !ok(e[1])) return; var a = P(e[0]), b = P(e[1]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); });
     for (var j = 0; j < K; j++) {
       if (!ok(j)) continue;
       var p = P(j);
-      ctx.fillStyle = COLORS[lab === 0 ? 1 : lab]; ctx.globalAlpha = 0.95;
+      ctx.fillStyle = ACT[best][1]; ctx.globalAlpha = 0.95;
       ctx.beginPath(); ctx.arc(p[0], p[1], 3.2 * dpr, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
     $("[data-p2a-time]", root).textContent = (f / D.fps).toFixed(1) + " s";
-    var m = curM(), best = 0; for (var k = 1; k < 5; k++) if (m.acts[k][f] > m.acts[best][f]) best = k;
     var cnt = 0; for (var r = 0; r < 3; r++) if (D.votesA[r * D.n + f] === lab) cnt++;
     $("[data-p2a-now]", root).innerHTML = "<i style='background:" + ACT[best][1] + "'></i>" + ACT[best][0] + " " + Math.round(m.acts[best][f] * 100) + "% · raters: " + CLASS_LABELS[lab].split(" (")[0] + " (" + cnt + "/3)";
   }
