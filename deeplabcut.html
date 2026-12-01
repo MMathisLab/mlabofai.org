@@ -373,9 +373,10 @@ deeplabcut.stitch_tracklets(config, [&quot;videos/pair.mp4&quot;])</code></pre>
             <pre><code>import deeplabcut
 
 # a conditional top-down (CTD) model, e.g. ctd_coam_w32
-deeplabcut.create_training_dataset(config, net_type=&quot;ctd_coam_w32&quot;)
-deeplabcut.train_network(config)
-deeplabcut.analyze_videos(config, [&quot;videos/crowd.mp4&quot;], ctd_tracking=True)
+# condition on trained bottom-up shuffle 1, last snapshot (-1)
+deeplabcut.create_training_dataset(config, Shuffles=[2], net_type=&quot;ctd_coam_w32&quot;, ctd_conditions=(1, -1))
+deeplabcut.train_network(config, shuffle=2)
+deeplabcut.analyze_videos(config, [&quot;videos/crowd.mp4&quot;], shuffle=2, ctd_tracking=True)
 # full setup: examples/COLAB/COLAB_BUCTD_and_CTD_tracking.ipynb</code></pre>
           </div>
         </article>
@@ -631,7 +632,7 @@ results = deeplabcut.video_inference_superanimal(
       </div>
     </section>
   </main>
-  <script src="assets/js/dlc-interactive.js?v=3e8543b3"></script>
+  <script src="assets/js/dlc-interactive.js?v=b7652d44"></script>
 
 
   <footer class="site-footer">
