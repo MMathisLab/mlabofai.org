@@ -483,7 +483,7 @@
       if (!A.d3) return ask("Do you need 3D? With several synchronized cameras, DeepLabCut triangulates your keypoints. With a single camera, FMPose3D lifts 2D keypoints to 3D.", [["d3:no", "No, 2D is fine"], ["d3:multi", "Yes, with 2+ synchronized cameras"], ["d3:one", "Yes, from a single camera"]]);
       var rec = A.n === "1" ? (A.rt === "yes" ? "single" : "single") : A.n === "apart" ? (A.rt === "yes" ? "rtmpose" : "topdown") : "buctd";
       var r = REC[rec], extra = [];
-      if (A.n !== "1") extra.push(A.id === "yes" ? "Your animals look different: set identity: True in config.yaml and label each individual consistently. DeepLabCut can then use identity for assembly and tracking." : "Your animals look alike: keep identity: False. DeepLabCut links them over time with tracking.");
+      if (A.n !== "1") extra.push(A.id === "yes" ? "Keep identity: False in config.yaml: this model does not support identity prediction." :"Your animals look alike: keep identity: False. DeepLabCut links them over time with tracking.");
       if (A.n === "1") extra.push("Want more precision? Compare against hrnet_w32.");
       if (A.rt === "yes") extra.push("For real time, export the trained model with deeplabcut.export_model(config) and run it with DeepLabCut-Live! (within 15 ms at more than 100 FPS on suitable hardware, Kane et al., 2020).");
       if (A.d3 === "multi") extra.push("For 3D with several cameras, create a 3D project, calibrate the cameras and triangulate (deeplabcut.create_new_project_3d, calibrate_cameras, triangulate).");
