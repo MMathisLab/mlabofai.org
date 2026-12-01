@@ -395,7 +395,7 @@
     dekr: { t: "Multi-animal, bottom-up regression", d: "DEKR regresses each animal's keypoints from its center. Powerful for multi-animal data, but heavy (slow).", b: ["input", "bb_hrnet", "head_dekr", "out_kp", "out_ind"], net: "dekr_w32",
       code: 'deeplabcut.create_training_dataset(config, net_type="dekr_w32")\ndeeplabcut.train_network(config)\ndeeplabcut.analyze_videos(config, videos)' },
     buctd: { t: "Crowded scenes", d: "BUCTD (Zhou, Stoffl et al., ICCV 2023): a bottom-up model's predictions condition a top-down model, which resolves ambiguity when animals overlap. It can also track inside the model.", b: ["input", "cond", "bb_coam", "head_hm", "out_kp", "out_ind", "out_ids"], net: "ctd_coam_w32",
-      code: 'deeplabcut.create_training_dataset(config, net_type="ctd_coam_w32")\ndeeplabcut.train_network(config)\ndeeplabcut.analyze_videos(config, videos, ctd_tracking=True)\n# setting up conditions: examples/COLAB/COLAB_BUCTD_and_CTD_tracking.ipynb' },
+      code: '# condition on trained bottom-up shuffle 1, last snapshot (-1)\ndeeplabcut.create_training_dataset(config, Shuffles=[2], net_type="ctd_coam_w32", ctd_conditions=(1, -1))\ndeeplabcut.train_network(config, shuffle=2)\ndeeplabcut.analyze_videos(config, videos, shuffle=2, ctd_tracking=True)\n# setting up conditions: examples/COLAB/COLAB_BUCTD_and_CTD_tracking.ipynb' },
     rtmpose: { t: "Fast top-down", d: "RTMPose: a CSPNeXt backbone with a SimCC head, paired with a detector.", b: ["input", "det_frcnn", "det_ssd", "bb_csp", "head_simcc", "out_kp", "out_ind"], net: "rtmpose_s",
       code: 'deeplabcut.create_training_dataset(config, net_type="rtmpose_s")\ndeeplabcut.train_network(config)\ndeeplabcut.analyze_videos(config, videos)' },
     tokenpose: { t: "Transformer", d: "AnimalTokenPose (used in the SuperAnimal paper): an HRNet backbone, a transformer neck with keypoint tokens and a transformer head.", b: ["input", "bb_hrnet", "neck_tr", "head_tr", "out_kp"], net: "animaltokenpose_base",
@@ -483,7 +483,7 @@
       if (!A.d3) return ask("Do you need 3D? With several synchronized cameras, DeepLabCut triangulates your keypoints. With a single camera, FMPose3D lifts 2D keypoints to 3D.", [["d3:no", "No, 2D is fine"], ["d3:multi", "Yes, with 2+ synchronized cameras"], ["d3:one", "Yes, from a single camera"]]);
       var rec = A.n === "1" ? (A.rt === "yes" ? "single" : "single") : A.n === "apart" ? (A.rt === "yes" ? "rtmpose" : "topdown") : "buctd";
       var r = REC[rec], extra = [];
-      if (A.n !== "1") extra.push(A.id === "yes" ? "Your animals look different: set identity: True in config.yaml and label each individual consistently. DeepLabCut can then use identity for assembly and tracking." : "Your animals look alike: keep identity: False. DeepLabCut links them over time with tracking.");
+      if (A.n !== "1") extra.push(A.id === "yes" ? "Keep identity: False in config.yaml: this model does not support identity prediction." :"Your animals look alike: keep identity: False. DeepLabCut links them over time with tracking.");
       if (A.n === "1") extra.push("Want more precision? Compare against hrnet_w32.");
       if (A.rt === "yes") extra.push("For real time, export the trained model with deeplabcut.export_model(config) and run it with DeepLabCut-Live! (within 15 ms at more than 100 FPS on suitable hardware, Kane et al., 2020).");
       if (A.d3 === "multi") extra.push("For 3D with several cameras, create a 3D project, calibrate the cameras and triangulate (deeplabcut.create_new_project_3d, calibrate_cameras, triangulate).");
