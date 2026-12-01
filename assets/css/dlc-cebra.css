@@ -98,7 +98,8 @@ details.p2a-fine p { margin: 6px 0 0; font-size: .8rem; color: var(--muted); max
 .p2a-learn-emb { position: relative; aspect-ratio: 1; border-radius: 18px; border: 1px solid var(--line); background: radial-gradient(110% 85% at 50% 40%, #16122c 0%, #07060c 72%); overflow: hidden; }
 .p2a-learn-emb canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .p2a-learn-f1 { position: absolute; left: 14px; top: 12px; font-size: .82rem; color: #e8e6f3; font-variant-numeric: tabular-nums; }
-#demo, #browser, #labels, #learn, #how, #data { scroll-margin-top: 84px; }
+#code .p2a-code { margin: 16px 0 0; max-width: 520px; }
+#demo, #browser, #labels, #learn, #how, #code, #data { scroll-margin-top: 84px; }
 
 @media (max-width: 960px) {
   .p2a-grid, .p2a-run, .p2a-learn { grid-template-columns: minmax(0, 1fr); }

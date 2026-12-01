@@ -74,7 +74,7 @@
     </nav>
   </header>
 
-    <link rel="stylesheet" href="assets/css/dlc-cebra.css?v=7e5a1518">
+    <link rel="stylesheet" href="assets/css/dlc-cebra.css?v=ea04e788">
   <main id="main">
     <section class="page-hero p2a-hero">
       <div class="container">
@@ -86,7 +86,7 @@
           <a class="btn" href="https://cebra.ai" target="_blank" rel="noopener">CEBRA <span class="arrow">↗</span></a>
           <a class="btn" href="deeplabcut.html">DeepLabCut</a>
         </div>
-        <nav class="jump-links" aria-label="On this page"><a href="#demo">Demo</a><a href="#browser">Run it in your browser</a><a href="#learn">Watch it learn</a><a href="#how">How it works</a><a href="#data">Data &amp; credits</a></nav>
+        <nav class="jump-links" aria-label="On this page"><a href="#demo">Demo</a><a href="#browser">Run it in your browser</a><a href="#learn">Watch it learn</a><a href="#how">How it works</a><a href="#code">Run it yourself</a><a href="#data">Data &amp; credits</a></nav>
       </div>
     </section>
 
@@ -218,6 +218,19 @@ embedding = model.transform(poses)
 pte = to_edge_transform_and_lower(
     ep, partitioner=[WebGPUPartitioner()]).to_executorch()</code></pre>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight" id="code">
+      <div class="container">
+        <div class="cta reveal">
+          <span class="eyebrow">Run it yourself</span>
+          <h2>One script, from download to ethogram.</h2>
+          <p class="lede">Download the data, clean the DeepLabCut keypoints, train CEBRA with snapshots, decode actions and draw the hierarchical ethogram on your own computer. It takes a few minutes on a laptop CPU, after a download of about 260 MB.</p>
+<pre class="p2a-code"><code>pip install -r requirements.txt
+python dlc_cebra_demo.py --video</code></pre>
+          <div class="btn-row mt-24"><a class="btn btn-primary" href="assets/code/dlc-cebra-demo.zip" download>Download the script (.zip, 12 KB) <span class="arrow">↓</span></a></div>
         </div>
       </div>
     </section>
