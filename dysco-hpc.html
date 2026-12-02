@@ -74,7 +74,7 @@
     </nav>
   </header>
 
-    <link rel="stylesheet" href="assets/css/dysco-hpc.css?v=7bc11069">
+    <link rel="stylesheet" href="assets/css/dysco-hpc.css?v=53f1a56a">
   <main id="main">
     <section class="page-hero dh-hero">
       <div class="container">
@@ -82,11 +82,55 @@
         <h1>The equations of a place-cell population.</h1>
         <p class="lede">A rat runs back and forth on a 1.6 m track while we record 120 neurons in its hippocampus. DYSCO learns a low-dimensional state from the spikes, and a differential equation for how that state moves. Distilled to its two largest terms, the equation is a harmonic oscillator: each lap is one turn of a loop in neural state space.</p>
         <div class="btn-row mt-40">
-          <a class="btn btn-primary" href="#demo">Explore the demo</a>
+          <a class="btn btn-primary" href="#embedding">Explore the demo</a>
           <a class="btn" href="https://adaptivemotorcontrollab.github.io/dysco/" target="_blank" rel="noopener">DYSCO <span class="arrow">↗</span></a>
           <a class="btn" href="https://cebra.ai" target="_blank" rel="noopener">CEBRA <span class="arrow">↗</span></a>
         </div>
-        <nav class="jump-links" aria-label="On this page"><a href="#demo">Demo</a><a href="#equations">The equations</a><a href="#playground">Play with the equations</a><a href="#how">How it works</a><a href="#data">Data &amp; credits</a></nav>
+        <nav class="jump-links" aria-label="On this page"><a href="#embedding">From embedding to equations</a><a href="#demo">Demo</a><a href="#equations">The equations</a><a href="#playground">Play with the equations</a><a href="#how">How it works</a><a href="#data">Data &amp; credits</a></nav>
+      </div>
+    </section>
+
+    <section class="section tight" id="embedding">
+      <div class="container">
+        <div class="dh dh-emb reveal" data-dhe>
+          <div class="dh-head">
+            <div>
+              <span class="eyebrow">From embedding to equations</span>
+              <h2>CEBRA embedding + DYSCO equations</h2>
+              <p class="muted">Each dot is one 25 ms moment from the training laps, placed by the learned latent and colored by the rat's position on the track. Drag any plot to turn it.</p>
+            </div>
+          </div>
+          <ol class="dhe-row">
+            <li class="dhe-card">
+              <div class="dhe-fig"><canvas data-dhe-c="0" role="img" aria-label="The learned 3D latent, a ring of points ordered by the rat's position"></canvas></div>
+              <h3><b>1</b>CEBRA embedding</h3>
+              <p>DYSCO's encoder is a CEBRA model. It maps the spikes around each moment to a point in 3D. Stretches of activity from nearby track positions are pulled together, so the points form a ring ordered by position.</p>
+            </li>
+            <li class="dhe-card">
+              <div class="dhe-fig"><canvas data-dhe-c="1" role="img" aria-label="The same latent with white streaks following the learned equations"></canvas></div>
+              <h3><b>2</b>DYSCO equations</h3>
+              <p>DYSCO also learns how the point moves, dz/dt = f(z): a cubic polynomial with 20 terms for each coordinate, 60 in all, trained so that following f predicts the encoded states that come next. The streaks follow f in real time.</p>
+            </li>
+            <li class="dhe-card">
+              <div class="dhe-fig"><canvas data-dhe-c="2" role="img" aria-label="The latent moving back and forth between its learned coordinates and the standard frame"></canvas></div>
+              <h3><b>3</b>Line up the axes</h3>
+              <p>The latent is only defined up to a change of coordinates, so we center it, rotate it to its principal axes and scale them to unit variance. Same points, same flow: y₁ now mostly reads position, y₀ velocity.</p>
+            </li>
+            <li class="dhe-card">
+              <div class="dhe-fig"><canvas data-dhe-c="3" role="img" aria-label="The standard frame with the flow of the pruned equations, a rotation"></canvas></div>
+              <h3><b>4</b>Prune</h3>
+              <p>Most terms are now small. Dropping them and refitting the rest leaves 8, then 4, then 2 terms. Two terms make a rotation: a harmonic oscillator.</p>
+              <div class="dh-seg" role="group" aria-label="Number of terms in the flow">
+                <button type="button" data-dhe-set="60">60</button><button type="button" data-dhe-set="8">8</button><button type="button" data-dhe-set="4">4</button><button type="button" data-dhe-set="2" class="on">2 terms</button>
+              </div>
+              <div class="dh-eq" data-dhe-eq aria-live="polite"></div>
+            </li>
+          </ol>
+          <ul class="dh-legend">
+            <li><i class="dhe-ramp" aria-hidden="true"></i>Position on the track, 0 → 1.6 m</li>
+            <li><i class="bar" style="background:#fff"></i>Flow of the equations, in real time</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -276,7 +320,7 @@ print(*model.equations(), sep="\n")</code></pre>
       </div>
     </section>
   </main>
-  <script src="assets/js/dysco-hpc.js?v=82838810"></script>
+  <script src="assets/js/dysco-hpc.js?v=c54826cb"></script>
 
 
   <footer class="site-footer">

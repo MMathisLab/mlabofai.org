@@ -105,3 +105,21 @@
 }
 
 .dhp-phase-panel .dh-axis-y { top: 62%; }
+
+/* from embedding to equations */
+.dh-emb .eyebrow { display: block; margin-bottom: 6px; }
+.dhe-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: none; }
+.dhe-card { position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.dhe-card canvas { width: 100%; aspect-ratio: 1 / 1; display: block; border-radius: 18px; border: 1px solid var(--line); background: radial-gradient(110% 85% at 50% 40%, #16122c 0%, #07060c 72%); cursor: grab; touch-action: none; }
+.dhe-card canvas:active { cursor: grabbing; }
+.dhe-fig { position: relative; }
+.dhe-card:not(:last-child) .dhe-fig::after { content: "→"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: #a9a5bd; font-size: 1rem; pointer-events: none; }
+.dhe-card h3 { margin: 4px 0 0; font-size: .98rem; display: flex; align-items: center; gap: 8px; }
+.dhe-card h3 b { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .76rem; color: #fff; background: var(--grad); flex: none; }
+.dhe-card p { margin: 0; font-size: .82rem; line-height: 1.55; color: var(--muted); }
+.dhe-card .dh-seg button { padding: 4px 10px; }
+.dhe-card .dh-eq { font-size: .84rem; line-height: 1.6; }
+.dhe-ramp { width: 46px; height: 8px; border-radius: 4px; display: inline-block; background: linear-gradient(90deg, #440154, #3b528b, #21918c, #5ec962, #fde725); }
+.dhe-eqnote { margin: 2px 0 0; font-size: .78rem; }
+@media (max-width: 1080px) { .dhe-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; } .dhe-card .dhe-fig::after { display: none; } }
+@media (max-width: 560px) { .dhe-row { grid-template-columns: 1fr; } }

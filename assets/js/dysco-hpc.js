@@ -458,3 +458,204 @@
   }
   window.addEventListener("resize", function () { P.last = 0; });
 })();
+
+/* CEBRA embedding + DYSCO equations: four views of one latent, side by side. */
+(function () {
+  "use strict";
+  var root = document.querySelector("[data-dhe]");
+  if (!root) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var D = null, TERMS = null, TY = null, TP = null, COL = null, B = null, N = 0, PICK = "2", visible = false, last = 0, clock = 0;
+  var SUB = "₀₁₂";
+  function b64(s, T) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new T(u.buffer); }
+  var VIR = [[68, 1, 84], [59, 82, 139], [33, 145, 140], [94, 201, 98], [253, 231, 37]];
+  function vir(t) { t = Math.max(0, Math.min(1, t)) * 4; var i = Math.min(3, Math.floor(t)), f = t - i, a = VIR[i], b = VIR[i + 1];
+    return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * f) + "," + Math.round(a[1] + (b[1] - a[1]) * f) + "," + Math.round(a[2] + (b[2] - a[2]) * f) + ")"; }
+  function field(coef, y, out) {
+    out[0] = out[1] = out[2] = 0;
+    for (var t = 0; t < TERMS.length; t++) {
+      var m = 1, ix = TERMS[t];
+      for (var q = 0; q < ix.length; q++) m *= y[ix[q]];
+      for (var j = 0; j < 3; j++) { var c = coef[j][t]; if (c) out[j] += c * m; }
+    }
+    return out;
+  }
+  var k1 = [0, 0, 0], k2 = [0, 0, 0], k3 = [0, 0, 0], k4 = [0, 0, 0], tmp = [0, 0, 0];
+  function rk4(coef, y, dt) {
+    field(coef, y, k1);
+    for (var i = 0; i < 3; i++) tmp[i] = y[i] + dt / 2 * k1[i]; field(coef, tmp, k2);
+    for (i = 0; i < 3; i++) tmp[i] = y[i] + dt / 2 * k2[i]; field(coef, tmp, k3);
+    for (i = 0; i < 3; i++) tmp[i] = y[i] + dt * k3[i]; field(coef, tmp, k4);
+    for (i = 0; i < 3; i++) y[i] += dt / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+  }
+  function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+  function wrap(a) { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
+  function inv3(m) {
+    var a = m[0][0], b = m[0][1], c = m[0][2], d = m[1][0], e = m[1][1], f = m[1][2], g = m[2][0], h = m[2][1], i = m[2][2];
+    var A = e * i - f * h, Bq = -(d * i - f * g), C = d * h - e * g, det = a * A + b * Bq + c * C;
+    return [[A / det, -(b * i - c * h) / det, (b * f - c * e) / det], [Bq / det, (a * i - c * g) / det, -(a * f - c * d) / det], [C / det, -(a * h - b * g) / det, (a * e - b * d) / det]];
+  }
+  var BASE = { yaw: 0.6, pitch: -0.35 };
+
+  // one panel: t = 0 shows the latent as learned (centred, one overall scale), t = 1 the standard frame y
+  function Panel(cv, cfg) {
+    var P = { cv: cv, ctx: cv.getContext("2d"), cfg: cfg, t: cfg.t, yaw: cfg.t ? 0 : BASE.yaw, pitch: cfg.t ? 0 : BASE.pitch, off: 0, dragT: -1e9, parts: [], order: null, scr: null };
+    if (cfg.flow) for (var n = 0; n < 150; n++) { var q = {}; spawn(q); q.age = Math.random() * q.life; P.parts.push(q); }
+    var drag = null;
+    cv.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      P.off += (e.clientX - drag.x) * 0.01; P.pitchOff = Math.max(-1.4, Math.min(1.4, (P.pitchOff || 0) + (e.clientY - drag.y) * 0.01));
+      drag.x = e.clientX; drag.y = e.clientY; P.dragT = performance.now();
+      if (!visible || reduce) { pose(P); draw(P); }
+    });
+    cv.addEventListener("pointerup", function () { drag = null; });
+    cv.addEventListener("pointercancel", function () { drag = null; });
+    return P;
+  }
+  function spawn(p) {
+    var i = Math.floor(Math.random() * N);
+    p.y = [TY[i * 3] + (Math.random() - .5) * .1, TY[i * 3 + 1] + (Math.random() - .5) * .1, TY[i * 3 + 2] + (Math.random() - .5) * .1];
+    p.trail = [p.y.slice()]; p.tt = []; p.life = 0.8 + Math.random() * 1.4; p.age = 0;
+  }
+  function coefOf(P) { return D.sets[P.cfg.prune ? PICK : "60"].coef; }
+  function advance(P, dt) {
+    var coef = coefOf(P);
+    for (var n = 0; n < P.parts.length; n++) {
+      var p = P.parts[n];
+      p.age += dt; rk4(coef, p.y, dt);
+      if (p.age > p.life || !isFinite(p.y[0]) || p.y[0] * p.y[0] + p.y[1] * p.y[1] + p.y[2] * p.y[2] > 12) { spawn(p); continue; }   // the field is learned only near the data
+      p.trail.push(p.y.slice()); p.tt.push(dt);
+      var s = 0; for (var k = 0; k < p.tt.length; k++) s += p.tt[k];
+      while (p.trail.length > 2 && s > 0.2) { s -= p.tt.shift(); p.trail.shift(); }
+    }
+  }
+  function staticTrails(P) {
+    var coef = coefOf(P);
+    P.parts.forEach(function (p, n) {
+      var i = (n * 9973) % N, y = [TY[i * 3], TY[i * 3 + 1], TY[i * 3 + 2]], tr = [y.slice()];
+      for (var s = 0; s < 8; s++) { rk4(coef, y, 0.025); if (y[0] * y[0] + y[1] * y[1] > 12) break; tr.push(y.slice()); }
+      p.trail = tr; p.age = 1; p.life = 2;
+    });
+  }
+  // camera and frame for this moment
+  function pose(P) {
+    var c = P.cfg, po = P.pitchOff || 0;
+    if (c.morph && !reduce) {
+      // hold the learned frame, morph to the standard frame, hold, morph back: 9 s loop
+      var u = (clock % 9) / 9, e = u < .2 ? 0 : u < .45 ? ease((u - .2) / .25) : u < .7 ? 1 : u < .95 ? 1 - ease((u - .7) / .25) : 0;
+      P.t = e; P.yaw = (BASE.yaw + P.off) * (1 - e); P.pitch = (BASE.pitch + po) * (1 - e);
+    } else if (c.t === 0) {
+      var sway = reduce ? 0 : 0.5 * Math.sin(clock * 0.35);
+      P.yaw = BASE.yaw + P.off + sway; P.pitch = BASE.pitch + po;
+    } else { P.yaw = P.off; P.pitch = po; }
+  }
+  function draw(P) {
+    var cv = P.cv, ctx = P.ctx, DPR = Math.min(window.devicePixelRatio || 1, 2);
+    var r = cv.getBoundingClientRect(), w = Math.max(1, Math.round(r.width * DPR)), h = Math.max(1, Math.round(r.height * DPR));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    var W = w, H = h, SC = Math.min(W, H) / 7.4, t = P.t;
+    var cyw = Math.cos(P.yaw), syw = Math.sin(P.yaw), cpt = Math.cos(P.pitch), spt = Math.sin(P.pitch);
+    var m = [0, 1, 2].map(function (i) { return [0, 1, 2].map(function (k) { return (1 - t) * B[i][k] + (i === k ? t : 0); }); });
+    function proj(y, out) {
+      var p0 = y[0] * m[0][0] + y[1] * m[1][0] + y[2] * m[2][0], p1 = y[0] * m[0][1] + y[1] * m[1][1] + y[2] * m[2][1], p2 = y[0] * m[0][2] + y[1] * m[1][2] + y[2] * m[2][2];
+      var X = p1, Y = p0, Z = p2, x1 = X * cyw + Z * syw, z1 = -X * syw + Z * cyw, y2 = Y * cpt - z1 * spt, z2 = Y * spt + z1 * cpt, f = 1 / (1 - 0.06 * z2);
+      out[0] = W / 2 + x1 * SC * f; out[1] = H / 2 - y2 * SC * f; out[2] = z2; return out;
+    }
+    ctx.clearRect(0, 0, W, H);
+    var labels = [], o = [0, 0, 0], o2 = [0, 0, 0], iv = inv3(m), names = t < 0.5 ? "z" : "y", note = t > 0.95 ? { 1: " ≈ position", 0: " ≈ velocity" } : {};
+    ctx.font = (10 * DPR) + "px Poppins, system-ui, sans-serif"; ctx.textBaseline = "middle";
+    for (var a = 0; a < 3; a++) {
+      var e = [iv[a][0] * 2.4, iv[a][1] * 2.4, iv[a][2] * 2.4];
+      proj([-e[0], -e[1], -e[2]], o); proj(e, o2);
+      ctx.strokeStyle = "rgba(255,255,255,.15)"; ctx.lineWidth = DPR; ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(o2[0], o2[1]); ctx.stroke();
+      if (Math.hypot(o2[0] - o[0], o2[1] - o[1]) > 30 * DPR) {
+        var lab = names + SUB[a] + (note[a] || ""), tw = ctx.measureText(lab).width;
+        labels.push([lab, Math.min(W - tw - 6 * DPR, Math.max(6 * DPR, o2[0] + 4 * DPR)), Math.max(10 * DPR, Math.min(H - 10 * DPR, o2[1])), tw]);
+      }
+    }
+    if (!P.scr) { P.scr = new Float32Array(N * 3); P.order = new Uint16Array(N); for (var i0 = 0; i0 < N; i0++) P.order[i0] = i0; }
+    var scr = P.scr, order = P.order, y = [0, 0, 0];
+    for (var i = 0; i < N; i++) { y[0] = TY[i * 3]; y[1] = TY[i * 3 + 1]; y[2] = TY[i * 3 + 2]; proj(y, o); scr[i * 3] = o[0]; scr[i * 3 + 1] = o[1]; scr[i * 3 + 2] = o[2]; }
+    Array.prototype.sort.call(order, function (p, q) { return scr[p * 3 + 2] - scr[q * 3 + 2]; });
+    var rad = 2.1 * DPR;
+    ctx.globalAlpha = P.cfg.flow ? 0.55 : 1; ctx.lineWidth = 0.7 * DPR; ctx.strokeStyle = "rgba(7,6,12,.85)";
+    for (var k = 0; k < N; k++) { var j = order[k]; ctx.fillStyle = COL[j]; ctx.beginPath(); ctx.arc(scr[j * 3], scr[j * 3 + 1], rad, 0, 6.283); ctx.fill(); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+    if (P.cfg.flow) {
+      ctx.lineCap = "round"; ctx.lineWidth = 1.3 * DPR;
+      P.parts.forEach(function (p) {
+        var tr = p.trail; if (tr.length < 2) return;
+        var fade = reduce ? 1 : Math.max(0, Math.min(1, p.age / 0.25, (p.life - p.age) / 0.25));
+        proj(tr[0], o);
+        for (var s = 1; s < tr.length; s++) {
+          proj(tr[s], o2);
+          ctx.strokeStyle = "rgba(255,255,255," + (fade * 0.9 * s / tr.length).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(o2[0], o2[1]); ctx.stroke();
+          o[0] = o2[0]; o[1] = o2[1];
+        }
+        ctx.fillStyle = "rgba(255,255,255," + fade.toFixed(3) + ")"; ctx.beginPath(); ctx.arc(o[0], o[1], 1.5 * DPR, 0, 6.283); ctx.fill();
+      });
+    }
+    labels.forEach(function (L) {           // axis labels on top, on a dark chip
+      ctx.fillStyle = "rgba(7,6,12,.72)"; ctx.fillRect(L[1] - 3 * DPR, L[2] - 7 * DPR, L[3] + 6 * DPR, 14 * DPR);
+      ctx.fillStyle = "#c9c6d9"; ctx.fillText(L[0], L[1], L[2]);
+    });
+  }
+
+  var PANELS = [];
+  function eqHTML(key) {
+    var s = D.sets[key], rows = [];
+    [1, 0, 2].forEach(function (j) {
+      var parts = [];
+      s.coef[j].forEach(function (c, t) {
+        if (!c) return;
+        var nm = D.terms[t], cnt = [0, 0, 0], out = [];
+        if (nm !== "1") nm.split("·").forEach(function (q) { cnt[+q.slice(1)]++; });
+        for (var i = 0; i < 3; i++) if (cnt[i]) out.push("y" + SUB[i] + (cnt[i] > 1 ? "<sup>" + cnt[i] + "</sup>" : ""));
+        parts.push("<span class='t'>" + (c < 0 ? "−" : (parts.length ? "+" : "")) + " " + Math.abs(c).toFixed(2) + (out.length ? " " + out.join(" ") : "") + "</span>");
+      });
+      if (j === 2 && !parts.length) return;
+      rows.push("<div><span class='lhs'>dy" + SUB[j] + "/dt =</span>" + (parts.length ? parts.join(" ") : "0") + "</div>");
+    });
+    return rows.join("") + "<p class='muted dhe-eqnote'>" + s.terms + " terms · matches the full field with R² " + s.field_r2.toFixed(2) + " on held-out states</p>";
+  }
+  function setPick(k) {
+    PICK = k;
+    root.querySelectorAll("[data-dhe-set]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-dhe-set") === k); });
+    root.querySelector("[data-dhe-eq]").innerHTML = eqHTML(k);
+    if (reduce) { staticTrails(PANELS[3]); draw(PANELS[3]); }
+  }
+  function frame(now) {
+    if (!visible) { last = 0; return; }
+    var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now; clock += dt;
+    PANELS.forEach(function (P) { pose(P); if (P.cfg.flow) advance(P, dt); draw(P); });
+    requestAnimationFrame(frame);
+  }
+  root.querySelectorAll("[data-dhe-set]").forEach(function (b) { b.addEventListener("click", function () { if (D) setPick(b.getAttribute("data-dhe-set")); }); });
+  window.addEventListener("resize", function () { if (D && (reduce || !visible)) PANELS.forEach(function (P) { pose(P); draw(P); }); });
+
+  fetch("assets/data/dysco-hpc/demo.json").then(function (r) { return r.json(); }).then(function (j) {
+    D = j; B = j.embed_B;
+    TERMS = j.terms.map(function (t) { return t === "1" ? [] : t.split("·").map(function (s) { return +s.slice(1); }); });
+    TY = Float32Array.from(b64(j.train_y, Int16Array), function (v) { return v / 1000; });
+    TP = Float32Array.from(b64(j.train_pos, Int16Array), function (v) { return v / 1000; });
+    N = TP.length; COL = []; for (var i = 0; i < N; i++) COL.push(vir(TP[i] / D.track_m));
+    // start about 35 degrees off face-on to the ring of the learned latent
+    var n = [B[0][1] * B[1][2] - B[0][2] * B[1][1], B[0][2] * B[1][0] - B[0][0] * B[1][2], B[0][0] * B[1][1] - B[0][1] * B[1][0]];
+    var X = n[1], Yw = n[0], Zw = n[2]; if (Zw < 0) { X = -X; Yw = -Yw; Zw = -Zw; }
+    var yaw = Math.atan2(-X, Zw), z1 = -X * Math.sin(yaw) + Zw * Math.cos(yaw), pitch = Math.atan2(Yw, z1);
+    BASE = { yaw: wrap(yaw + 0.45), pitch: Math.max(-1.2, Math.min(1.2, pitch - 0.3)) };
+    var cfgs = [{ t: 0 }, { t: 0, flow: true }, { t: 0, flow: true, morph: true }, { t: 1, flow: true, prune: true }];
+    root.querySelectorAll("[data-dhe-c]").forEach(function (cv) { var k = +cv.getAttribute("data-dhe-c"); PANELS[k] = Panel(cv, cfgs[k]); });
+    setPick("2");
+    if (reduce) PANELS.forEach(function (P) { if (P.cfg.morph) P.t = 1; if (P.cfg.flow) staticTrails(P); });
+    PANELS.forEach(function (P) { pose(P); draw(P); });
+    if ("IntersectionObserver" in window && !reduce) {
+      new IntersectionObserver(function (es) {
+        var v = es.some(function (e) { return e.isIntersecting; });
+        if (v && !visible) { visible = true; requestAnimationFrame(frame); } else if (!v) visible = false;
+      }, { threshold: 0.02 }).observe(root);
+    }
+  });
+})();
