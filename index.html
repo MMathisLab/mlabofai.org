@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=bbaf361b">
+  <link rel="stylesheet" href="assets/css/style.css?v=7434d152">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -179,7 +179,8 @@
           </div>
         </div>
         <div class="hl-tabs reveal" role="tablist" aria-label="Highlights">
-          <button role="tab" id="tab-dysco" aria-controls="hl-dysco" aria-selected="true">DYSCO</button>
+          <button role="tab" id="tab-footanchor" aria-controls="hl-footanchor" aria-selected="true">FootAnchor</button>
+          <button role="tab" id="tab-dysco" aria-controls="hl-dysco" aria-selected="false">DYSCO</button>
           <button role="tab" id="tab-fmpose3d" aria-controls="hl-fmpose3d" aria-selected="false">FMPose3D</button>
           <button role="tab" id="tab-musbiomaus" aria-controls="hl-musbiomaus" aria-selected="false">MusBioMaus</button>
           <button role="tab" id="tab-cebra" aria-controls="hl-cebra" aria-selected="false">CEBRA</button>
@@ -187,7 +188,21 @@
           <button role="tab" id="tab-psi" aria-controls="hl-psi" aria-selected="false">PSI</button>
         </div>
         <div class="hl-panels reveal">
-        <article class="highlight" id="hl-dysco" role="tabpanel" aria-labelledby="tab-dysco">
+        <article class="highlight hl-tall" id="hl-footanchor" role="tabpanel" aria-labelledby="tab-footanchor">
+          <div class="highlight-media hl-portrait">
+            <video class="hl-video" src="assets/video/footanchor-dark.mp4" poster="assets/video/footanchor-dark.jpg" data-src-light="assets/video/footanchor-light.mp4" data-poster-light="assets/video/footanchor-light.jpg" muted loop playsinline preload="none" aria-label="FootAnchor explainer: a dog crossing a car park and a road runner, each filmed by one moving camera, reconstructed online as metric 3D meshes; planted feet refine the camera's metric scale; EMDB-2 results with and without FootAnchor"></video>
+            <button class="hl-toggle" type="button" aria-label="Pause video"><span class="i-pause" aria-hidden="true"></span></button>
+          </div>
+          <div class="highlight-text">
+            <span class="badge" style="--accent:var(--teal)">arXiv · 2026</span>
+            <h3>FootAnchor</h3>
+            <p class="hl-tag">Footsteps set the scale of 3D motion from a moving camera.</p>
+            <p>A planted foot briefly stays put, so its motion relative to the camera must cancel the camera's own movement. FootAnchor turns each footfall into a closed-form estimate of metric scale and refines it online, using only the frames seen so far and no extra training. On EMDB-2 it cuts world-frame joint error by 31% and trajectory error by 41%, and it works for quadrupeds too.</p>
+            <p class="hl-authors">Ti Wang, Xiaohang Yu &amp; Mackenzie Weygandt Mathis†</p>
+            <div class="card-links" style="--accent:var(--teal)"><a href="https://arxiv.org/abs/2612.11369" target="_blank" rel="noopener">Paper ↗</a><a href="https://adaptivemotorcontrollab.github.io/FootAnchor/" target="_blank" rel="noopener">Project page ↗</a><a href="https://github.com/AdaptiveMotorControlLab/FootAnchor" target="_blank" rel="noopener">Code ↗</a></div>
+          </div>
+        </article>
+        <article class="highlight" id="hl-dysco" role="tabpanel" aria-labelledby="tab-dysco" hidden>
           <div class="highlight-media">
             <video class="hl-video" src="assets/video/dysco.mp4" poster="assets/video/dysco-poster.jpg" muted loop playsinline preload="none" aria-label="DYSCO video"></video>
             <button class="hl-toggle" type="button" aria-label="Pause video"><span class="i-pause" aria-hidden="true"></span></button>
@@ -400,7 +415,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/data.js?v=928ed839"></script>
+  <script src="assets/js/data.js?v=c46041f2"></script>
   <script src="assets/js/main.js?v=7f225854"></script>
 </body>
 </html>

@@ -1199,3 +1199,11 @@ a.pillar-media { display: block; }
 .jump-links a { padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: .86rem; color: inherit; text-decoration: none; transition: border-color .2s, color .2s; }
 .jump-links a:hover, .jump-links a:focus-visible { border-color: var(--teal); color: var(--teal); }
 #updates, #talks, #life { scroll-margin-top: 84px; }
+
+/* Highlight with a portrait (4:5) video, e.g. FootAnchor: give the video more room and show it whole */
+.highlight.hl-tall { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.highlight-media.hl-portrait { aspect-ratio: 4 / 5; width: min(100%, 460px); justify-self: center; }
+.highlight-media.hl-portrait video { object-fit: contain; }
+:root[data-theme="light"] .highlight-media.hl-portrait { background: #faf8f6; }
+.highlight-media.hl-portrait .hl-toggle { top: 12px; bottom: auto; right: 12px; }
+@media (max-width: 960px) { .highlight.hl-tall { grid-template-columns: 1fr; } }
