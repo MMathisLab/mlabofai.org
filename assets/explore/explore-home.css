@@ -123,3 +123,12 @@
 [data-theme=light] #stage #d-let [data-v=m]:not([aria-pressed=true]){background:linear-gradient(90deg,#1268e6,#7a3cc8 45%,#b316ae);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 #research .kw{font-weight:500}
+
+#stage{--l1:#2dd4c4;--l2:#4c9bff;--l3:#7a6bff;--l4:#a855f7;--l5:#dd4df0;--l6:#ff4f93}[data-theme=light] #stage{--l1:#0b8a80;--l2:#1f63d6;--l3:#4f3fd8;--l4:#7c22ce;--l5:#a516b8;--l6:#cf1263}
+#stage .lvt{font-size:14px;min-height:22px}#stage .egg svg{display:block;width:100%;max-width:340px;margin:2px auto 0;overflow:visible}
+#stage .egg .w{fill:var(--k);opacity:.09}#stage .egg .a path{fill:none;stroke:var(--k);stroke-linecap:round}#stage .egg .a .h{fill:var(--k);stroke:none}
+#stage .egg .a{opacity:var(--o);transition:opacity .25s;pointer-events:none}#stage .egg.sel .a{opacity:.04}#stage .egg.sel .a.on{opacity:1}
+#stage .egg .n{cursor:pointer;outline:none}#stage .egg .n ellipse{fill:transparent;stroke:var(--k);transition:opacity .25s}#stage .egg .n .d{fill:var(--k)}#stage .egg .hit{fill:transparent}
+#stage .egg.sel .n:not(.on) ellipse{opacity:.18}#stage .egg .n.on ellipse{fill:color-mix(in srgb,var(--k) 25%,transparent)}
+#stage .egg text{font-size:13px;font-weight:500;fill:var(--ink)}#stage .egg .n.on text{font-weight:600;fill:var(--k)}#stage .egg .v{font-weight:600;font-size:15px}
+#stage .egg .n:focus-visible .d{stroke:var(--ink);stroke-width:3}
