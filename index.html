@@ -20,6 +20,7 @@
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=7434d152">
+  <link rel="stylesheet" href="assets/explore/explore-home.css?v=ab8a8b8d">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -76,16 +77,23 @@
 
   <main id="main">
     <!-- HERO -->
-    <section class="hero">
-      <canvas id="latent" aria-hidden="true"></canvas>
-      <div class="container hero-inner">
-        <h1>Adaptive intelligence, in <span class="t-violet">brains</span>, <span class="t-blue">bodies</span> and <span class="t-magenta">machines</span>.</h1>
-        <p class="lede">We study how brains and bodies adapt, and build AI that is robust to the unexpected and interpretable by design.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#research">Our research <span class="arrow">→</span></a>
-          <a class="btn" href="software.html">Open-source tools</a>
+    <section class="hero xh">
+      <div id="stage" data-embed aria-label="Explore M-Lab research in 3D">
+        <canvas id="gl" tabindex="0" aria-label="3D model. Drag or use the arrow keys to rotate."></canvas>
+        <div id="spots"></div>
+        <div id="intro">
+          <h1>Adaptive intelligence, in <span class="t-violet">brains</span>, <span class="t-blue">bodies</span> and <span class="t-magenta">machines</span>.</h1>
+          <p class="lede">We study how brains and bodies adapt, and build AI that is robust to the unexpected and interpretable by design.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#research">Our research <span class="arrow">→</span></a>
+            <a class="btn" href="software.html">Open-source tools</a>
+          </div>
+          <p class="hint">Drag to rotate. Pick a project to explore.</p>
         </div>
+        <nav id="stages" aria-label="Subject"><button data-s="human">Human</button><button data-s="mouse">Mouse</button><button data-s="machine">Machines</button></nav>
+        <aside id="panel" hidden aria-live="polite"></aside>
       </div>
+      <details class="xabout"><summary>About this model</summary><p>Demonstrations are schematic and labeled as such; findings link to their papers. Human mesh: MakeHuman (CC0). Arm and muscles: <a href="https://doi.org/10.1080/10255842.2014.916698">MoBL-ARMS, Saul et al., 2015</a>, with bone meshes from <a href="https://github.com/MyoHub/myo_sim">MyoHub myo_sim</a> (Apache 2.0). Mouse arm: M-Lab MusBioMaus. Human brain: FreeSurfer fsaverage5, Harvard-Oxford atlas, and cerebellar atlas by <a href="https://doi.org/10.1016/j.neuroimage.2009.01.045">Diedrichsen et al., 2009</a>. Mouse brain and cortical areas: Allen Mouse Brain Common Coordinate Framework (CCFv3), <a href="https://doi.org/10.1016/j.cell.2020.04.007">Wang et al., Cell 2020</a>. The mouse body was modeled for this page.</p></details>
       <div class="container hero-meta mono">
         <span>Led by <a class="pi-link" href="people.html#mackenzie">Prof. Mackenzie Weygandt Mathis</a></span>
         <span>Campus Biotech · Geneva <button class="glider-egg" type="button" aria-pressed="false" aria-label="Sugar gliders" title="Wheee!"><span class="glider-ico" aria-hidden="true"></span></button><button class="mice-egg" type="button" aria-pressed="false" aria-label="Mice on the move" title="Scurry!"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M3.2 15.6c0-3.5 3.3-6.3 7.6-6.3 2.5 0 4.6.8 6 2.1l2 .2c.5 0 .9.3 1.1.7l1.6 2.1c.4.5.1 1.2-.5 1.4l-2.6.7c-1 2-3.4 3.3-6.6 3.3H7c-2.1 0-3.8-1.6-3.8-4z"/><circle cx="15" cy="9.3" r="2.2"/><path d="M3.6 16.9c-1.9.4-2.6 1.9-1.8 3.1.9 1.3 3.2 1.3 4.6.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="18.2" cy="12.6" r=".55" class="eye"/></svg></button></span>
@@ -97,9 +105,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow reveal">Research</span>
-            <h2 class="reveal">Four arms, one goal.</h2>
-            <p class="lede reveal">Computer vision measures behavior, biomechanics models the body that produces it, neural dynamics asks how the brain controls the body and adapts, and machine learning gives us the methods. Robust, interpretable AI runs through all four themes.</p>
+            <h2 class="reveal">Research</h2>
+            <p class="lede reveal"><span class="kw t-teal">Computer vision</span> measures behavior, <span class="kw t-blue">biomechanics</span> models the body that produces it, <span class="kw t-violet">neural dynamics</span> asks how the brain controls the body and adapts, and <span class="kw t-magenta">machine learning</span> gives us the methods. Robust, interpretable AI runs through all four themes.</p>
           </div>
         </div>
 
@@ -417,5 +424,9 @@
 
   <script src="assets/js/data.js?v=c46041f2"></script>
   <script src="assets/js/main.js?v=7f225854"></script>
+  <script defer src="assets/explore/three.min.js?v=bc138621"></script>
+  <script defer src="assets/explore/models.js?v=f2c8ed73"></script>
+  <script defer src="assets/explore/arm.js?v=c722ae67"></script>
+  <script defer src="assets/explore/explore.js?v=166e26ec"></script>
 </body>
 </html>
