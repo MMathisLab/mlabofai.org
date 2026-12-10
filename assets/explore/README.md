@@ -6,6 +6,7 @@
 | `explore-home.css` | Its styles, scoped to `#stage`. Light theme at the bottom. |
 | `models.js` | Meshes and recorded data (human, mouse, brains, MusBioMaus replay, hippocampal embedding). Generated. |
 | `arm.js` | DeepDraw arm: bones, 25 muscle paths and spindle-like signals for m, a, e, s, plus the hand keypoints. Generated. |
+| `machines.js` | Data for the Machines demos: a tracked mouse on an elevated plus maze (AmadeusGPT examples, Apache 2.0) and cells from the CellSeg3D demo volume (IDR project 853). Generated. |
 | `three.min.js` | three.js r160 (MIT). |
 
 `index.html` loads them after `main.js`, with a `?v=` hash of each file; update the hash when a file changes so visitors get the new copy.
