@@ -134,3 +134,10 @@
 #stage .egg .n:focus-visible .d{stroke:var(--ink);stroke-width:3}
 
 #stage #panel .lead em{font-style:normal;color:var(--c)}
+
+#stage #acts{position:absolute;z-index:3;left:52%;bottom:130px;display:flex;gap:6px}#stage #acts[hidden]{display:none}
+#stage #acts button{min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(5,5,14,.6);color:var(--mut);font-size:14px;cursor:pointer}#stage #acts button:hover{color:#fff;border-color:var(--teal)}
+[data-theme=light] #stage #acts button{background:rgba(255,255,255,.8)}[data-theme=light] #stage #acts button:hover{color:var(--text)}
+#stage #spots{transition:opacity .3s}.acting #stage #spots{opacity:0;pointer-events:none}.acting #stage .spot{pointer-events:none!important}
+@media(max-width:699px){#stage #acts{left:var(--pad);bottom:82px}}
+
