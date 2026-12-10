@@ -133,6 +133,13 @@ function setW(b,q){const pq=Q();B[b].parent.getWorldQuaternion(pq);B[b].quaterni
 function aim(b,child,dir){setW(b,Q().setFromUnitVectors(rest[child].clone().sub(rest[b]).normalize(),dir.clone().normalize()))}
 function ik(a,b,c,target,pole){const s=wp(a),d=target.clone().sub(s),l1=rest[a].distanceTo(rest[b]),l2=rest[b].distanceTo(rest[c]);let L=Math.min(d.length(),(l1+l2)*.999);const u=d.normalize();const x=(l1*l1-l2*l2+L*L)/(2*L),h=Math.sqrt(Math.max(0,l1*l1-x*x));const p=pole.clone().addScaledVector(u,-pole.dot(u)).normalize();const k=s.clone().addScaledVector(u,x).addScaledVector(p,h),e=s.clone().addScaledVector(u,L);aim(a,b,k.clone().sub(s));aim(b,c,e.clone().sub(k))}
 function resetPose(){for(const b of H.bones){B[b].quaternion.identity();if(par[b])B[b].position.copy(rest[b]).sub(rest[par[b]])}B.hips.position.copy(rest.hips);human.updateMatrixWorld(true);for(const[s,x]of[['L',1],['R',-1]]){aim('uarm'+s,'farm'+s,V(x*.36,-.93,.02));aim('farm'+s,'hand'+s,V(x*.22,-.95,.2))}}
+/* at rest: breathing, a slow weight shift with the feet planted, and now and then a wave */
+let idT=0;function idlePose(dt){idT+=dt;resetPose();const t=idT,sw=Math.sin(t*.75)+.25*Math.sin(t*1.9+1),br=Math.sin(t*1.55),ss=(x)=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},Z=V(0,0,1),Y=V(0,1,0),X=V(1,0,0),rot=(y,z,x=0)=>Q().setFromAxisAngle(Y,y).multiply(Q().setFromAxisAngle(Z,z)).multiply(Q().setFromAxisAngle(X,x));
+ const wt=(t+11.6)%13,w=ss(wt/.7)*ss((3.5-wt)/.8);
+ B.hips.position.x+=.036*sw;B.hips.position.y-=.008+.005*Math.abs(sw);human.updateMatrixWorld(true);setW('hips',rot(.05*Math.sin(t*.4),-.03*sw));for(const[s,x]of[['L',1],['R',-1]]){ik('thigh'+s,'shin'+s,'foot'+s,rest['foot'+s].clone(),V(x*.12,0,1));setW('foot'+s,Q())}
+ setW('spine',rot(.03*Math.sin(t*.4),.012*sw));setW('chest',rot(-.05*Math.sin(t*.4+.5),.03*sw+.03*w,-.012*br));setW('head',rot(.16*Math.sin(t*.31)+.12*w,-.02*sw-.1*w,.03*Math.sin(t*.5)));
+ for(const[s,x]of[['L',1],['R',-1]]){const k=s==='L'?w:0,th=k*2.65,wv=k*k*.42*Math.sin(wt*8.5),b=.015*br;aim('uarm'+s,'farm'+s,V(x*(.36+b+.3*k),-.93+.1*k,.02+.05*Math.sin(t*.75+x)+.16*k));aim('farm'+s,'hand'+s,V(x*(.22+b+.5*Math.sin(th))+x*wv,-.95*Math.cos(th),.2+.04*Math.sin(t*.75+x+.6)+.2*Math.sin(th)));if(k>0)B['hand'+s].quaternion.multiply(Q().setFromAxisAngle(Z,x*wv*.5));}
+ human.updateMatrixWorld(true)}
 const GT={v:.85,T:1.1,duty:.62},ga=GT.v*GT.duty*GT.T/2;let gph=0;
 function gait(){B.hips.position.copy(rest.hips);B.hips.position.y-=.066-.012*Math.cos(gph*4*Math.PI);human.updateMatrixWorld(true);
  const out={};for(const[s,o,x]of[['L',0,1],['R',.5,-1]]){const p=(gph+o)%1;let z,y=0,pitch=0;if(p<GT.duty){z=ga-2*ga*p/GT.duty;const k=Math.max(0,(p/GT.duty-.8)/.2);y=.03*k*k;pitch=.35*k*k}else{const q=(p-GT.duty)/(1-GT.duty);const e=q*q*(3-2*q);z=-ga+2*ga*e;y=.03*(1-q)+.11*Math.sin(Math.PI*q);pitch=.35*(1-q)+.35*Math.sin(Math.PI*q)-.2*q}
@@ -340,7 +347,7 @@ function frame(dt){clock+=dt;const e=reduce?1:1-Math.exp(-dt*4);now.t.lerp(go_.t
  pert+=dt;cAll.visible=cFl.visible=v1L.visible=st==='brain'&&now.x>.5;v1L.material.uniforms.o.value=cur==='cebra-brain'?1:.45;cFl.material.opacity=pert>0&&pert<1.6?Math.exp(-pert*2.2)*(pert<.1?pert*10:1):0;
  if(cur==='dlc'){dlcT+=dt;hPts().forEach((p,i)=>{const m=maps[i];m.visible=dlcStep===1;m.position.copy(p);m.quaternion.copy(cam.quaternion);m.material.uniforms.o.value=.95*Math.max(0,Math.min(1,dlcT*3-Math.min(i,19)*.06))})}
  if(cur==='fmpose3d'){if(fmAuto){fmAuto+=dt;fmT=Math.max(0,Math.min(1,(fmAuto-1)/3));const s=$('#d-t');if(s)s.value=fmT;if(fmT>=1)fmAuto=0}fmDraw()}
- if(cur==='footanchor')footDraw(reduce&&!dr?dt*.6:dt);if(cur==='deepdraw')armDraw(dt);
+ if(st==='human'&&!reduce&&(!cur||cur==='dlc'))idlePose(dt);if(cur==='footanchor')footDraw(reduce&&!dr?dt*.6:dt);if(cur==='deepdraw')armDraw(dt);
  G.dlc.visible=cur==='dlc'&&now.h>.5;
  const hs=cur==='dlc'?dlcStep===2:skOn&&cur!=='fmpose3d'&&cur!=='deepdraw'&&cur!=='hbrain';hRig.fade(hs?now.h*.95:0);if(hRig.visible){human.updateMatrixWorld(true);hRig.set(hPts(),cur==='dlc'?Math.min(1,dlcT*.9):1,cur==='dlc'?1.4:1)}
  embed(dt,e);knot(dt,e);
