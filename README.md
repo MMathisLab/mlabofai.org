@@ -19,6 +19,7 @@ assets/js/data.js     ← ALL publications and news live here (plus the DeepLabC
 assets/js/main.js     Nav, theme, scroll effects, hero animation, list rendering, highlight tabs
 assets/css/style.css  All styles (colors and fonts at the top in :root)
 assets/img/, assets/video/   Images and short muted clips
+assets/explore/       3D explorer in the homepage hero (see assets/explore/README.md)
 assets/fonts/         Poppins (SIL Open Font License)
 assets/css/dlc-interactive.css, assets/js/dlc-interactive.js   DeepLabCut page's interactive sections
 assets/data/dlc-stats.json   GitHub stats for the DeepLabCut page, rewritten nightly by .github/workflows/dlc-stats.yml (scripts/dlc_stats.py)
