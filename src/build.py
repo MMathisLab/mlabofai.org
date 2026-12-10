@@ -23,8 +23,8 @@ for k,(n,d) in AREAS.items():
     open(P+f'research-{k}.html','w').write(open(P+'research.html').read().replace('__AREA__',k))
     pages[f'research-{k}.html']=(f'{n} · Research · M-Lab of Adaptive Intelligence',f'{n} at the M-Lab of Adaptive Intelligence, EPFL: {d}. People, key projects and papers.',f'research-{k}.html')
 
-# Per-page share images (default: the overview figure in head.html)
-OGIMG={'musbiomaus.html':'assets/img/musbiomaus/og.jpg','deeplabcut.html':'assets/img/dlc/og.jpg','dlc-cebra.html':'assets/img/dlc-cebra/og.jpg','dysco-hpc.html':'assets/img/dysco-hpc/og.jpg'}
+# Per-page share images (default: assets/img/share/home.jpg in head.html; the 3D explorer's projects have theirs in explore/, see share.py)
+OGIMG={**{f+'.html':f'assets/img/share/{f}.jpg' for f in ('people','publications','news','join','software','research-cv','research-bio','research-neuro','research-ml')},'musbiomaus.html':'assets/img/musbiomaus/og.jpg','deeplabcut.html':'assets/img/dlc/og.jpg','dlc-cebra.html':'assets/img/dlc-cebra/og.jpg','dysco-hpc.html':'assets/img/dysco-hpc/og.jpg'}
 
 # Cache-busting: tag CSS/JS links with a short hash of their contents so browsers
 # pick up new versions right after a push (GitHub Pages caches files for 10 minutes).

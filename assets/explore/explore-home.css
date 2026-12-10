@@ -147,3 +147,5 @@
 #stage .code{margin:12px 0 8px;padding:10px 12px;border-radius:8px;background:rgba(0,0,0,.45);color:#e9e6f5;font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 #stage .eq{min-height:26px;margin-top:10px;font-size:16px;line-height:1.7;font-variant-numeric:tabular-nums}#stage .eq small{display:block;font-size:13px;line-height:1.45;color:var(--mut);margin-top:4px}
 [data-theme=light] #stage .code{background:#17151f}
+
+#stage #panel .sh{position:absolute;right:50px;top:8px;height:44px;min-width:44px;padding:0 11px;border:0;background:none;cursor:pointer;color:var(--mut);display:flex;flex-direction:row-reverse;align-items:center;gap:8px;font-size:13px}#stage #panel .sh:hover,#stage #panel .x:hover{color:var(--ink)}#stage #panel .sh span{background:rgba(8,7,18,.95);white-space:nowrap}[data-theme=light] #stage #panel .sh span{background:#fff}#stage #panel h2{margin-right:92px}

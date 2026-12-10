@@ -24,6 +24,7 @@ assets/fonts/         Poppins (SIL Open Font License)
 assets/css/dlc-interactive.css, assets/js/dlc-interactive.js   DeepLabCut page's interactive sections
 assets/data/dlc-stats.json   GitHub stats for the DeepLabCut page, rewritten nightly by .github/workflows/dlc-stats.yml (scripts/dlc_stats.py)
 src/partials/         Source for the sub-pages: shared header (head.html), footer (foot.html) and page bodies
+src/share.py          Rebuilds explore/<id>/, the share pages (link previews) for the 3D explorer's projects
 src/build.py          Rebuilds software/deeplabcut/musbiomaus/people/publications/news/join/404 from src/partials
 CNAME                 Custom domain for GitHub Pages
 ```
