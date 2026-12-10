@@ -132,3 +132,5 @@
 #stage .egg.sel .n:not(.on) ellipse{opacity:.18}#stage .egg .n.on ellipse{fill:color-mix(in srgb,var(--k) 25%,transparent)}
 #stage .egg text{font-size:13px;font-weight:500;fill:var(--ink)}#stage .egg .n.on text{font-weight:600;fill:var(--k)}#stage .egg .v{font-weight:600;font-size:15px}
 #stage .egg .n:focus-visible .d{stroke:var(--ink);stroke-width:3}
+
+#stage #panel .lead em{font-style:normal;color:var(--c)}
