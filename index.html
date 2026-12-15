@@ -20,7 +20,7 @@
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=7434d152">
-  <link rel="stylesheet" href="assets/explore/explore-home.css?v=bc843c46">
+  <link rel="stylesheet" href="assets/explore/explore-home.css?v=11eabda9">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -90,10 +90,10 @@
           </div>
           <p class="hint">Drag to rotate. Pick a project to explore.</p>
         </div>
-        <nav id="stages" aria-label="Subject"><button data-s="human">Human</button><button data-s="mouse">Mouse</button><button data-s="machine">Machines</button></nav>
+        <nav id="stages" aria-label="Subject"><button data-s="human">Human</button><button data-s="mouse">Mouse</button><button data-s="glider" hidden>Sugar glider</button><button data-s="machine">Machines</button></nav>
         <aside id="panel" hidden aria-live="polite"></aside>
       </div>
-      <details class="xabout"><summary>About this model</summary><p>Demonstrations are schematic and labeled as such; findings link to their papers. Human mesh: MakeHuman (CC0). Arm and muscles: <a href="https://doi.org/10.1080/10255842.2014.916698">MoBL-ARMS, Saul et al., 2015</a>, with bone meshes from <a href="https://github.com/MyoHub/myo_sim">MyoHub myo_sim</a> (Apache 2.0). Mouse arm: M-Lab MusBioMaus. Human brain: FreeSurfer fsaverage5, Harvard-Oxford atlas, and cerebellar atlas by <a href="https://doi.org/10.1016/j.neuroimage.2009.01.045">Diedrichsen et al., 2009</a>. Mouse brain and cortical areas: Allen Mouse Brain Common Coordinate Framework (CCFv3), <a href="https://doi.org/10.1016/j.cell.2020.04.007">Wang et al., Cell 2020</a>. The mouse body was modeled for this page.</p></details>
+      <details class="xabout"><summary>About this model</summary><p>Demonstrations are schematic and labeled as such; findings link to their papers. Human mesh: MakeHuman (CC0). Arm and muscles: <a href="https://doi.org/10.1080/10255842.2014.916698">MoBL-ARMS, Saul et al., 2015</a>, with bone meshes from <a href="https://github.com/MyoHub/myo_sim">MyoHub myo_sim</a> (Apache 2.0). Mouse arm: M-Lab MusBioMaus. Human brain: FreeSurfer fsaverage5, Harvard-Oxford atlas, and cerebellar atlas by <a href="https://doi.org/10.1016/j.neuroimage.2009.01.045">Diedrichsen et al., 2009</a>. Mouse brain and cortical areas: Allen Mouse Brain Common Coordinate Framework (CCFv3), <a href="https://doi.org/10.1016/j.cell.2020.04.007">Wang et al., Cell 2020</a>. The mouse body was modeled for this page.<span class="sg-about" hidden> The sugar glider was also modeled for this page; its glide and landing are animated by hand, guided by recordings from the lab.</span></p></details>
       <div class="container hero-meta mono">
         <span>Led by <a class="pi-link" href="people.html#mackenzie">Prof. Mackenzie Weygandt Mathis</a></span>
         <span>Campus Biotech · Geneva <button class="glider-egg" type="button" aria-pressed="false" aria-label="Sugar gliders" title="Wheee!"><span class="glider-ico" aria-hidden="true"></span></button><button class="mice-egg" type="button" aria-pressed="false" aria-label="Mice on the move" title="Scurry!"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M3.2 15.6c0-3.5 3.3-6.3 7.6-6.3 2.5 0 4.6.8 6 2.1l2 .2c.5 0 .9.3 1.1.7l1.6 2.1c.4.5.1 1.2-.5 1.4l-2.6.7c-1 2-3.4 3.3-6.6 3.3H7c-2.1 0-3.8-1.6-3.8-4z"/><circle cx="15" cy="9.3" r="2.2"/><path d="M3.6 16.9c-1.9.4-2.6 1.9-1.8 3.1.9 1.3 3.2 1.3 4.6.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="18.2" cy="12.6" r=".55" class="eye"/></svg></button></span>
@@ -428,6 +428,6 @@
   <script defer src="assets/explore/models.js?v=e5c513fb"></script>
   <script defer src="assets/explore/arm.js?v=c722ae67"></script>
   <script defer src="assets/explore/machines.js?v=ea41d2d5"></script>
-  <script defer src="assets/explore/explore.js?v=89a85a10"></script>
+  <script defer src="assets/explore/explore.js?v=56ca6e6d"></script>
 </body>
 </html>
